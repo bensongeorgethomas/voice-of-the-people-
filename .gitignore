@@ -1,0 +1,114 @@
+# ============================================================
+#  Voice of the People — .gitignore
+# ============================================================
+
+# ── Environment & Secrets ────────────────────────────────────
+.env
+backend/.env
+vision/.env
+securekeys/
+*.pem
+*.key
+
+# ── Terraform (contains secrets & infra state) ───────────────
+vision/terraform.tfstate
+vision/terraform.tfstate.backup
+vision/terraform.tfvars
+vision/.terraform/
+vision/.terraform.lock.hcl
+vision/.tmp/
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.Python
+pip-log.txt
+
+# ── Node (if ever used) ─────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── IDE / Editor ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# ── Jupyter ──────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── OS Generated ─────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ── Zip archives & large dumps ───────────────────────────────
+project_source_code.zip
+admin (2).zip
+
+# ── Logs & debug output ─────────────────────────────────────
+*.log
+err.log
+backend/last_500.txt
+backend/response_cors.txt
+vision/test_output_2.txt
+vision/test_result_cmd.txt
+
+# ── User data dumps ─────────────────────────────────────────
+users_list.txt
+
+# ── Uploaded files (user-generated content) ──────────────────
+uploads/
+backend/uploads/
+
+# ── Debug / one-off scripts (root level) ─────────────────────
+check_hash.py
+check_users.py
+debug_db.py
+debug_vision.py
+get_users.py
+embed_image.py
+solution.py
+test_hashing.py
+fix_fleet_logout.py
+fix_logout.py
+fix_logout_redirect_all.py
+fix_sidebars_admin.py
+fix_this_for_admin_userreports.py
+_tmp_municipal_complaints_check.js
+
+# ── Backend debug / seed scripts ─────────────────────────────
+backend/create_admin.py
+backend/create_debug_admin.py
+backend/create_real_admins.py
+backend/create_super_admin.py
+backend/update_admin_user.py
+backend/update_admin_user_sqlite.py
+backend/reset_db.py
+backend/add_municipal_admins.py
+backend/add_municipal_admins_fixed.py
+backend/promote_municipal_admin.py
+backend/promote_robust.py
+backend/add_enum_value.py
+backend/main_old.py
+backend/dummy.jpg
+backend/dummy_image.jpg
+backend/test_workers.json
+
+# ── Vision test artifacts ────────────────────────────────────
+vision/test_civic_intelligence.py
+vision/test_sightengine_direct.py
+vision/test_pipeline.ps1
+vision/test_cat.jpg
+vision/road.jpeg
+
+# ── Nested git repos (prevent submodule issues) ──────────────
+vision/.git/

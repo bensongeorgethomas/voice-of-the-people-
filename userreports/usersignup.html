@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8b5cf6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f091a",
+                    },
+                    fontFamily: {
+                        display: ["Public Sans", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body
+    class="bg-gradient-to-br from-slate-50 via-white to-sky-50 dark:from-background-dark dark:via-[#1a112a] dark:to-background-dark font-display text-slate-900 dark:text-slate-100">
+
+    <div class="relative min-h-screen overflow-hidden">
+        <div class="pointer-events-none absolute inset-0">
+            <div class="absolute -top-24 -left-24 h-64 w-64 rounded-full bg-blue-200/30 dark:bg-primary/20 blur-3xl">
+            </div>
+            <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-sky-200/40 dark:bg-purple-900/30 blur-3xl">
+            </div>
+        </div>
+
+        <div
+            class="relative mx-auto grid min-h-screen max-w-6xl grid-cols-1 gap-10 px-6 py-10 lg:grid-cols-2 lg:items-center">
+            <section class="order-2 lg:order-1">
+                <div
+                    class="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-blue-100/40 p-8 shadow-lg">
+                    <div class="flex items-center gap-3 text-primary">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                            <span class="text-lg font-black">V</span>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-[0.3em]">Voice of the People</p>
+                    </div>
+
+                    <h1 class="mt-8 text-3xl font-black leading-tight text-slate-900">
+                        Create your account and help your city improve.
+                    </h1>
+                    <p class="mt-4 text-sm text-slate-600">
+                        Join a community-first platform that makes reporting issues fast, clear, and accountable.
+                    </p>
+
+                    <ul class="mt-6 space-y-4 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-2 h-2 w-2 rounded-full bg-primary"></span>
+                            <span><strong class="font-semibold">Instant reporting:</strong> Submit issues in
+                                minutes.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-2 h-2 w-2 rounded-full bg-primary"></span>
+                            <span><strong class="font-semibold">Clear status:</strong> Track updates in real
+                                time.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-2 h-2 w-2 rounded-full bg-primary"></span>
+                            <span><strong class="font-semibold">Community impact:</strong> Make your voice count.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="order-1 lg:order-2">
+                <div
+                    class="w-full rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-8 shadow-2xl shadow-blue-500/10 dark:shadow-primary/5 backdrop-blur sm:p-10">
+                    <h2 class="text-3xl font-black dark:text-white">Create Your Account</h2>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Set up your profile to start reporting issues.</p>
+
+                    <form id="signup-form" class="mt-8 space-y-5">
+
+                        <div>
+                            <label for="signup-role"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Account
+                                Type</label>
+                            <select id="signup-role"
+                                class="mt-2 w-full appearance-none rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm text-slate-700 dark:text-slate-100 transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                                required>
+                                <option value="Citizen" selected>Citizen</option>
+                                <option value="MunicipalAdmin">Municipal Admin</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="signup-name"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Full
+                                Name</label>
+                            <input id="signup-name"
+                                class="mt-2 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                                placeholder="Full Name" required />
+                        </div>
+
+                        <div>
+                            <label for="signup-email"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Email
+                                Address</label>
+                            <input id="signup-email" type="email"
+                                class="mt-2 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                                placeholder="Email Address" required />
+                        </div>
+
+                        <div>
+                            <label for="signup-phone"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Phone
+                                Number</label>
+                            <input id="signup-phone" type="tel"
+                                class="mt-2 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                                placeholder="Phone Number" required />
+                        </div>
+
+                        <div>
+                            <label for="signup-password"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Password</label>
+                            <div class="relative mt-2">
+                                <input id="signup-password" type="password"
+                                    class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 pr-16 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                                    placeholder="Password (Min 6 chars)" required />
+                                <button type="button"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-primary transition hover:text-blue-700"
+                                    data-toggle="password" data-target="signup-password"
+                                    aria-label="Show password">Show</button>
+                            </div>
+                            <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">At least 6 characters.</p>
+                        </div>
+
+                        <div>
+                            <label for="signup-confirm"
+                                class="block text-xs font-bold uppercase tracking-wider text-slate-500">Confirm
+                                Password</label>
+                            <div class="relative mt-2">
+                                <input id="signup-confirm" type="password"
+                                    class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 pr-16 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+                                    placeholder="Confirm Password" required />
+                                <button type="button"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-primary transition hover:text-blue-700"
+                                    data-toggle="password" data-target="signup-confirm"
+                                    aria-label="Show password confirmation">Show</button>
+                            </div>
+                        </div>
+
+                        <button id="signup-btn" type="submit"
+                            class="w-full rounded-xl bg-primary p-4 font-bold text-white transition hover:bg-blue-700 shadow-lg shadow-blue-500/20">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <p class="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+                        Already have an account?
+                        <a href="userlogin.html" class="font-bold text-primary hover:text-blue-700">Login</a>
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+
+    <script>
+        // Clear any existing session data when landing on signup page
+        localStorage.clear();
+
+        document.querySelectorAll('[data-toggle="password"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                if (!input) return;
+
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                btn.textContent = isHidden ? 'Hide' : 'Show';
+                btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            });
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault(); // Stop page reload
+
+            const btn = document.getElementById('signup-btn');
+            const role = document.getElementById('signup-role').value;
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const phone = document.getElementById('signup-phone').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+
+            // 1. Validation
+            if (password.length < 6) {
+                alert("❌ Password must be at least 6 characters.");
+                return;
+            }
+            if (password !== confirm) {
+                alert("❌ Passwords do not match!");
+                return;
+            }
+
+            // 2. Lock Button
+            const originalText = btn.innerText;
+            btn.innerText = "Creating Account...";
+            btn.disabled = true;
+
+            try {
+                // 3. Call API
+                const result = await register(name, email, phone, password, role);
+
+                // 4. Success
+                if (role === "MunicipalAdmin") {
+                    alert(result.message || "Municipal admin signup submitted. Please wait for Admin approval.");
+                } else {
+                    alert("✅ Registration successful! Redirecting to login...");
+                }
+                window.location.href = '/index.html';
+
+            } catch (err) {
+                // 5. Handle Error & Unlock Button
+                console.error(err);
+                alert("❌ Error: " + err.message);
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin & System - CityVoice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-900 font-display h-screen overflow-hidden">
+    <div class="flex h-full w-full">
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+                <div class="flex items-center gap-4">
+                    <h1 class="text-xl font-bold text-slate-800">Admin & System</h1>
+                    <span class="text-sm text-slate-500">Manage users, roles, and system settings</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm font-medium text-slate-600" id="admin-name"></span>
+                    <div
+                        class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white text-sm">person</span>
+                    </div>
+                
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined">group</span>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total Users</p>
+                        </div>
+                        <p class="text-2xl font-bold text-slate-900" id="stat-total-users">-</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined">engineering</span>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Field Workers</p>
+                        </div>
+                        <p class="text-2xl font-bold text-slate-900" id="stat-field-workers">-</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined">apartment</span>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Municipal Admins
+                            </p>
+                        </div>
+                        <p class="text-2xl font-bold text-slate-900" id="stat-municipal-admins">-</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined">pending_actions</span>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Pending Approvals
+                            </p>
+                        </div>
+                        <p class="text-2xl font-bold text-slate-900" id="stat-pending-approvals">-</p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-3">
+                    <select id="role-filter"
+                        class="bg-white border border-slate-300 rounded-lg text-sm px-4 py-2 min-w-[170px]">
+                        <option value="all">All Roles</option>
+                        <option value="Admin">Admin</option>
+                        <option value="MunicipalAdmin">Municipal Admin</option>
+                        <option value="FieldWorker">Field Worker</option>
+                        <option value="Citizen">Citizen</option>
+                    </select>
+                    <select id="approval-filter"
+                        class="bg-white border border-slate-300 rounded-lg text-sm px-4 py-2 min-w-[170px]">
+                        <option value="all">All Approval Status</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                    <div class="relative min-w-[280px] flex-1 max-w-lg">
+                        <span
+                            class="absolute left-3 top-2.5 material-symbols-outlined text-slate-400 text-sm">search</span>
+                        <input id="search-input" type="text" placeholder="Search by name, email, or role"
+                            class="pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-lg text-sm w-full" />
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full min-w-[900px] text-left border-collapse">
+                        <thead>
+                            <tr class="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+                                <th class="px-4 py-3 font-semibold">ID</th>
+                                <th class="px-4 py-3 font-semibold">Name</th>
+                                <th class="px-4 py-3 font-semibold">Email</th>
+                                <th class="px-4 py-3 font-semibold">Phone</th>
+                                <th class="px-4 py-3 font-semibold">Role</th>
+                                <th class="px-4 py-3 font-semibold">Approval</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-body" class="divide-y divide-slate-100">
+                            <tr>
+                                <td colspan="6" class="px-4 py-8 text-center text-slate-500 italic">Loading users...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- System Info -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">settings</span>
+                        System Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">API Server</p>
+                            <p class="text-sm font-bold text-slate-800" id="sys-api">http://127.0.0.1:8003</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Platform</p>
+                            <p class="text-sm font-bold text-slate-800" id="sys-platform">CityVoice Admin v1.0</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Session</p>
+                            <p class="text-sm font-bold text-slate-800" id="sys-session">Active</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Your Role</p>
+                            <p class="text-sm font-bold text-slate-800" id="sys-role">-</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Browser</p>
+                            <p class="text-sm font-bold text-slate-800 truncate" id="sys-browser">-</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Last Refresh
+                            </p>
+                            <p class="text-sm font-bold text-slate-800" id="sys-last-refresh">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8003";
+        let allUsers = [];
+
+        function formatRole(role) {
+            const map = {
+                "Admin": "Admin",
+                "MunicipalAdmin": "Municipal Admin",
+                "FieldWorker": "Field Worker",
+                "Citizen": "Citizen"
+            };
+            return map[role] || role;
+        }
+
+        function roleBadgeClass(role) {
+            if (role === "Admin") return "bg-rose-100 text-rose-700";
+            if (role === "MunicipalAdmin") return "bg-violet-100 text-violet-700";
+            if (role === "FieldWorker") return "bg-emerald-100 text-emerald-700";
+            return "bg-slate-100 text-slate-600";
+        }
+
+        function approvalBadgeClass(status) {
+            if (status === "Approved") return "bg-emerald-100 text-emerald-700";
+            if (status === "Pending") return "bg-amber-100 text-amber-700";
+            if (status === "Rejected") return "bg-red-100 text-red-700";
+            return "bg-slate-100 text-slate-600";
+        }
+
+        function renderStats(users) {
+            document.getElementById("stat-total-users").textContent = users.length;
+            document.getElementById("stat-field-workers").textContent = users.filter(u => u.role === "FieldWorker").length;
+            document.getElementById("stat-municipal-admins").textContent = users.filter(u => u.role === "MunicipalAdmin").length;
+            document.getElementById("stat-pending-approvals").textContent = users.filter(u => u.role === "MunicipalAdmin" && u.approval_status !== "Approved").length;
+        }
+
+        function renderTable(data) {
+            const body = document.getElementById("users-body");
+            if (!Array.isArray(data) || data.length === 0) {
+                body.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500 italic">No users found.</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = data.map(user => {
+                const approvalCell = user.role === "MunicipalAdmin"
+                    ? `<span class="px-2 py-1 text-[10px] font-bold uppercase rounded-full ${approvalBadgeClass(user.approval_status || 'Pending')}">${user.approval_status || 'Pending'}</span>`
+                    : `<span class="text-xs text-slate-400">N/A</span>`;
+                return `
+                <tr class="hover:bg-slate-50 transition-colors cursor-pointer" onclick="window.location.href='userdetails.html?id=${user.id}'">
+                    <td class="px-4 py-3 text-xs font-bold text-slate-500">#${user.id}</td>
+                    <td class="px-4 py-3 text-sm font-semibold text-slate-800">${user.name || '-'}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${user.email}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${user.phone || '-'}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-full ${roleBadgeClass(user.role)}">${user.role === 'FieldWorker' && user.department ? user.department : formatRole(user.role)}</span>
+                    </td>
+                    <td class="px-4 py-3">${approvalCell}</td>
+                </tr>`;
+            }).join("");
+        }
+
+        function applyFilters() {
+            const role = document.getElementById("role-filter").value;
+            const approval = document.getElementById("approval-filter").value;
+            const query = document.getElementById("search-input").value.trim().toLowerCase();
+
+            let filtered = [...allUsers];
+            if (role !== "all") {
+                filtered = filtered.filter(u => u.role === role);
+            }
+            if (approval !== "all") {
+                filtered = filtered.filter(u => {
+                    const status = u.approval_status || "Pending";
+                    return status === approval;
+                });
+            }
+            if (query) {
+                filtered = filtered.filter(u => {
+                    const hay = [u.id, u.name, u.email, u.role, u.department, u.phone, u.approval_status].join(" ").toLowerCase();
+                    return hay.includes(query);
+                });
+            }
+            renderTable(filtered);
+        }
+
+        async function loadUsers() {
+            const users = await fetchUsers();
+            allUsers = users || [];
+            renderStats(allUsers);
+            applyFilters();
+        }
+
+
+
+        function populateSystemInfo() {
+            const name = localStorage.getItem("name") || "Admin";
+            const role = localStorage.getItem("role") || "Admin";
+            document.getElementById("admin-name").textContent = name;
+            document.getElementById("sys-role").textContent = role;
+            document.getElementById("sys-browser").textContent = navigator.userAgent.split(" ").slice(-2).join(" ");
+            document.getElementById("sys-last-refresh").textContent = new Date().toLocaleString();
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            document.getElementById("role-filter").addEventListener("change", applyFilters);
+            document.getElementById("approval-filter").addEventListener("change", applyFilters);
+            document.getElementById("search-input").addEventListener("input", applyFilters);
+
+            populateSystemInfo();
+            await loadUsers();
+        });
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>

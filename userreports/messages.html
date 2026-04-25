@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Messages - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+    <div class="flex min-h-screen">
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+                <h2 class="font-extrabold text-lg flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">campaign</span>
+                    Voice Citizen
+                </h2>
+            </div>
+            <nav class="flex-1 px-3 py-5 space-y-1">
+                <a href="reporttracks.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">dashboard</span> Dashboard
+                </a>
+                <a href="reportissue.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">add_circle</span> Report Issue
+                </a>
+                <a href="map.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">map</span> Community Map
+                </a>
+                <a href="messages.html" class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-primary font-semibold">
+                    <span class="material-symbols-outlined">chat</span> Messages
+                </a>
+                <a href="userprofile.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span class="material-symbols-outlined">person</span> My Profile
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold">
+                    <span class="material-symbols-outlined text-base">logout</span>
+                    Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col">
+            <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:px-8 py-4 flex items-center justify-between">
+                <div>
+                    <h1 id="page-title" class="text-xl md:text-2xl font-extrabold">Messages</h1>
+                    <p class="text-xs md:text-sm text-slate-500">You can chat with all registered users.</p>
+                </div>
+                <div class="text-right">
+                    <p id="current-user-name" class="text-sm font-bold">Loading...</p>
+                    <p id="current-user-role" class="text-xs text-primary font-semibold">Citizen</p>
+                </div>
+            </header>
+
+            <section class="flex-1 p-4 md:p-8">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 h-full">
+                    <aside class="xl:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col">
+                        <h2 class="font-bold text-sm uppercase tracking-wide text-slate-500 mb-3">Contacts</h2>
+                        <p id="contacts-empty" class="hidden text-sm text-slate-500 mb-2"></p>
+                        <div id="contact-list" class="space-y-2 overflow-y-auto min-h-[180px]"></div>
+                    </aside>
+
+                    <div class="xl:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-6 flex flex-col">
+                        <div class="pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <p id="conversation-title" class="font-semibold text-lg">Select a contact</p>
+                            <p id="conversation-meta" class="text-xs text-slate-500">Messages are role-restricted by policy.</p>
+                        </div>
+                        <div id="message-stream" class="flex-1 overflow-y-auto py-4 space-y-4 min-h-[320px]"></div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                            <p id="chat-status" class="text-[11px] text-slate-500 mb-2">Syncing...</p>
+                            <form id="message-form" class="flex items-center gap-2">
+                                <input id="message-input" type="text" maxlength="2000" placeholder="Type your message..."
+                                    class="flex-1 rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm px-4 py-3 focus:ring-primary focus:border-primary" />
+                                <button id="send-btn" type="submit"
+                                    class="px-4 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-blue-700">
+                                    Send
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        window.MESSAGE_PAGE_CONFIG = {
+            allowedRoles: ["Citizen"],
+            loginRedirect: "/index.html",
+            forbiddenRedirect: "reporttracks.html",
+            emptyContactsText: "No contact is available right now.",
+            pageTitle: "Citizen Messages"
+        };
+    </script>
+    <script src="../js/messages.js"></script>
+</body>
+
+</html>

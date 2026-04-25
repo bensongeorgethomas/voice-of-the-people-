@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Municipal Admin Login — Voice of the People</title>
+    <meta name="description" content="Municipal Administrator login for the Voice of the People civic issue reporting system." />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        /* Animated gradient background orbs */
+        .orb-1 {
+            position: fixed; top: -180px; left: -180px;
+            width: 560px; height: 560px;
+            background: radial-gradient(circle, rgba(30,64,175,0.4) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+        .orb-2 {
+            position: fixed; bottom: -180px; right: -180px;
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner {
+            display: inline-block;
+            width: 15px; height: 15px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        input:-webkit-autofill,
+        input:-webkit-autofill:focus {
+            -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+            -webkit-text-fill-color: #e2e8f0 !important;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-sidebar dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-6">
+
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+
+    <div class="relative z-10 w-full max-w-sm">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-900/40">
+                <span class="material-symbols-outlined text-xl text-white">account_balance</span>
+            </div>
+            <div>
+                <h1 class="text-white font-bold text-lg leading-tight">Municipal Portal</h1>
+                <p class="text-slate-400 text-xs mt-0.5">Voice of the People</p>
+            </div>
+        </div>
+
+        <!-- Card -->
+        <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-1.5 bg-blue-600/15 border border-blue-500/25 text-blue-300 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5">
+                <span class="material-symbols-outlined text-sm">location_city</span>
+                Municipal Admin
+            </div>
+
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                Sign in to access the Municipal Dashboard and manage civic reports for your area.
+            </p>
+
+            <form id="login-form" novalidate>
+                <!-- Email -->
+                <div class="mb-4">
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5" for="muni-email">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-[18px] pointer-events-none">mail</span>
+                        <input
+                            id="muni-email"
+                            type="email"
+                            placeholder="municipal@example.com"
+                            autocomplete="username"
+                            required
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-800/70 border border-white/10 rounded-xl text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25 transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5" for="muni-password">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-[18px] pointer-events-none">lock</span>
+                        <input
+                            id="muni-password"
+                            type="password"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-800/70 border border-white/10 rounded-xl text-slate-100 text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25 transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    id="submit-btn"
+                    type="submit"
+                    class="w-full py-3 bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white font-bold rounded-xl transition-all duration-200 text-sm tracking-wide shadow-lg shadow-blue-900/30 disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-0.5 active:translate-y-0"
+                >
+                    Sign In to Municipal Dashboard
+                </button>
+
+                <!-- Error -->
+                <div id="error-msg"
+                    class="hidden mt-4 p-3 bg-red-500/10 border border-red-500/25 rounded-xl text-red-300 text-sm leading-relaxed"
+                    role="alert">
+                </div>
+            </form>
+        </div>
+
+        <a href="/userreports/userlogin.html" class="block text-center text-slate-500 text-xs mt-5 hover:text-slate-400 transition-colors">
+            ← Back to citizen login
+        </a>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8003';
+
+        document.getElementById('login-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const emailEl = document.getElementById('muni-email');
+            const passwordEl = document.getElementById('muni-password');
+            const btn = document.getElementById('submit-btn');
+            const errDiv = document.getElementById('error-msg');
+
+            const email = emailEl.value.trim();
+            const password = passwordEl.value;
+
+            if (!email || !password) {
+                showError('Please enter your email and password.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>Signing in…';
+            errDiv.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || 'Login failed. Check your credentials.');
+                }
+
+                const role = data.role || '';
+                if (role !== 'MunicipalAdmin') {
+                    showError('Access denied. Municipal Admin only.');
+                    return;
+                }
+
+                const approvalStatus = data.approval_status || '';
+                if (approvalStatus === 'Pending') {
+                    showError('Your account is pending approval. Please contact your administrator.');
+                    return;
+                }
+
+                // Persist session
+                localStorage.setItem('token', data.access_token || '');
+                localStorage.setItem('role', role);
+                localStorage.setItem('name', data.name || '');
+                localStorage.setItem('approval_status', approvalStatus);
+
+                // Redirect
+                window.location.href = 'dashboard.html';
+
+            } catch (err) {
+                showError(err.message || 'An unexpected error occurred.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Sign In to Municipal Dashboard';
+            }
+        });
+
+        function showError(msg) {
+            const errDiv = document.getElementById('error-msg');
+            errDiv.textContent = msg;
+            errDiv.classList.remove('hidden');
+        }
+    </script>
+
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>

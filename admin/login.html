@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — Voice of the People</title>
+    <meta name="description" content="Admin login portal for the Voice of the People civic issue reporting system." />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #e2e8f0;
+        }
+
+        /* Background accent orbs */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.35) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -200px;
+            right: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 0.75rem;
+            background: #1e40af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .brand-icon .material-symbols-outlined { font-size: 22px; color: #fff; }
+        .brand-text h1 { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; line-height: 1.2; }
+        .brand-text p { font-size: 0.75rem; color: #64748b; margin-top: 2px; }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .input-wrap {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+        .input-wrap .material-symbols-outlined {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #475569;
+            pointer-events: none;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.75rem 0.875rem 0.75rem 2.75rem;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 0.625rem;
+            color: #e2e8f0;
+            font-family: 'Public Sans', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        input[type="email"]::placeholder,
+        input[type="password"]::placeholder { color: #475569; }
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #1e40af;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.25);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: #fff;
+            border: none;
+            border-radius: 0.625rem;
+            font-family: 'Public Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+            margin-top: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+        .btn-submit:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+        .btn-submit:active:not(:disabled) { transform: translateY(0); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        #error-msg {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 0.5rem;
+            color: #fca5a5;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        #error-msg.show { display: block; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(30, 64, 175, 0.15);
+            border: 1px solid rgba(30, 64, 175, 0.3);
+            color: #93c5fd;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+        .badge .material-symbols-outlined { font-size: 13px; }
+
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+            margin: 1.5rem 0 1.25rem;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #475569;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: #94a3b8; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="brand">
+            <div class="brand-icon">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
+            </div>
+            <div class="brand-text">
+                <h1>Admin Portal</h1>
+                <p>Voice of the People</p>
+            </div>
+        </div>
+
+        <span class="badge">
+            <span class="material-symbols-outlined">shield</span>
+            Restricted Access
+        </span>
+
+        <form id="login-form" novalidate>
+            <label class="form-label" for="admin-email">Email Address</label>
+            <div class="input-wrap">
+                <span class="material-symbols-outlined">mail</span>
+                <input id="admin-email" type="email" placeholder="admin@example.com" autocomplete="username" required />
+            </div>
+
+            <label class="form-label" for="admin-password">Password</label>
+            <div class="input-wrap">
+                <span class="material-symbols-outlined">lock</span>
+                <input id="admin-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+            </div>
+
+            <button id="submit-btn" class="btn-submit" type="submit">Sign In to Admin Dashboard</button>
+
+            <div id="error-msg" role="alert"></div>
+        </form>
+
+        <div class="divider"></div>
+        <a class="back-link" href="/userreports/userlogin.html">← Back to citizen login</a>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8003';
+
+        document.getElementById('login-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const emailEl = document.getElementById('admin-email');
+            const passwordEl = document.getElementById('admin-password');
+            const btn = document.getElementById('submit-btn');
+            const errDiv = document.getElementById('error-msg');
+
+            const email = emailEl.value.trim();
+            const password = passwordEl.value;
+
+            if (!email || !password) {
+                showError('Please enter your email and password.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>Signing in…';
+            errDiv.classList.remove('show');
+
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || 'Login failed. Check your credentials.');
+                }
+
+                const role = data.role || '';
+                if (role !== 'Admin') {
+                    showError('Access denied. Admin only.');
+                    return;
+                }
+
+                // Persist session
+                localStorage.setItem('token', data.access_token || '');
+                localStorage.setItem('role', role);
+                localStorage.setItem('name', data.name || '');
+                if (data.approval_status) {
+                    localStorage.setItem('approval_status', data.approval_status);
+                }
+
+                // Redirect
+                window.location.href = 'complaints.html';
+
+            } catch (err) {
+                showError(err.message || 'An unexpected error occurred.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Sign In to Admin Dashboard';
+            }
+        });
+
+        function showError(msg) {
+            const errDiv = document.getElementById('error-msg');
+            errDiv.textContent = msg;
+            errDiv.classList.add('show');
+        }
+    </script>
+
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>

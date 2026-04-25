@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Task Proof</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="../municipal_dashboard/css/vision.css" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            display: block;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            display: block;
+            border: 1px solid #cbd5e1;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+
+
+        /* Severity Gauge */
+        .severity-banner {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .severity-gauge {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .severity-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1s ease;
+        }
+
+        .severity-fill.severity-minor {
+            background: #34d399;
+        }
+
+        .severity-fill.severity-moderate {
+            background: #a3e635;
+        }
+
+        .severity-fill.severity-significant {
+            background: #fbbf24;
+        }
+
+        .severity-fill.severity-severe {
+            background: #fb923c;
+        }
+
+        .severity-fill.severity-critical {
+            background: #ef4444;
+        }
+
+        .severity-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .severity-level {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .severity-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .urgency-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: auto;
+            text-transform: uppercase;
+        }
+
+        .urgency-routine {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        .urgency-elevated {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .urgency-urgent {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .urgency-emergency {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Scene & Cards */
+        .vision-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .vision-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .scene-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .scene-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .incident-type-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #dbeafe;
+            text-transform: uppercase;
+        }
+
+        .location-type {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            text-transform: capitalize;
+        }
+
+        /* Risks */
+        .risk-item {
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #cbd5e1;
+            background: #f8fafc;
+            margin-bottom: 10px;
+        }
+
+        .risk-item.risk-prob-medium {
+            border-left-color: #fbbf24;
+        }
+
+        .risk-item.risk-prob-high {
+            border-left-color: #fb923c;
+        }
+
+        .risk-item.risk-prob-very_high {
+            border-left-color: #ef4444;
+        }
+
+        .risk-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .risk-probability {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .risk-desc {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .risk-mitigation {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* SafeSearch */
+        .safesearch-status {
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .safesearch-status.safe {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .safesearch-status.flagged {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .safesearch-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.85rem;
+        }
+
+        /* Actions */
+        .action-item {
+            display: flex;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .action-priority {
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .action-text {
+            color: #334155;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen safe-area-pb">
+
+    <!-- SIDEBAR -->
+    <div id="worker-sidebar-container"></div>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="ml-16 md:ml-64 min-h-screen flex flex-col transition-all duration-300">
+
+        <!-- HEADER -->
+        <header
+            class="bg-blue-600 text-white p-4 pt-12 shadow-md sticky top-0 z-30 safe-area-pt flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-bold">Submit Task Proof</h1>
+                <p class="text-blue-100 text-sm" id="reportIdDisplay">#---</p>
+            </div>
+            <a href="task_list.html"
+                class="p-2 bg-blue-500 rounded-full text-white hover:bg-blue-400 transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </a>
+        </header>
+
+        <main class="p-4 md:p-6 max-w-6xl mx-auto w-full">
+
+            <div id="loading" class="card text-center py-12 text-slate-500">
+                <div class="flex flex-col items-center">
+                    <span
+                        class="material-symbols-outlined text-4xl text-slate-300 mb-2 animate-pulse">hourglass_top</span>
+                    <p class="font-semibold text-slate-700">Loading task data...</p>
+                    <p class="text-sm text-slate-400 mt-1">Preparing assignment details and proof workflow.</p>
+                </div>
+            </div>
+
+            <div id="content" class="hidden lg:grid lg:grid-cols-12 lg:gap-6">
+
+                <div class="lg:col-span-8">
+                    <!-- Workflow Info -->
+                    <section class="mb-6 rounded-2xl border border-blue-200 bg-white p-4 md:p-5 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-800">Upload Proof of Work</h2>
+                                <p class="text-sm text-slate-500 mt-1">Clear photo evidence moves this task to
+                                    verification.</p>
+                            </div>
+                            <span id="heroStatusBadge"
+                                class="self-start md:self-center text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+                                Awaiting Task
+                            </span>
+                        </div>
+                    </section>
+
+                    <div class="card">
+                        <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-indigo-600">assignment</span> Assigned Task
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                            <div>
+                                <span
+                                    class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Category</span>
+                                <span id="taskCategory" class="font-semibold text-slate-700">---</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Assigned
+                                    On</span>
+                                <span id="assignedOnLabel" class="font-semibold text-slate-700">---</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Reported
+                                    On</span>
+                                <span id="reportedOnLabel" class="font-semibold text-slate-700">---</span>
+                            </div>
+                        </div>
+                        <div
+                            class="mt-3 text-xs text-slate-500 bg-slate-50 p-2 rounded border border-slate-100 flex flex-wrap gap-2 items-center">
+                            <span class="font-semibold text-slate-600">Task Status:</span>
+                            <span id="taskStatusLabel">---</span>
+                            <span class="text-slate-300">|</span>
+                            <span class="font-semibold text-slate-600">Location:</span>
+                            <span id="locationLabel">---</span>
+                        </div>
+                    </div>
+
+                    <!-- Severity Banner -->
+                    <div id="visionUIContainer" style="display:none;">
+                        <div class="severity-banner">
+                            <div class="severity-gauge">
+                                <div class="severity-fill" id="severityFill"></div>
+                            </div>
+                            <div class="severity-info">
+                                <span class="severity-level" id="severityLevel">0/10</span>
+                                <span class="severity-label" id="severityBannerLabel">Unknown</span>
+                                <span class="urgency-badge" id="urgencyBadge">ROUTINE</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Scene Analysis -->
+                            <div class="vision-card">
+                                <h4>🏙️ Scene Analysis</h4>
+                                <p class="scene-description" id="sceneDescription">No description available.</p>
+                                <div class="scene-meta">
+                                    <span class="incident-type-badge" id="incidentTypeBadge"></span>
+                                    <span class="location-type" id="locationTypeBadge"></span>
+                                </div>
+                            </div>
+
+                            <!-- Evidence Media -->
+                            <div class="vision-card">
+                                <h4>🖼️ Reported Issue</h4>
+                                <div id="evidenceContainer" class="bg-slate-100 rounded-lg overflow-hidden">
+                                    <img id="evidenceImg" src="" alt="Reported Issue"
+                                        class="w-full h-56 md:h-72 object-cover">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Root Cause -->
+                        <div class="vision-card">
+                            <h4>🔍 Root Cause Analysis</h4>
+                            <div id="causeContent" class="text-sm text-slate-700 space-y-2"></div>
+                        </div>
+
+                        <!-- Labels -->
+                        <div class="vision-card">
+                            <h4>🏷️ Vision AI Labels</h4>
+                            <div id="aiTagsList" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Risks -->
+                            <div class="vision-card">
+                                <h4>⚠️ Predictive Risks</h4>
+                                <div id="risksTimeline"></div>
+                            </div>
+
+                            <!-- Impact -->
+                            <div class="vision-card">
+                                <h4>🛡️ Public Safety Impact</h4>
+                                <div id="impactContent" class="text-sm text-slate-700"></div>
+                            </div>
+                        </div>
+
+                        <!-- Content Safety -->
+                        <div class="vision-card">
+                            <h4>🔒 Content Safety</h4>
+                            <div class="safesearch-status" id="safesearchStatus">✅ Content Safe</div>
+                            <div id="safesearchDetails"></div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="vision-card">
+                            <h4>📋 Recommended Actions</h4>
+                            <div id="actionsList" class="space-y-2"></div>
+                        </div>
+
+                        <!-- Env Context -->
+                        <div class="vision-card">
+                            <h4>🌿 Environmental Context</h4>
+                            <div id="envContent" class="text-sm text-slate-700"></div>
+                        </div>
+
+                        <!-- Justification -->
+                        <div class="vision-card">
+                            <h4>📝 Severity Justification</h4>
+                            <p class="text-sm text-slate-600 italic" id="justificationText"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="worker-sidebar-container"></div>
+                <div class="h-20 lg:hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="successOverlay"
+        class="fixed inset-0 bg-emerald-500 z-50 flex flex-col items-center justify-center text-white hidden opacity-0 transition-opacity duration-300">
+        <span class="material-symbols-outlined text-8xl mb-4 animate-bounce">check_circle</span>
+        <h2 class="text-3xl font-bold">Proof Sent</h2>
+        <p class="mt-2 opacity-90">Municipality admin will verify your completed work.</p>
+    </div>
+
+    <script src="js/worker_api.js"></script>
+    <script>
+        window.onerror = function (msg, url, line, col, error) {
+            const loading = document.getElementById('loading');
+            if (loading) {
+                loading.innerHTML += `<div style="color:red; background:white; padding:10px; margin-top:10px; border:1px solid red;">
+                    <strong>Error:</strong> ${msg}<br>
+                    <small>${url}:${line}:${col}</small>
+                </div>`;
+            }
+            return false;
+        };
+    </script>
+    <script src="../municipal_dashboard/js/vision_renderer.js"></script>
+    <script>
+        // API_BASE defined in worker_api.js
+        const VISION_API = API_BASE;
+        let currentReportId = null;
+        let currentTask = null;
+        let selectedFile = null;
+        let submissionLocked = false;
+
+        // Auth Check
+        const token = authGuard();
+        if (!token) {
+            document.body.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-screen p-6 text-center">
+                    <span class="material-symbols-outlined text-6xl text-slate-300 mb-4">lock</span>
+                    <h2 class="text-xl font-bold text-slate-800">Authentication Required</h2>
+                    <p class="text-slate-500 mt-2 mb-6">Please log in to respond to tasks.</p>
+                    <a href="worker_login.html" class="btn-primary">Go to Login</a>
+                </div>`;
+        } else {
+            init();
+        }
+
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            currentReportId = urlParams.get('id');
+            document.getElementById('reportIdDisplay').textContent = `#${currentReportId || '---'}`;
+
+            try {
+                let tasks = [];
+                if (typeof fetchMyTasks === 'function') {
+                    tasks = await fetchMyTasks();
+                } else {
+                    const res = await fetch(`${API_BASE}/reports/assigned/me`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (!res.ok) throw new Error("Failed to fetch tasks");
+                    tasks = await res.json();
+                }
+
+                if (!currentReportId) {
+                    if (!Array.isArray(tasks) || tasks.length === 0) {
+                        showError('No Assigned Tasks', 'You currently have no tasks to submit proof for.');
+                        return;
+                    }
+                    if (tasks.length === 1) {
+                        currentReportId = String(tasks[0].id);
+                        document.getElementById('reportIdDisplay').textContent = `#${currentReportId}`;
+                        window.history.replaceState({}, '', `review.html?id=${encodeURIComponent(currentReportId)}`);
+                    } else {
+                        renderTaskPicker(tasks);
+                        return;
+                    }
+                }
+
+                const task = tasks.find(t => String(t.id) === String(currentReportId));
+                if (!task) {
+                    showError('Task Not Found', 'This task is not assigned to you or does not exist.');
+                    return;
+                }
+
+                currentTask = task;
+
+                // Fetch Analysis Details
+                let analysis = {};
+                if (task.image_url) {
+                    const filename = task.image_url.split(/[/\\]/).pop();
+                    try {
+                        const analysisRes = await fetch(`${VISION_API}/vision/status/${filename}`);
+                        if (analysisRes.ok) {
+                            const data = await analysisRes.json();
+                            if (data.processed && data.civic_analysis) {
+                                analysis = data.civic_analysis;
+                                // Merge other metadata if present
+                                analysis.labels = data.labels || [];
+                                analysis.safe_search = data.safe_search || {};
+                                analysis.ai_generated = data.ai_generated;
+                            }
+                        }
+                    } catch (e) {
+                        console.warn("Analysis fetch failed", e);
+                    }
+                }
+
+                renderTask(task, analysis);
+
+            } catch (err) {
+                console.error(err);
+                showError('Error loading task', err.message);
+            }
+        }
+
+        function showError(title, msg) {
+            document.getElementById('loading').innerHTML = `
+                <div class="text-red-500">
+                    <p class="font-bold">${title}</p>
+                    <p class="text-sm">${msg}</p>
+                    <a href="task_list.html" class="btn-secondary mt-4">Return to List</a>
+                </div>`;
+        }
+
+        function renderTaskPicker(tasks) {
+            const loading = document.getElementById('loading');
+            loading.innerHTML = `
+                <div class="text-left w-full">
+                    <p class="text-slate-700 font-bold mb-3">Select an Assigned Task</p>
+                    <div class="space-y-2">
+                        ${tasks.map(task => `
+                            <a href="review.html?id=${encodeURIComponent(task.id)}"
+                                class="block p-3 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+                                <div class="flex justify-between items-center gap-2">
+                                    <span class="font-semibold text-slate-800">#${task.id} ${task.category || 'Task'}</span>
+                                    <span class="text-[10px] px-2 py-1 rounded-full bg-blue-50 text-blue-700 font-bold uppercase">${task.status || 'Assigned'}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1 line-clamp-1">${task.description || 'No description.'}</p>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>`;
+        }
+
+        async function renderTask(task, analysis) {
+            const content = document.getElementById('content');
+            const loading = document.getElementById('loading');
+
+            // Populate fields
+            document.getElementById('taskCategory').textContent = task.category || 'General Task';
+            document.getElementById('assignedOnLabel').textContent = new Date(task.created_at).toLocaleString();
+            document.getElementById('taskStatusLabel').textContent = task.status;
+            const locLabel = document.getElementById('locationLabel');
+            if (task.lat && task.long) {
+                locLabel.innerHTML = `
+                    <a href="map.html?id=${task.id}" class="text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-2 py-0.5 rounded transition-colors flex items-center gap-1 cursor-pointer font-medium" title="View on Map">
+                        <span class="material-symbols-outlined text-[16px]">location_on</span>
+                        <span>${task.location || 'Unknown Location'}</span>
+                        <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                    </a>`;
+            } else {
+                locLabel.textContent = task.location || 'Unknown';
+            }
+
+            // --- VISION UI RENDERING ---
+            try {
+                document.getElementById('visionUIContainer').style.display = 'block';
+
+                // Use shared renderer
+                // Check if analysis data needs adaptation or if renderer handles it
+                // Renderer expects 'data' object with civic_analysis, labels, etc.
+                // our 'analysis' variable here IS the civic_analysis object mostly.
+
+                // We need to reconstruct the full data object expected by renderer
+                const fullData = {
+                    civic_analysis: analysis || {}, // Ensure not null
+                    labels: analysis && analysis.labels ? analysis.labels : [],
+                    safe_search: analysis && analysis.safe_search ? analysis.safe_search : {},
+                    is_flagged: analysis && analysis.safe_search ? Object.values(analysis.safe_search).some(v => v && v.includes('LIKELY')) : false,
+                    filename: task.image_url ? task.image_url.split(/[/\\]/).pop() : 'Evidence',
+                    thumbnail: task.image_url && task.image_url.startsWith('http') ? null : `/uploads/${task.image_url}` // Mock path for now or use actual if known
+                };
+
+                // If image is remote, handle thumbnail differently or renderer handles it?
+                // Renderer tries http://127.0.0.1:8003${data.thumbnail}
+                // If task.image_url is absolute, we might need to adjust.
+                if (task.image_url && !task.image_url.startsWith('http')) {
+                    fullData.thumbnail = `/uploads/${task.image_url}`;
+                }
+
+                if (typeof renderVisionAnalysis === 'function') {
+                    renderVisionAnalysis('visionUIContainer', fullData);
+                } else {
+                    console.error("renderVisionAnalysis function missing");
+                    document.getElementById('visionUIContainer').innerHTML = "<p class='text-slate-500'>Analysis visualization unavailable.</p>";
+                }
+
+            } catch (err) {
+                console.error("Vision Rendering Error:", err);
+                document.getElementById('visionUIContainer').innerHTML = `<p class="text-red-500">Error displaying analysis.</p>`;
+            } finally {
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+            }
+
+            if (task.status === 'Resolved' && task.proof_url) {
+                const proofCard = document.getElementById('proofCard');
+                const proofFull = task.proof_url.startsWith('http') ? task.proof_url : `${API_BASE}/${task.proof_url}`;
+                proofCard.innerHTML = `
+                     <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-emerald-600">check_circle</span> Task Completed
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-2">Proof of work submitted.</p>
+                    <img src="${proofFull}" class="w-full h-48 object-cover rounded-lg">
+                `;
+                document.getElementById('submitBtn').classList.add('hidden');
+                submissionLocked = true;
+            }
+        }
+
+        function getSeverityClass(level) {
+            if (level <= 2) return 'minor';
+            if (level <= 4) return 'moderate';
+            if (level <= 6) return 'significant';
+            if (level <= 8) return 'severe';
+            return 'critical';
+        }
+
+        function previewProof(input) {
+            if (submissionLocked) return;
+            const preview = document.getElementById('proofPreview');
+            const placeholder = document.getElementById('uploadPlaceholder');
+            const fileInfo = document.getElementById('fileInfo');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                selectedFile = file;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+                fileInfo.textContent = `Selected: ${file.name}`;
+                fileInfo.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        async function submitWork() {
+            if (submissionLocked || !selectedFile || !currentReportId) return;
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-sm">refresh</span> Uploading...`;
+            try {
+                await uploadProof(currentReportId, selectedFile);
+                await updateTaskStatus(currentReportId, 'Resolved');
+                const overlay = document.getElementById('successOverlay');
+                overlay.classList.remove('hidden');
+                void overlay.offsetWidth;
+                overlay.classList.remove('opacity-0');
+                setTimeout(() => { window.location.href = 'task_list.html'; }, 2000);
+            } catch (error) {
+                console.error("Submission failed:", error);
+                alert(`Failed to submit work: ${error.message}`);
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+    </script>
+</body>
+
+</html>

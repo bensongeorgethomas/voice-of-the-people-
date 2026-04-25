@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civic Intelligence – Vision Upload</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/vision.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: { display: ["Inter"] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+    <div class="flex min-h-screen w-full">
+
+        <!-- ── Sidebar ─────────────────────────────────────────────── -->
+        <aside class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">Municipal Auth</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="dashboard.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Overview</span>
+                </a>
+                <a href="attendance.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">timer</span>
+                    <span class="font-medium">Attendance &amp; Timer</span>
+                </a>
+                <a href="complaints.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">report_problem</span>
+                    <span class="font-medium">Complaints Monitor</span>
+                </a>
+                <a href="heatmap.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">map</span>
+                    <span class="font-medium">Geospatial Heatmap</span>
+                </a>
+                <a href="workforce.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="font-medium">Workforce Dispatch</span>
+                </a>
+                <a href="vision_upload.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all active">
+                    <span class="material-symbols-outlined">image_search</span>
+                    <span class="font-medium">Vision Upload</span>
+                </a>
+                <a href="messages.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+                <a href="profile.html" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">My Profile</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button onclick="logout()" class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ── Main ────────────────────────────────────────────────── -->
+        <main class="flex-1 flex flex-col min-h-0 overflow-hidden relative">
+
+            <!-- Top bar (kept minimal, branding is inside vision-page) -->
+            <header class="bg-white dark:bg-[#1a2131] border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Vision Upload</h2>
+            </header>
+
+            <div class="flex-1 min-h-0 overflow-y-auto p-0">
+                <div class="vision-page" style="min-height:100%;">
+                    <div class="bg-mesh"></div>
+                    <div class="vision-container">
+
+                        <!-- ── Civic Intelligence Header ──────────── -->
+                        <div class="vision-header">
+                            <div class="vision-logo">
+                                <div class="vision-logo-icon">
+                                    <!-- Circular eye / scan icon matching screenshot -->
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2>Civic Intelligence</h2>
+                                    <div class="subtitle">Smart Incident Analysis Dashboard</div>
+                                </div>
+                            </div>
+                            <!-- History button with grid icon matching screenshot -->
+                            <button class="btn-history" id="toggleHistory" type="button">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                                </svg>
+                                History
+                            </button>
+                        </div>
+
+                        <!-- ── Upload Zone ────────────────────────── -->
+                        <div id="uploadSection">
+                            <div class="upload-zone" id="dropZone">
+                                <div class="upload-icon">
+                                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                    </svg>
+                                </div>
+                                <h3>Drop media here or click to browse</h3>
+                                <p>Supports images (JPEG, PNG, WebP, GIF) and videos (MP4, WebM)</p>
+                                <p class="upload-hint">Max 10 MB images · 50 MB videos</p>
+                                <input type="file" id="fileInput" hidden accept="image/*,video/*">
+                            </div>
+
+                            <div id="previewContainer" class="preview-card" style="display:none">
+                                <img id="previewImage" src="" alt="Preview">
+                                <video id="previewVideo" src="" controls style="display:none"></video>
+                                <div class="preview-info">
+                                    <span class="preview-name" id="previewName"></span>
+                                    <span class="preview-size" id="previewSize"></span>
+                                    <span class="preview-type" id="previewType"></span>
+                                </div>
+                                <div class="preview-actions">
+                                    <button class="vbtn vbtn-primary" id="uploadBtn" type="button">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                        </svg>
+                                        Scan &amp; Analyze Image
+                                    </button>
+                                    <button class="vbtn vbtn-ghost" id="cancelBtn" type="button">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ── Gallery Section ────────────────────── -->
+                        <div id="gallerySection" class="gallery-section">
+                            <div class="gallery-header">
+                                <h3><span class="material-symbols-outlined">collections</span> User Uploads</h3>
+                                <p>Select an existing report to scan with AI</p>
+                            </div>
+                            <div id="galleryGrid" class="gallery-grid">
+                                <div class="gallery-loading">Loading reports...</div>
+                            </div>
+                        </div>
+
+                        <!-- ── Processing ─────────────────────────── -->
+                        <div id="processingSection" class="processing-card" style="display:none">
+                            <div class="spinner"></div>
+                            <h3>Analysing Media</h3>
+                            <p class="processing-status" id="processingStatus">Uploading...</p>
+                            <p class="processing-detail" id="processingDetail">Preparing for AI analysis</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+
+                        <!-- ── Results ─────────────────────────────── -->
+                        <div id="resultsSection" style="display:none">
+
+                            <!-- Report header (matches screenshot) -->
+                            <div class="ci-report-header">
+                                <h3 class="ci-report-title">Civic Intelligence Report</h3>
+                                <div class="ci-report-actions">
+                                    <div id="shareGroup" class="share-group" style="display:flex;gap:8px;align-items:center;">
+                                        <span id="shareHint" style="font-size:11px;color:#94a3b8;margin-right:4px;"></span>
+                                        <button id="shareAdminBtn" class="vbtn vbtn-ghost" title="Open Admin Review" onclick="shareReport('admin')" type="button">
+                                            <span class="material-symbols-outlined" style="font-size:17px">admin_panel_settings</span>
+                                        </button>
+                                        <button id="shareCitizenBtn" class="vbtn vbtn-ghost" onclick="shareReport('citizen')" type="button">
+                                            <span class="material-symbols-outlined" style="font-size:17px">person</span>
+                                            Citizen
+                                        </button>
+                                        <button id="shareWorkerBtn" class="vbtn vbtn-ghost" onclick="shareReport('worker')" type="button" style="background:rgba(51,65,85,0.5);">
+                                            <span class="material-symbols-outlined" style="font-size:17px">engineering</span>
+                                            Workers
+                                        </button>
+                                    </div>
+                                    <button class="vbtn ci-new-report-btn" id="newUploadBtn" type="button">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                        New Report
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Authenticity Banner -->
+                            <div class="authenticity-banner" id="authenticityBanner" style="display:none;">
+                                <div class="authenticity-icon" id="authenticityIcon"></div>
+                                <div class="authenticity-content">
+                                    <div class="authenticity-title" id="authenticityTitle"></div>
+                                    <div class="authenticity-detail" id="authenticityDetail"></div>
+                                    <div class="authenticity-indicators" id="authenticityIndicators"></div>
+                                </div>
+                            </div>
+
+                            <!-- Image Details Card -->
+                            <div class="result-card image-details-card" id="imageDetailsCard">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                    IMAGE DETAILS
+                                </h4>
+                                <div class="image-details-grid" id="imageDetailsGrid">
+                                    <!-- populated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Severity Banner -->
+                            <div class="severity-banner">
+                                <div class="severity-gauge">
+                                    <div class="severity-fill" id="severityFill"></div>
+                                </div>
+                                <div class="severity-info">
+                                    <span class="severity-level" id="severityLevel">0/10</span>
+                                    <span class="severity-label" id="severityBannerLabel">Unknown</span>
+                                    <span class="urgency-badge" id="urgencyBadge">ROUTINE</span>
+                                </div>
+                            </div>
+
+                            <!-- Scene Assessment (full width – matches screenshot) -->
+                            <div class="result-card scene-card">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+                                    </svg>
+                                    SCENE ASSESSMENT
+                                </h4>
+                                <p class="scene-description" id="sceneDescription">No description available.</p>
+                                <div class="scene-meta">
+                                    <span class="incident-type-badge" id="incidentTypeBadge"></span>
+                                    <span class="location-type" id="locationTypeBadge"></span>
+                                </div>
+                            </div>
+
+                            <!-- Thumbnail + Root Cause side by side (matches screenshot) -->
+                            <div class="results-grid">
+                                <div class="result-card">
+                                    <h4>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                                            <polyline points="21 15 16 10 5 21"/>
+                                        </svg>
+                                        PROCESSED THUMBNAIL
+                                    </h4>
+                                    <div class="thumbnail-wrapper"><img id="resultThumbnail" src="" alt="Result"></div>
+                                    <p class="file-info" id="fileInfo"></p>
+                                </div>
+
+                                <div class="result-card cause-card">
+                                    <h4>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+                                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                        </svg>
+                                        ROOT CAUSE ANALYSIS
+                                    </h4>
+                                    <div id="causeContent"></div>
+                                </div>
+                            </div>
+
+                            <!-- Labels -->
+                            <div class="result-card">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                                        <line x1="7" y1="7" x2="7.01" y2="7"/>
+                                    </svg>
+                                    VISION AI LABELS
+                                </h4>
+                                <div class="top-label" id="topLabel"></div>
+                                <div id="labelsList" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+                            </div>
+
+                            <!-- Risks + Impact grid -->
+                            <div class="results-grid">
+                                <div class="result-card risks-card">
+                                    <h4>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                                        </svg>
+                                        PREDICTIVE RISKS
+                                    </h4>
+                                    <div id="risksTimeline"></div>
+                                </div>
+
+                                <div class="result-card impact-card">
+                                    <h4>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        </svg>
+                                        PUBLIC SAFETY IMPACT
+                                    </h4>
+                                    <div id="impactContent"></div>
+                                </div>
+                            </div>
+
+                            <!-- Content Safety -->
+                            <div class="result-card">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <polyline points="9 12 11 14 15 10"/>
+                                    </svg>
+                                    CONTENT SAFETY
+                                </h4>
+                                <div class="safesearch-status" id="safesearchStatus">✅ Content Safe</div>
+                                <div id="safesearchDetails"></div>
+                            </div>
+
+                            <!-- Recommended Actions -->
+                            <div class="result-card actions-card">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                                        <line x1="8" y1="18" x2="21" y2="18"/>
+                                        <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+                                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                                    </svg>
+                                    RECOMMENDED ACTIONS
+                                </h4>
+                                <div id="actionsList"></div>
+                            </div>
+
+                            <!-- Video Temporal Analysis (shown only for videos) -->
+                            <div class="result-card video-card" id="videoCard" style="display:none;">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="23 7 16 12 23 17 23 7"/>
+                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                                    </svg>
+                                    VIDEO TEMPORAL ANALYSIS
+                                </h4>
+                                <div class="video-content" id="videoContent"></div>
+                            </div>
+
+                            <!-- Environmental Context -->
+                            <div class="result-card env-card">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="5"/>
+                                        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                                        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                                    </svg>
+                                    ENVIRONMENTAL CONTEXT
+                                </h4>
+                                <div class="env-content" id="envContent"></div>
+                            </div>
+
+                            <!-- Severity Justification -->
+                            <div class="result-card justification-card">
+                                <h4>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                        <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                                        <polyline points="10 9 9 9 8 9"/>
+                                    </svg>
+                                    SEVERITY JUSTIFICATION
+                                </h4>
+                                <p class="justification-text" id="justificationText"></p>
+                            </div>
+
+                        </div><!-- /resultsSection -->
+
+                        <!-- ── History Section ─────────────────────── -->
+                        <div id="historySection" style="display:none">
+                            <div class="ci-report-header">
+                                <h3 class="ci-report-title">Processing History</h3>
+                                <button class="vbtn vbtn-ghost" id="closeHistory" type="button">← Back to upload</button>
+                            </div>
+                            <div class="history-grid" id="historyGrid"></div>
+                        </div>
+
+                    </div><!-- /vision-container -->
+                </div><!-- /vision-page -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Worker Picker Modal -->
+    <div id="workerPickerModal" class="worker-picker-modal" style="display:none;" aria-hidden="true">
+        <div class="worker-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="workerPickerTitle">
+            <div class="worker-picker-header">
+                <h4 id="workerPickerTitle">Assign Report To Worker</h4>
+                <button id="workerPickerCloseBtn" class="worker-picker-close" type="button" aria-label="Close">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <p id="workerPickerStatus" class="worker-picker-status">Loading workers...</p>
+            <div id="workerPickerList" class="worker-picker-list"></div>
+            <div class="worker-picker-actions">
+                <button id="workerPickerCancelBtn" class="vbtn vbtn-ghost" type="button">Cancel</button>
+                <button id="workerPickerAssignBtn" class="vbtn vbtn-primary" type="button" disabled>Assign Worker</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/municipal_api.js"></script>
+    <script>
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/index.html';
+        }
+    </script>
+    <script src="js/vision.js"></script>
+</body>
+
+</html>

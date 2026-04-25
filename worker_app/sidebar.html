@@ -1,0 +1,49 @@
+<aside class="fixed top-0 left-0 h-full bg-white border-r border-slate-200 z-40 w-16 md:w-64 flex flex-col transition-all duration-300 overflow-y-auto">
+    <div class="h-16 md:h-20 flex items-center justify-center md:justify-start md:px-6 border-b border-slate-100 shrink-0">
+        <span class="material-symbols-outlined text-3xl text-blue-600">work_history</span>
+        <span class="font-bold text-xl text-slate-800 ml-3 hidden md:block">Worker App</span>
+    </div>
+
+    <nav class="flex-1 py-6 flex flex-col gap-2" id="sidebar-nav-links">
+        <a href="task_list.html" data-page="task_list.html task_detail.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">assignment</span>
+            <span class="font-medium ml-3 hidden md:block">My Tasks</span>
+        </a>
+        <a href="attendance.html" data-page="attendance.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">calendar_month</span>
+            <span class="font-medium ml-3 hidden md:block">Attendance</span>
+        </a>
+        <a href="leave.html" data-page="leave.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">event_busy</span>
+            <span class="font-medium ml-3 hidden md:block">Leave</span>
+        </a>
+        <a href="payment.html" data-page="payment.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">payments</span>
+            <span class="font-medium ml-3 hidden md:block">Payments</span>
+        </a>
+        <a href="worker_profile.html" data-page="worker_profile.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">person</span>
+            <span class="font-medium ml-3 hidden md:block">My Profile</span>
+        </a>
+        <a href="review.html" data-page="review.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">analytics</span>
+            <span class="font-medium ml-3 hidden md:block">Analysis Tool</span>
+        </a>
+        <a href="map.html" data-page="map.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon mb-1 md:mb-0">map</span>
+            <span class="font-medium ml-3 hidden md:block">Map View</span>
+        </a>
+        <a href="messages.html" data-page="messages.html" class="nav-link flex items-center px-4 py-3 mx-2 rounded-xl text-slate-500 hover:bg-slate-50 active-press justify-center md:justify-start transition-colors">
+            <span class="material-symbols-outlined icon">chat</span>
+            <span class="font-medium ml-3 hidden md:block">Messages</span>
+        </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100 shrink-0">
+        <button onclick="logout()"
+            class="w-full flex items-center px-2 py-3 text-rose-500 hover:bg-rose-50 rounded-xl active-press justify-center md:justify-start overflow-hidden transition-colors">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="font-medium ml-3 hidden md:block">Sign Out</span>
+        </button>
+    </div>
+</aside>

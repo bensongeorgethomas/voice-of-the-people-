@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heatmap Analysis - Voice of the People</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen overflow-hidden">
+
+    <div class="flex h-full w-full">
+
+        <!-- SIDEBAR -->
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">Municipal Auth</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Overview</span>
+                </a>
+                <a href="attendance.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">timer</span>
+                    <span class="font-medium">Attendance & Timer</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">report_problem</span>
+                    <span class="font-medium">Complaints Monitor</span>
+                </a>
+                <a href="heatmap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all active">
+                    <span class="material-symbols-outlined">map</span>
+                    <span class="font-medium">Geospatial Heatmap</span>
+                </a>
+                <a href="workforce.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="font-medium">Workforce Dispatch</span>
+                </a>
+                <a href="vision_upload.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+
+                    <span class="material-symbols-outlined">image_search</span>
+
+                    <span class="font-medium">Vision Upload</span>
+
+                </a>
+
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">My Profile</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <div id="map" class="w-full h-full z-0"></div>
+
+            <!-- OVERLAY CONTROLS -->
+            <div
+                class="absolute top-4 right-4 z-[1000] bg-white dark:bg-[#1a2131] p-2 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+                <button onclick="toggleLayer('heat')"
+                    class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200">
+                    <span class="material-symbols-outlined text-rose-500">blur_on</span>
+                    Toggle Heatmap
+                </button>
+                <button onclick="toggleLayer('pins')"
+                    class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-bold text-slate-700 dark:text-slate-200">
+                    <span class="material-symbols-outlined text-blue-500">pin_drop</span>
+                    Toggle Pins
+                </button>
+            </div>
+
+            <!-- LOADING OVERLAY -->
+            <div id="loader"
+                class="absolute inset-0 bg-white/80 dark:bg-slate-900/80 z-[2000] flex items-center justify-center backdrop-blur-sm">
+                <div class="flex flex-col items-center gap-3">
+                    <span class="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></span>
+                    <p class="font-bold text-slate-600 dark:text-slate-300">Loading Geospatial Data...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="js/municipal_api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        let map;
+        let heatLayer;
+        let markerLayer;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            authGuard();
+
+            // Init Map
+            map = L.map('map', {
+                zoomControl: false,
+                attributionControl: false
+            }).setView([9.5916, 76.5222], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+            const reports = await fetchComplaints();
+            document.getElementById('loader').classList.add('hidden');
+
+            if (reports.length > 0) {
+                // Center map on first report
+                if (reports[0].lat && reports[0].long) {
+                    map.setView([reports[0].lat, reports[0].long], 13);
+                }
+
+                // Prepare Data for Layers
+                const heatPoints = reports
+                    .filter(r => r.lat && r.long)
+                    .map(r => [r.lat, r.long, r.severity ? r.severity * 100 : 50]); // Intensity based on severity
+
+                // Heatmap Layer
+                heatLayer = L.heatLayer(heatPoints, {
+                    radius: 25,
+                    blur: 15,
+                    maxZoom: 17,
+                }).addTo(map);
+
+                // Marker Layer (Pins)
+                markerLayer = L.layerGroup();
+                reports.forEach(r => {
+                    if (r.lat && r.long) {
+                        const marker = L.marker([r.lat, r.long]).bindPopup(`
+                            <div class="font-sans p-1">
+                                <div class="flex items-center justify-between mb-2">
+                                     <span class="text-[10px] uppercase font-bold text-slate-400">#${r.id}</span>
+                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${r.status === 'Resolved' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${r.status}</span>
+                                </div>
+                                <h4 class="font-bold text-sm mb-1 text-slate-900">${r.category}</h4>
+                                <p class="text-xs text-slate-500 mb-3">${r.description.substring(0, 50)}...</p>
+                                <a href="complaints.html?id=${r.id}" class="block text-center bg-primary text-white text-xs font-bold py-2 rounded-lg hover:bg-blue-700">View Details</a>
+                            </div>
+                         `);
+                        markerLayer.addLayer(marker);
+                    }
+                });
+                // Initially don't add marker layer to map to keep it clean, or do add it
+                // Let's add it by default too
+                markerLayer.addTo(map);
+            }
+        });
+
+        function toggleLayer(type) {
+            if (type === 'heat') {
+                if (map.hasLayer(heatLayer)) map.removeLayer(heatLayer);
+                else map.addLayer(heatLayer);
+            } else if (type === 'pins') {
+                if (map.hasLayer(markerLayer)) map.removeLayer(markerLayer);
+                else map.addLayer(markerLayer);
+            }
+        }
+    </script>
+</body>
+
+</html>

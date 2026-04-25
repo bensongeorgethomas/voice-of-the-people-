@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Analysis Review - Voice of the People</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/vision.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen overflow-hidden">
+
+    <div class="flex h-full w-full">
+
+        <!-- SIDEBAR -->
+      <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">Municipal Auth</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all active">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Overview</span>
+                </a>
+                <a href="attendance.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">timer</span>
+                    <span class="font-medium">Attendance & Timer</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">report_problem</span>
+                    <span class="font-medium">Complaints Monitor</span>
+                </a>
+                <a href="heatmap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">map</span>
+                    <span class="font-medium">Geospatial Heatmap</span>
+                </a>
+                <a href="workforce.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="font-medium">Workforce Dispatch</span>
+                </a>
+                <a href="vision_upload.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+
+                    <span class="material-symbols-outlined">image_search</span>
+
+                    <span class="font-medium">Vision Upload</span>
+
+                </a>
+
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">My Profile</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <header
+                class="bg-white dark:bg-[#1a2131] border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Analysis Review</h2>
+                <div class="text-sm text-slate-500">Report ID: <span id="headerReportId">Loading...</span></div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-0">
+
+                <!-- ═══ VISION PAGE WRAPPER ═══ -->
+                <div class="vision-page" style="min-height: 100%;">
+                    <div class="bg-mesh"></div>
+                    <div class="vision-container">
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="processing-card">
+                            <div class="spinner"></div>
+                            <h3>Loading Analysis Data</h3>
+                            <p class="processing-status">Fetching report details...</p>
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="errorState" class="processing-card"
+                            style="display:none; border-color: var(--vcritical);">
+                            <div class="upload-icon" style="color: var(--vcritical);">
+                                <span class="material-symbols-outlined" style="font-size: 48px;">error</span>
+                            </div>
+                            <h3>Error Loading Report</h3>
+                            <p class="processing-status" id="errorMessage" style="color: var(--vcritical);">Unknown
+                                error occurred.</p>
+                            <button onclick="window.location.reload()" class="vbtn vbtn-ghost mt-4">Retry</button>
+                        </div>
+
+                        <!-- ═══ RESULTS SECTION (Copied from vision_upload.html) ═══ -->
+                        <div id="resultsSection" style="display:none">
+                            <div class="results-header">
+                                <h3>📊 Analysis Report</h3>
+                                <div class="flex gap-2">
+                                    <button class="vbtn vbtn-ghost" onclick="window.print()">
+                                        <span class="material-symbols-outlined">print</span>
+                                        Print
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Authenticity Banner -->
+                            <div id="authenticityBanner" class="authenticity-banner" style="display:none;">
+                                <div class="authenticity-icon" id="authenticityIcon"></div>
+                                <div>
+                                    <div class="authenticity-title" id="authenticityTitle"></div>
+                                    <div class="authenticity-detail" id="authenticityDetail"></div>
+                                    <div class="authenticity-indicators" id="authenticityIndicators"></div>
+                                </div>
+                            </div>
+
+                            <!-- Severity Banner -->
+                            <div class="severity-banner">
+                                <div class="severity-gauge">
+                                    <div class="severity-fill" id="severityFill"></div>
+                                </div>
+                                <div class="severity-info">
+                                    <span class="severity-level" id="severityLevel">0/10</span>
+                                    <span class="severity-label" id="severityBannerLabel">Unknown</span>
+                                    <span class="urgency-badge" id="urgencyBadge">ROUTINE</span>
+                                </div>
+                            </div>
+
+                            <!-- Results Grid -->
+                            <div class="results-grid">
+                                <!-- Scene Description -->
+                                <div class="result-card scene-card">
+                                    <h4>🏙️ Scene Analysis</h4>
+                                    <p class="scene-description" id="sceneDescription">No description available.</p>
+                                    <div class="scene-meta">
+                                        <span class="incident-type-badge" id="incidentTypeBadge"></span>
+                                        <span class="location-type" id="locationTypeBadge"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Thumbnail -->
+                                <div class="result-card">
+                                    <h4>🖼️ Evidence</h4>
+                                    <div class="thumbnail-wrapper"><img id="resultThumbnail" src="" alt="Result"></div>
+                                    <p class="file-info" id="fileInfo"></p>
+                                </div>
+                            </div>
+
+                            <!-- Root Cause -->
+                            <div class="result-card cause-card">
+                                <h4>🔍 Root Cause Analysis</h4>
+                                <div id="causeContent"></div>
+                            </div>
+
+                            <!-- Vision AI Labels -->
+                            <div class="result-card">
+                                <h4>🏷️ Vision AI Labels</h4>
+                                <div class="top-label" id="topLabel"></div>
+                                <div id="labelsList" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+                            </div>
+
+                            <div class="results-grid">
+                                <!-- Predictive Risks -->
+                                <div class="result-card risks-card">
+                                    <h4>⚠️ Predictive Risks</h4>
+                                    <div id="risksTimeline"></div>
+                                </div>
+
+                                <!-- Public Safety Impact -->
+                                <div class="result-card impact-card">
+                                    <h4>🛡️ Public Safety Impact</h4>
+                                    <div id="impactContent"></div>
+                                </div>
+                            </div>
+
+                            <!-- SafeSearch -->
+                            <div class="result-card">
+                                <h4>🔒 Content Safety</h4>
+                                <div class="safesearch-status" id="safesearchStatus">✅ Content Safe</div>
+                                <div id="safesearchDetails"></div>
+                            </div>
+
+                            <!-- Recommended Actions -->
+                            <div class="result-card actions-card">
+                                <h4>📋 Recommended Actions</h4>
+                                <div id="actionsList"></div>
+                            </div>
+
+                            <!-- Video Temporal Analysis -->
+                            <div class="result-card" id="videoCard" style="display:none;">
+                                <h4>🎬 Video Temporal Analysis</h4>
+                                <div id="videoContent"></div>
+                            </div>
+
+                            <!-- Environmental Context -->
+                            <div class="result-card env-card">
+                                <h4>🌿 Environmental Context</h4>
+                                <div class="env-content" id="envContent"></div>
+                            </div>
+
+                            <!-- Severity Justification -->
+                            <div class="result-card justification-card">
+                                <h4>📝 Severity Justification</h4>
+                                <p class="justification-text" id="justificationText"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/municipal_api.js"></script>
+    <script src="js/review.js"></script>
+</body>
+
+</html>

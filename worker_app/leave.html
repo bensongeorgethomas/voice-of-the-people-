@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Leave Management - Worker App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-slate-100 to-blue-50 h-screen w-screen overflow-hidden flex">
+
+    <div id="worker-sidebar-container"></div>
+
+    <div class="ml-16 md:ml-64 h-full w-full flex flex-col transition-all duration-300 relative">
+
+        <header class="bg-white p-4 pt-8 md:pt-4 shadow-sm z-30 safe-area-pt shrink-0 flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-bold text-slate-800">Leave Management</h1>
+                <p class="text-slate-500 text-xs">Request time off and view leave history</p>
+            </div>
+            <div class="text-right">
+                <p id="header-worker-name" class="text-sm font-bold text-slate-700">Loading...</p>
+                <div class="flex items-center justify-end gap-1 mt-1 text-emerald-600 font-bold text-xs bg-emerald-50 px-2 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Online
+                </div>
+            </div>
+        </header>
+
+        <main class="p-6 flex flex-col xl:flex-row gap-6 flex-1 overflow-y-auto safe-area-pb">
+            <!-- Left Panel: Leave Balances & Request Form -->
+            <div class="w-full xl:w-1/3 flex flex-col gap-6">
+                <!-- Balance Cards -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                    <h2 class="font-bold text-slate-800 text-sm uppercase tracking-wide mb-4">Your Balances</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center relative overflow-hidden">
+                            <span class="material-symbols-outlined text-blue-200 absolute -right-2 -bottom-2 text-6xl">sick</span>
+                            <p class="text-xs font-semibold text-blue-600 mb-1 relative z-10">Sick Leave</p>
+                            <p class="text-2xl font-bold text-blue-800 relative z-10" id="balance-sick">- <span class="text-sm text-blue-600 font-medium">Days</span></p>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-center relative overflow-hidden">
+                            <span class="material-symbols-outlined text-emerald-200 absolute -right-2 -bottom-2 text-6xl">beach_access</span>
+                            <p class="text-xs font-semibold text-emerald-600 mb-1 relative z-10">Casual Leave</p>
+                            <p class="text-2xl font-bold text-emerald-800 relative z-10" id="balance-casual">- <span class="text-sm text-emerald-600 font-medium">Days</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Form -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                    <h2 class="font-bold text-slate-800 flex items-center gap-2 mb-6">
+                        <span class="material-symbols-outlined text-blue-500">add_circle</span>
+                        New Leave Request
+                    </h2>
+
+                    <form onsubmit="submitLeave(event)" class="flex flex-col gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-2">Leave Type</label>
+                            <select id="leave-type" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none font-medium text-slate-700">
+                                <option value="sick">Sick Leave</option>
+                                <option value="casual">Casual Leave</option>
+                                <option value="emergency">Emergency Unpaid</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-2">From Date</label>
+                                <input type="date" id="leave-from" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium text-slate-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-2">To Date</label>
+                                <input type="date" id="leave-to" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none font-medium text-slate-700">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-2">Reason (Optional)</label>
+                            <textarea id="leave-reason" rows="3" placeholder="Briefly describe your reason..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm text-slate-700 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-sm mt-2 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">send</span>
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Panel: Leave History -->
+            <div class="w-full xl:w-2/3 bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-extrabold text-xl text-slate-800">Leave History</h2>
+                    <div class="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm text-sm font-medium text-slate-600">
+                        <span class="material-symbols-outlined text-xl">filter_list</span>
+                        All Time
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4" id="leave-history-container">
+                    <div class="text-center py-10 text-slate-400">Loading leave history...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/worker_api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            authGuard();
+            document.getElementById('header-worker-name').innerText = localStorage.getItem('worker_name') || 'Field Worker';
+        });
+
+        function submitLeave(e) {
+            e.preventDefault();
+            alert('Leave request feature simulated! Backend integration needed.');
+        }
+    </script>
+</body>
+</html>

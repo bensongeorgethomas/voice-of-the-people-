@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Login | Voice of the People</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#8b5cf6",
+            "background-light": "#f6f6f8",
+            "background-dark": "#0f091a",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: "Public Sans", sans-serif
+    }
+
+    .material-symbols-outlined {
+      font-size: 24px
+    }
+
+    /* Custom Checkbox Tick */
+    .custom-checkbox:checked {
+      background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAI96WkOAAOwOByWho3cPmFZwwCniBaWwt3A6TxCJI0SjIbIGmzpUGmDnc7eJR9pAu5TRC6xIWnaJkBhE4a3m8gcrOip5W1JIyVV8qSxRqqlhAlC04nbw--21mNm4_vmDHWv06p6owVRABwXjwT4JQM7ArmDm9akLzWcRqHoWvqrdtd0XdVd4hvLOShIr_cSg2_lSYe-ZbbsBGuUReUm9ipIZQ4J0uIS7Z882qm0w_8BG1Rka8n4lzS5DGRufzo53B5fz3JtSFh6hkl)
+    }
+
+    /* Sidebar specific styles */
+    .sidebar-active-link {
+      background-color: rgba(36, 99, 235, 0.1);
+      color: #2463eb;
+    }
+
+    @media (min-width: 1024px) {
+      .main-content-offset {
+        margin-left: 16rem;
+        /* Adjusts main content for the 64px sidebar */
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+  <div class="flex min-h-screen w-full flex-col lg:flex-row">
+    <div class="relative hidden lg:flex lg:w-1/2 flex-col justify-center items-center bg-zinc-900 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <div class="w-full h-full bg-center bg-no-repeat bg-cover opacity-60"
+          data-alt="Clean modern city street with trees and contemporary architecture"
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRysdPg4Td-zF-X_Ztc3lZQZc6d19hlzq60Fiy3_LvD8k9pEcNiu5CgQxLb-jWo4HQ7j6eia-hGS7SIWN8kYjb0gCWXA75z3yo4kaw3hzb3Aeb2Z9MCRv8sIg3Q94cVta_8tcLkhpjO8lFlrvlj1j0GDPl_U01uRWppQjiHa-jdbzL2vTzOYlTEYHL7nhe7kT7jHUIjfIk4k6UE3moSxPIdjpg6piB7UCT7FODggagvkJlIMDLADIiypj0ci0MlJYR2SqydiCKecS4");'>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+      </div>
+      <div class="relative z-10 px-12 text-center">
+        <div class="flex items-center justify-center mb-6">
+          <div class="bg-primary p-3 rounded-xl shadow-lg">
+            <span class="material-symbols-outlined text-white text-4xl">campaign</span>
+          </div>
+        </div>
+        <h1 class="text-white text-5xl font-black leading-tight tracking-tight mb-4">
+          Voice of the People
+        </h1>
+        <p class="text-white/80 text-lg max-w-md mx-auto font-light">
+          Join thousands of citizens in shaping the future of our local community.
+        </p>
+      </div>
+      <div class="absolute bottom-10 left-12 text-white/50 text-sm">
+        © 2024 Voice of the People Platform
+      </div>
+    </div>
+    <div class="flex flex-1 flex-col justify-center items-center px-6 py-12 lg:px-24 bg-white dark:bg-background-dark">
+      <div class="w-full max-w-[440px]">
+        <div class="mb-10 text-left">
+          <div class="lg:hidden flex items-center gap-2 mb-8">
+            <span class="material-symbols-outlined text-primary text-3xl">campaign</span>
+            <span class="text-xl font-bold text-[#0e121b] dark:text-white">Voice of the People</span>
+          </div>
+          <h2 class="text-[#0e121b] dark:text-white text-[32px] font-bold leading-tight mb-2">Welcome Back</h2>
+          <p class="text-[#4d6599] dark:text-zinc-400 text-base">Please enter your details to sign in.</p>
+        </div>
+        <form class="space-y-6" onsubmit="event.preventDefault();">
+          <div class="flex flex-col gap-2">
+            <label class="text-[#0e121b] dark:text-white text-base font-medium leading-normal">Email</label>
+            <div class="flex w-full items-stretch rounded-lg group">
+              <input id="login-email"
+                class="form-input flex w-full min-w-0 flex-1 rounded-lg rounded-r-none border-r-0 text-[#0e121b] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 border-[#d0d7e7] dark:border-zinc-700 bg-transparent h-14 placeholder:text-[#4d6599] p-[15px] text-base font-normal"
+                placeholder="Enter your email address" type="email" />
+              <div
+                class="text-[#4d6599] flex border border-[#d0d7e7] dark:border-zinc-700 bg-transparent items-center justify-center pr-[15px] rounded-r-lg border-l-0">
+                <span class="material-symbols-outlined">mail</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-[#0e121b] dark:text-white text-base font-medium leading-normal">Password</label>
+            <div class="flex w-full items-stretch rounded-lg group">
+              <input id="login-password"
+                class="form-input flex w-full min-w-0 flex-1 rounded-lg rounded-r-none border-r-0 text-[#0e121b] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 border-[#d0d7e7] dark:border-zinc-700 bg-transparent h-14 placeholder:text-[#4d6599] p-[15px] text-base font-normal"
+                placeholder="Enter your password" type="password" />
+              <div
+                class="text-[#4d6599] flex border border-[#d0d7e7] dark:border-zinc-700 bg-transparent items-center justify-center pr-[15px] rounded-r-lg border-l-0">
+                <span class="material-symbols-outlined">lock</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between py-2">
+            <div class="flex items-center gap-2">
+              <input
+                class="custom-checkbox h-5 w-5 rounded border-[#d0d7e7] dark:border-zinc-700 bg-transparent text-primary focus:ring-primary/20 focus:ring-offset-0"
+                id="remember" type="checkbox" />
+              <label class="text-[#0e121b] dark:text-zinc-300 text-sm font-medium cursor-pointer"
+                for="remember">Remember Me</label>
+            </div>
+          </div>
+          <button id="login-btn"
+            class="w-full bg-primary hover:bg-blue-700 text-white font-bold h-14 rounded-lg transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+            type="submit">
+            <span>Sign In</span>
+            <span class="material-symbols-outlined text-[20px]">login</span>
+          </button>
+        </form>
+        <script src="../js/api.js"></script>
+        <script>
+          // Clear any existing session data when landing on login page
+          localStorage.clear();
+
+          document.getElementById('login-btn').addEventListener('click', async () => {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+              const data = await login(email, password);
+
+              if (typeof captureUserLocationForChatbot === "function") {
+                await captureUserLocationForChatbot({ timeoutMs: 3000, maximumAgeMs: 5 * 60 * 1000 });
+              }
+
+              // --- FIX: Store the token in localStorage so other pages can see it ---
+              // Checks for either 'access_token' or 'token' depending on your API structure
+              if (data.access_token) {
+                localStorage.setItem('token', data.access_token);
+              } else if (data.token) {
+                localStorage.setItem('token', data.token);
+              }
+              // ---------------------------------------------------------------------
+
+              // Redirect based on role
+              if (data.role === "Citizen") {
+                window.location.href = "userpage.html";
+              } else if (data.role === "FieldWorker") {
+                window.location.href = "../worker_app/task_list.html";
+              } else if (data.role === "Admin") {
+                window.location.href = "../admin/useradminandsystem.html";
+              } else if (data.role === "MunicipalAdmin") {
+                window.location.href = "../municipal_dashboard/dashboard.html";
+              } else {
+                // Fallback
+                window.location.href = "userpage.html";
+              }
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+        </script>
+        <div class="mt-10 text-center">
+          <p class="text-[#4d6599] dark:text-gray-400 text-sm">
+            Don't have an account?
+            <a class="text-primary font-bold hover:underline ml-1" href="usersignup.html">Sign Up</a>
+          </p>
+        </div>
+      </div>
+      <div class="lg:hidden mt-auto pt-10 text-zinc-400 text-xs text-center">
+        © 2024 Voice of the People Platform
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

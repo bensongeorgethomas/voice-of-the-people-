@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Analysis - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="../municipal_dashboard/css/vision.css" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8b5cf6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f091a",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        /* --- GALLERY STYLES --- */
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .gallery-info {
+            padding: 16px;
+        }
+
+        .gallery-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-analyzed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .status-high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+
+        /* Severity Gauge */
+        .severity-banner {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .severity-gauge {
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .severity-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1s ease;
+        }
+
+        .severity-fill.severity-minor {
+            background: #34d399;
+        }
+
+        .severity-fill.severity-moderate {
+            background: #a3e635;
+        }
+
+        .severity-fill.severity-significant {
+            background: #fbbf24;
+        }
+
+        .severity-fill.severity-severe {
+            background: #fb923c;
+        }
+
+        .severity-fill.severity-critical {
+            background: #ef4444;
+        }
+
+        .severity-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .severity-level {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .severity-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .urgency-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: auto;
+            text-transform: uppercase;
+        }
+
+        .urgency-routine {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .urgency-elevated {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .urgency-urgent {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .urgency-emergency {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Vision Cards */
+        .vision-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .vision-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .scene-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .scene-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .incident-type-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #dbeafe;
+            text-transform: uppercase;
+        }
+
+        .location-type {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            text-transform: capitalize;
+        }
+
+        /* Risks */
+        .risk-item {
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #cbd5e1;
+            background: #f8fafc;
+            margin-bottom: 10px;
+        }
+
+        .risk-item.risk-prob-medium {
+            border-left-color: #fbbf24;
+        }
+
+        .risk-item.risk-prob-high {
+            border-left-color: #fb923c;
+        }
+
+        .risk-item.risk-prob-very_high {
+            border-left-color: #ef4444;
+        }
+
+        .risk-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .risk-probability {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        .risk-desc {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+
+        .risk-mitigation {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* SafeSearch */
+        .safesearch-status {
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .safesearch-status.safe {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .safesearch-status.flagged {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .safesearch-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.85rem;
+        }
+
+        /* Actions */
+        .action-item {
+            display: flex;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .action-priority {
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .action-text {
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        /* Labels and Cause */
+        .vision-label {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+
+        .cause-main {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .cause-conf {
+            font-size: 0.75rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200">
+    <div class="max-w-5xl mx-auto p-4 md:p-8">
+        <!-- HEADER -->
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl font-bold text-slate-800" id="pageTitle">My Reports</h1>
+            <button id="backBtn" onclick="showGalleryView()"
+                class="hidden px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium hover:bg-slate-50 flex items-center gap-2 text-slate-600 transition-colors">
+                <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Gallery
+            </button>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading" class="flex flex-col items-center justify-center py-20 text-slate-500">
+            <span class="material-symbols-outlined text-4xl mb-4 animate-spin">progress_activity</span>
+            <p>Loading your reports...</p>
+        </div>
+
+        <!-- GALLERY VIEW -->
+        <div id="galleryView" class="hidden">
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Items populated via JS -->
+            </div>
+            <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 text-slate-400">
+                <span class="material-symbols-outlined text-6xl mb-4 text-slate-200">folder_open</span>
+                <p class="text-lg font-medium text-slate-500">No reports found.</p>
+                <a href="reportissue.html" class="mt-4 text-blue-600 hover:text-blue-700 font-semibold">Submit a new
+                    report</a>
+            </div>
+        </div>
+
+        <!-- DETAIL VISION UI VIEW -->
+        <div id="visionDetailView" class="hidden vision-page">
+            <!-- Content rendered by vision_renderer.js -->
+        </div>
+    </div>
+
+    <script src="../municipal_dashboard/js/vision_renderer.js"></script>
+    <script>
+        const API_BASE = 'http://127.0.0.1:8003';
+        const VISION_API = API_BASE;
+
+        // Auth Check
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = '/index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const reportId = urlParams.get('id');
+
+            try {
+                // 1. Get Current User Info
+                const userRes = await fetch(`${API_BASE}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!userRes.ok) throw new Error('Authentication failed');
+                const user = await userRes.json();
+
+                if (reportId) {
+                    await loadReportDetails(reportId, user);
+                } else {
+                    await loadGallery(user);
+                }
+
+            } catch (e) {
+                console.error("Error:", e);
+                document.getElementById('loading').innerHTML = `<p class="text-red-500">Error: ${e.message}</p><br><a href='userlogin.html' class="underline">Login again</a>`;
+            }
+        });
+
+        // --- HELPER FUNCTIONS ---
+        function getSeverityClass(level) {
+            if (level <= 2) return 'minor';
+            if (level <= 4) return 'moderate';
+            if (level <= 6) return 'significant';
+            if (level <= 8) return 'severe';
+            return 'critical';
+        }
+
+        function getStatusClass(status) {
+            switch ((status || '').toLowerCase()) {
+                case 'resolved': return 'status-resolved';
+                case 'analyzed': return 'status-analyzed';
+                case 'pending': return 'status-pending';
+                case 'high': return 'status-high';
+                default: return 'status-pending';
+            }
+        }
+
+        async function getDisplayStatus(report) {
+            const status = report?.status || 'Pending';
+            if (String(status).toLowerCase() !== 'pending') return status;
+
+            // If pending, check if analysis exists
+            if (!report.image_url) return status;
+
+            const filename = report.image_url.split(/[/\\]/).pop();
+            try {
+                const vRes = await fetch(`${VISION_API}/vision/status/${encodeURIComponent(filename)}?t=${Date.now()}`);
+                if (vRes.ok) {
+                    const vData = await vRes.json();
+                    if (vData?.processed) return 'Analyzed';
+                }
+            } catch (err) { }
+            return status;
+        }
+
+        // --- GALLERY VIEW ---
+        async function loadGallery(user) {
+            document.getElementById('pageTitle').textContent = 'My Reports';
+            document.getElementById('backBtn').classList.add('hidden');
+            document.getElementById('visionDetailView').classList.add('hidden');
+            document.getElementById('galleryView').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+
+            // Clear ref param
+            window.history.replaceState({}, '', 'review.html');
+
+            try {
+                const res = await fetch(`${API_BASE}/reports`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) throw new Error('Failed to fetch reports');
+
+                const allReports = await res.json();
+                const myReports = allReports.filter(r => r.user_email === user.email || r.user_id === user.id);
+                myReports.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                // Process statuses
+                const reportsWithStatus = await Promise.all(
+                    myReports.map(async (r) => ({ ...r, displayStatus: await getDisplayStatus(r) }))
+                );
+
+                const grid = document.getElementById('galleryGrid');
+                grid.innerHTML = '';
+
+                if (reportsWithStatus.length === 0) {
+                    document.getElementById('emptyState').classList.remove('hidden');
+                } else {
+                    document.getElementById('emptyState').classList.add('hidden');
+                    reportsWithStatus.forEach(report => {
+                        const div = document.createElement('div');
+                        div.className = 'gallery-item';
+
+                        let imgSrc = report.image_url;
+                        if (imgSrc && !imgSrc.startsWith('http')) {
+                            imgSrc = `${API_BASE}/${imgSrc}`; // Backend serves files
+                        }
+                        if (!imgSrc) imgSrc = 'https://placehold.co/300x200?text=No+Image';
+
+                        const statusClass = getStatusClass(report.displayStatus);
+
+                        div.innerHTML = `
+                            <img src="${imgSrc}" class="gallery-thumb" loading="lazy" alt="Report">
+                            <div class="gallery-info">
+                                <div class="gallery-title">${report.category || 'Untitled Report'}</div>
+                                <div class="gallery-meta">
+                                    <span>${new Date(report.created_at).toLocaleDateString()}</span>
+                                    <span class="status-badge ${statusClass}">${report.displayStatus}</span>
+                                </div>
+                            </div>
+                        `;
+                        div.onclick = () => loadReportDetails(report.id, user); // SPA navigation
+                        grid.appendChild(div);
+                    });
+                }
+
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('galleryView').classList.remove('hidden');
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById('loading').innerHTML = `<p>Failed to load reports.</p>`;
+            }
+        }
+
+        function showGalleryView() {
+            // Helper to reload gallery without full page refresh
+            // We need to re-fetch to get fresh statuses though? 
+            // For now just reload page to keep it simple or call loadGallery
+            const token = localStorage.getItem('token');
+            if (token) {
+                // We already have user in closure? No.
+                // Just reload page to simple logic
+                window.location.href = 'review.html';
+            }
+        }
+
+        // --- DETAIL VIEW ---
+        async function loadReportDetails(reportId, user) {
+            document.getElementById('pageTitle').textContent = `Report #${reportId}`;
+            document.getElementById('backBtn').classList.remove('hidden');
+            document.getElementById('galleryView').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+
+            // Update URL
+            window.history.pushState({ id: reportId }, '', `review.html?id=${reportId}`);
+
+            try {
+                // Fetch report again to be sure
+                const res = await fetch(`${API_BASE}/reports`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const allReports = await res.json();
+                const report = allReports.find(r => r.id == reportId);
+
+                if (!report) throw new Error("Report not found");
+                if (user.role !== 'ADMIN' && report.user_email !== user.email && report.user_id !== user.id) {
+                    throw new Error("Unauthorized access.");
+                }
+
+                // Prepare Media
+                let imgSrc = report.image_url;
+                if (imgSrc && !imgSrc.includes('/') && !imgSrc.startsWith('http')) {
+                    imgSrc = `uploads/${imgSrc}`;
+                }
+                const fullSrc = imgSrc ? (imgSrc.startsWith('http') ? imgSrc : `${API_BASE}/${imgSrc}`.replace(/([^:]\/)\/+/g, "$1")) : null;
+                const isVideo = fullSrc && /\.(mp4|webm|ogg|mov)$/i.test(fullSrc);
+
+                /* Legacy media handling removed - using renderer thumbnail */
+
+                // Fetch Vision Analysis
+                let analysis = {};
+                let authData = { is_ai: false };
+
+                if (report.image_url) {
+                    const filename = report.image_url.split(/[/\\]/).pop();
+                    try {
+                        const vRes = await fetch(`${VISION_API}/vision/status/${encodeURIComponent(filename)}?t=${Date.now()}`);
+                        if (vRes.ok) {
+                            const vData = await vRes.json();
+                            if (vData.processed && vData.civic_analysis) {
+                                analysis = vData.civic_analysis;
+                                authData.is_ai = vData.ai_generated;
+                            }
+                            // Merge backend tags if available
+                            if (vData.labels) analysis.labels = vData.labels;
+                            if (vData.safe_search) analysis.safe_search = vData.safe_search;
+                        }
+                    } catch (e) { console.log("Analysis fetch warning", e); }
+                }
+
+                // --- POPULATE UI ---
+                try {
+                    renderVisionAnalysis('visionDetailView', {
+                        civic_analysis: analysis || {},
+                        labels: analysis && analysis.labels ? analysis.labels : [],
+                        safe_search: analysis && analysis.safe_search ? analysis.safe_search : {},
+                        is_flagged: analysis && analysis.safe_search ? Object.values(analysis.safe_search).some(v => v && v.includes('LIKELY')) : false,
+                        filename: report.category || 'Report', // fallback for filename
+                        thumbnail: report.image_url && !report.image_url.startsWith('http') ? `/uploads/${report.image_url}` : null
+                    });
+                } catch (renderError) {
+                    console.error("Vision Rendering Error:", renderError);
+                } finally {
+                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('visionDetailView').classList.remove('hidden');
+                }
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById('loading').innerHTML = `<p>Error loading report.</p>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

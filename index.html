@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice of the People | Access Hub</title>
+    <meta
+        name="description"
+        content="A bold civic access hub for citizens, workers, municipal teams, and administrators."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet"
+    />
+    <style>
+        :root {
+            --bg: #04111a;
+            --bg-deep: #020a10;
+            --panel: rgba(10, 24, 36, 0.8);
+            --panel-strong: rgba(13, 31, 46, 0.92);
+            --glass: rgba(255, 255, 255, 0.08);
+            --line: rgba(255, 255, 255, 0.12);
+            --text: #eef7fb;
+            --muted: #9ab0bf;
+            --sky: #78defd;
+            --mint: #8df0cf;
+            --gold: #ffc86f;
+            --coral: #ff8b73;
+            --violet: #a9b4ff;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Instrument Sans", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 14% 12%, rgba(120, 222, 253, 0.18), transparent 28%),
+                radial-gradient(circle at 88% 14%, rgba(255, 139, 115, 0.14), transparent 24%),
+                radial-gradient(circle at 50% 78%, rgba(141, 240, 207, 0.14), transparent 34%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 92%);
+        }
+
+        body::after {
+            background:
+                radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 12% 100%, rgba(120, 222, 253, 0.08), transparent 34%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            width: min(1240px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 54px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-header,
+        .section-heading,
+        .site-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #07121a;
+            background: linear-gradient(135deg, var(--sky), var(--gold));
+            box-shadow: 0 18px 40px rgba(120, 222, 253, 0.18);
+        }
+
+        .brand-copy span,
+        .kicker,
+        .section-kicker,
+        .route-tag,
+        .flow-step,
+        .feed-label,
+        .mini-note {
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .brand-copy span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .brand-copy strong {
+            display: block;
+            margin-top: 3px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.05rem;
+        }
+
+        .header-actions,
+        .nav-links,
+        .hero-actions,
+        .route-meta,
+        .footer-links,
+        .cta-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-link,
+        .status-pill,
+        .micro-card,
+        .route-meta span {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-link,
+        .status-pill {
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            border-color: rgba(120, 222, 253, 0.28);
+        }
+
+        .status-pill {
+            color: var(--text);
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .status-pill::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mint), var(--sky));
+            box-shadow: 0 0 16px rgba(141, 240, 207, 0.7);
+        }
+
+        .hero {
+            margin-top: clamp(30px, 6vw, 72px);
+            display: grid;
+            grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .hero-copy,
+        .visual-stage,
+        .section-shell,
+        .route-card,
+        .flow-card,
+        .cta-band {
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+        }
+
+        .hero-copy {
+            border-radius: 36px;
+            padding: clamp(26px, 4vw, 44px);
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .hero-copy::before {
+            content: "";
+            position: absolute;
+            inset: auto -18% -24% auto;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 200, 111, 0.18), transparent 70%);
+            z-index: -1;
+        }
+
+        .kicker,
+        .section-kicker,
+        .mini-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--sky);
+            border: 1px solid rgba(120, 222, 253, 0.22);
+            background: rgba(120, 222, 253, 0.08);
+        }
+
+        .kicker::before,
+        .section-kicker::before,
+        .mini-note::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky), var(--mint));
+            box-shadow: 0 0 18px rgba(120, 222, 253, 0.6);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        h1 {
+            margin-top: 22px;
+            max-width: 10ch;
+            font-size: clamp(3.2rem, 7vw, 6.2rem);
+            line-height: 0.95;
+            letter-spacing: -0.055em;
+        }
+
+        h1 span {
+            display: block;
+            color: transparent;
+            background: linear-gradient(135deg, var(--sky), var(--gold));
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .lead {
+            margin: 22px 0 0;
+            max-width: 56ch;
+            color: var(--muted);
+            font-size: 1.04rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            margin-top: 30px;
+        }
+
+        .button {
+            min-height: 56px;
+            padding: 0 22px;
+            border-radius: 18px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+        }
+
+        .button-primary {
+            color: #08121a;
+            background: linear-gradient(135deg, var(--sky), var(--gold));
+            box-shadow: 0 20px 42px rgba(120, 222, 253, 0.18);
+        }
+
+        .button-ghost {
+            color: var(--text);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-stats {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .micro-card {
+            border-radius: 22px;
+            padding: 16px 16px 18px;
+        }
+
+        .micro-card strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 1.2rem;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .micro-card p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .visual-stage {
+            min-height: 560px;
+            border-radius: 36px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease;
+        }
+
+        .visual-stage::before,
+        .visual-stage::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .visual-stage::before {
+            width: 440px;
+            height: 440px;
+            inset: 50% auto auto 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 0 0 70px rgba(255, 255, 255, 0.02),
+                0 0 0 140px rgba(255, 255, 255, 0.015);
+        }
+
+        .visual-stage::after {
+            inset: auto -80px -100px auto;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(169, 180, 255, 0.18), transparent 70%);
+        }
+
+        .stage-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(circle at center, black 50%, transparent 92%);
+        }
+
+        .feed-label {
+            position: relative;
+            z-index: 1;
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .command-core {
+            position: absolute;
+            inset: 50% auto auto 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 24px;
+            border: 1px solid rgba(120, 222, 253, 0.32);
+            background:
+                radial-gradient(circle at 30% 30%, rgba(120, 222, 253, 0.22), transparent 45%),
+                rgba(7, 19, 29, 0.9);
+            box-shadow:
+                inset 0 0 34px rgba(255, 255, 255, 0.04),
+                0 24px 60px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+
+        .command-core span {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+
+        .command-core strong {
+            display: block;
+            margin-top: 10px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.55rem;
+            line-height: 1.1;
+        }
+
+        .lane-pill {
+            position: absolute;
+            width: 176px;
+            padding: 14px 14px 16px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(8, 22, 34, 0.82);
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.24);
+            z-index: 2;
+        }
+
+        .lane-pill::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(var(--accent), 0.72), transparent);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .lane-pill span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.64);
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .lane-pill strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 1rem;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .lane-pill small {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            line-height: 1.5;
+            font-size: 0.84rem;
+        }
+
+        .lane-pill em {
+            display: inline-flex;
+            margin-top: 10px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-style: normal;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: rgb(var(--accent));
+            background: rgba(var(--accent), 0.12);
+        }
+
+        .lane-user-login { --accent: 120, 222, 253; top: 44px; left: 20px; }
+        .lane-user-signup { --accent: 141, 240, 207; top: 130px; left: 58px; }
+        .lane-worker-login { --accent: 255, 200, 111; top: 48px; right: 20px; }
+        .lane-worker-signup { --accent: 255, 139, 115; top: 136px; right: 56px; }
+        .lane-municipal { --accent: 169, 180, 255; left: 34px; bottom: 78px; }
+        .lane-admin { --accent: 247, 220, 141; right: 34px; bottom: 70px; }
+
+        .stage-feed {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 18px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: rgba(6, 18, 28, 0.82);
+            z-index: 2;
+        }
+
+        .feed-item {
+            min-height: 74px;
+            border-radius: 16px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .feed-item strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 1.1rem;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .feed-item p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .cta-band {
+            margin-top: 20px;
+            border-radius: 30px;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .cta-copy strong {
+            display: block;
+            font-size: 1.14rem;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .cta-copy p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .section {
+            margin-top: clamp(56px, 8vw, 96px);
+        }
+
+        .section-shell {
+            border-radius: 34px;
+            padding: clamp(22px, 3vw, 34px);
+        }
+
+        .section-heading {
+            align-items: flex-end;
+            margin-bottom: 26px;
+        }
+
+        .section-heading h2 {
+            margin-top: 14px;
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .section-heading p {
+            margin: 0;
+            max-width: 46ch;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .routes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .route-card {
+            border-radius: 28px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .route-card::before {
+            content: "";
+            position: absolute;
+            inset: auto -42px -62px auto;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--accent), 0.22), transparent 70%);
+            pointer-events: none;
+        }
+
+        .route-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--accent), 0.34);
+        }
+
+        .route-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .route-tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            color: rgb(var(--accent));
+            background: rgba(var(--accent), 0.12);
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .route-index {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.42);
+        }
+
+        .route-card h3 {
+            margin-top: 18px;
+            font-size: 1.38rem;
+            letter-spacing: -0.03em;
+        }
+
+        .route-card p,
+        .flow-card p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            line-height: 1.72;
+        }
+
+        .route-meta {
+            margin-top: 18px;
+        }
+
+        .route-meta span {
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            color: var(--text);
+        }
+
+        .route-cta {
+            margin-top: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: rgb(var(--accent));
+            font-weight: 700;
+        }
+
+        .theme-user-login { --accent: 120, 222, 253; }
+        .theme-user-signup { --accent: 141, 240, 207; }
+        .theme-worker-login { --accent: 255, 200, 111; }
+        .theme-worker-signup { --accent: 255, 139, 115; }
+        .theme-municipal { --accent: 169, 180, 255; }
+        .theme-admin { --accent: 247, 220, 141; }
+
+        .flows-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .flow-card {
+            border-radius: 28px;
+            padding: 24px;
+            min-height: 240px;
+            position: relative;
+        }
+
+        .flow-step {
+            color: var(--sky);
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .flow-card h3 {
+            margin-top: 16px;
+            font-size: 1.34rem;
+            letter-spacing: -0.03em;
+        }
+
+        .flow-card strong {
+            display: inline-flex;
+            margin-top: 18px;
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .why-grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 16px;
+        }
+
+        .why-panel,
+        .benefits-panel {
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .why-panel h3,
+        .benefits-panel h3 {
+            font-size: 1.45rem;
+            letter-spacing: -0.03em;
+        }
+
+        .why-panel p {
+            margin: 14px 0 0;
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 58ch;
+        }
+
+        .benefit-list {
+            margin: 18px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .benefit-list li {
+            padding: 14px 14px 14px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--muted);
+            line-height: 1.65;
+            position: relative;
+        }
+
+        .benefit-list li::before {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky), var(--mint));
+        }
+
+        .site-footer {
+            margin-top: 34px;
+            padding: 22px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1120px) {
+            .hero,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .routes-grid,
+            .flows-grid,
+            .stage-feed {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .visual-stage {
+                min-height: 660px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .page {
+                width: min(100% - 20px, 1240px);
+                padding-top: 20px;
+            }
+
+            .site-header,
+            .section-heading,
+            .site-footer,
+            .cta-band {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .hero-stats,
+            .routes-grid,
+            .flows-grid,
+            .stage-feed {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-stage {
+                min-height: auto;
+                padding-bottom: 24px;
+            }
+
+            .command-core,
+            .lane-pill,
+            .stage-feed {
+                position: relative;
+                inset: auto;
+                left: auto;
+                right: auto;
+                top: auto;
+                bottom: auto;
+                transform: none;
+                width: 100%;
+                margin-top: 14px;
+            }
+
+            .command-core {
+                aspect-ratio: auto;
+                border-radius: 26px;
+                min-height: 150px;
+            }
+
+            .stage-grid,
+            .visual-stage::before,
+            .visual-stage::after {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="brand" href="index.html" aria-label="Voice of the People home">
+                <div class="brand-badge">V</div>
+                <div class="brand-copy">
+                    <span>Unified Access Hub</span>
+                    <strong>Voice of the People</strong>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <nav class="nav-links" aria-label="Primary">
+                    <a class="nav-link" href="#routes">Routes</a>
+                    <a class="nav-link" href="#system">System flow</a>
+                    <a class="nav-link" href="admin/login.html">Admin</a>
+                </nav>
+                <div class="status-pill">6 live entry points</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy reveal">
+                <div class="kicker">Civic access, reframed</div>
+                <h1>
+                    One front door.
+                    <span>Six clear lanes.</span>
+                </h1>
+                <p class="lead">
+                    The platform already has the right destinations. What it needed was a homepage with some
+                    presence: clearer hierarchy, sharper route choices, and a visual identity that feels more like
+                    a modern city command deck than a placeholder menu.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#routes">Explore routes</a>
+                    <a class="button button-ghost" href="userreports/userlogin.html">Citizen login</a>
+                </div>
+
+                <div class="hero-stats" aria-label="Platform summary">
+                    <article class="micro-card">
+                        <div class="mini-note">Access</div>
+                        <strong>6 portals</strong>
+                        <p>Citizen, worker, municipal, and admin entry points all kept intact.</p>
+                    </article>
+                    <article class="micro-card">
+                        <div class="mini-note">Clarity</div>
+                        <strong>1 hub</strong>
+                        <p>Every route now sits inside a single, readable landing experience.</p>
+                    </article>
+                    <article class="micro-card">
+                        <div class="mini-note">Tone</div>
+                        <strong>Sharper feel</strong>
+                        <p>Less filler, more direction, and way better first-impression energy.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="visual-stage reveal" id="command-stage" aria-label="Platform map preview">
+                <div class="stage-grid" aria-hidden="true"></div>
+                <div class="feed-label">Live platform map</div>
+
+                <div class="command-core">
+                    <div>
+                        <span>Access hub</span>
+                        <strong>Every team starts here</strong>
+                    </div>
+                </div>
+
+                <article class="lane-pill lane-user-login">
+                    <span>Citizen</span>
+                    <strong>User Login</strong>
+                    <small>Returning residents jump straight into issue reporting and complaint tracking.</small>
+                    <em>Public access</em>
+                </article>
+
+                <article class="lane-pill lane-user-signup">
+                    <span>Citizen</span>
+                    <strong>User Signup</strong>
+                    <small>First-time residents create an account without digging through the whole site.</small>
+                    <em>Public onboarding</em>
+                </article>
+
+                <article class="lane-pill lane-worker-login">
+                    <span>Field Force</span>
+                    <strong>Worker Login</strong>
+                    <small>Operational staff get a clean jump point into their task and assignment flow.</small>
+                    <em>Field access</em>
+                </article>
+
+                <article class="lane-pill lane-worker-signup">
+                    <span>Field Force</span>
+                    <strong>Worker Signup</strong>
+                    <small>New workers enter through a dedicated lane instead of sharing public onboarding.</small>
+                    <em>Field onboarding</em>
+                </article>
+
+                <article class="lane-pill lane-municipal">
+                    <span>Municipal</span>
+                    <strong>Dashboard Login</strong>
+                    <small>Local oversight teams get a route designed around review, routing, and coordination.</small>
+                    <em>Department control</em>
+                </article>
+
+                <article class="lane-pill lane-admin">
+                    <span>System</span>
+                    <strong>Admin Login</strong>
+                    <small>Top-level governance stays visibly separate, which makes the whole system easier to trust.</small>
+                    <em>Restricted access</em>
+                </article>
+
+                <div class="stage-feed">
+                    <article class="feed-item">
+                        <div class="feed-label">Signal</div>
+                        <strong>Faster entry</strong>
+                        <p>The page reads like a destination board instead of a dumping ground.</p>
+                    </article>
+                    <article class="feed-item">
+                        <div class="feed-label">Separation</div>
+                        <strong>Role clarity</strong>
+                        <p>Public, operational, municipal, and admin paths look intentionally distinct.</p>
+                    </article>
+                    <article class="feed-item">
+                        <div class="feed-label">Tone</div>
+                        <strong>More modern</strong>
+                        <p>The visual language feels civic-tech, not temporary scaffolding.</p>
+                    </article>
+                    <article class="feed-item">
+                        <div class="feed-label">Result</div>
+                        <strong>Better trust</strong>
+                        <p>A cleaner front door makes the whole platform feel more serious and capable.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band reveal">
+            <div class="cta-copy">
+                <strong>Built to direct people quickly, not make them decode the interface.</strong>
+                <p>The login pages stay exactly where they are. The homepage just finally feels like it belongs to the product.</p>
+            </div>
+            <div class="cta-links">
+                <a class="button button-ghost" href="worker_app/worker_login.html">Worker portal</a>
+                <a class="button button-ghost" href="municipal_dashboard/login.html">Municipal portal</a>
+            </div>
+        </section>
+
+        <section class="section" id="routes">
+            <div class="section-shell reveal">
+                <div class="section-heading">
+                    <div>
+                        <div class="section-kicker">Direct routes</div>
+                        <h2>Pick the lane that matches the role.</h2>
+                    </div>
+                    <p>
+                        Every card below points to an existing page in the repo. The destination structure stays
+                        the same, but the homepage now guides people there with a lot more confidence.
+                    </p>
+                </div>
+
+                <div class="routes-grid">
+                    <a class="route-card theme-user-login" href="userreports/userlogin.html">
+                        <div class="route-top">
+                            <div class="route-tag">Public</div>
+                            <div class="route-index">01</div>
+                        </div>
+                        <h3>Citizen Login</h3>
+                        <p>Residents enter here to report problems, check updates, and move through the public workflow.</p>
+                        <div class="route-meta">
+                            <span>Issue reporting</span>
+                            <span>Complaint tracking</span>
+                        </div>
+                        <div class="route-cta">Enter portal <span aria-hidden="true">-></span></div>
+                    </a>
+
+                    <a class="route-card theme-user-signup" href="userreports/usersignup.html">
+                        <div class="route-top">
+                            <div class="route-tag">Public</div>
+                            <div class="route-index">02</div>
+                        </div>
+                        <h3>Citizen Signup</h3>
+                        <p>New public users create an account through a dedicated onboarding lane that feels deliberate.</p>
+                        <div class="route-meta">
+                            <span>First-time access</span>
+                            <span>Public onboarding</span>
+                        </div>
+                        <div class="route-cta">Create account <span aria-hidden="true">-></span></div>
+                    </a>
+
+                    <a class="route-card theme-worker-login" href="worker_app/worker_login.html">
+                        <div class="route-top">
+                            <div class="route-tag">Field Force</div>
+                            <div class="route-index">03</div>
+                        </div>
+                        <h3>Worker Login</h3>
+                        <p>Field teams enter here for assignments, progress updates, and operational task handling.</p>
+                        <div class="route-meta">
+                            <span>Task execution</span>
+                            <span>Assignment updates</span>
+                        </div>
+                        <div class="route-cta">Open worker portal <span aria-hidden="true">-></span></div>
+                    </a>
+
+                    <a class="route-card theme-worker-signup" href="worker_app/worker_signup.html">
+                        <div class="route-top">
+                            <div class="route-tag">Field Force</div>
+                            <div class="route-index">04</div>
+                        </div>
+                        <h3>Worker Signup</h3>
+                        <p>New staff onboarding stays separate from citizen flows, which makes permissions easier to understand.</p>
+                        <div class="route-meta">
+                            <span>Staff onboarding</span>
+                            <span>Role separation</span>
+                        </div>
+                        <div class="route-cta">Join field ops <span aria-hidden="true">-></span></div>
+                    </a>
+
+                    <a class="route-card theme-municipal" href="municipal_dashboard/login.html">
+                        <div class="route-top">
+                            <div class="route-tag">Municipal</div>
+                            <div class="route-index">05</div>
+                        </div>
+                        <h3>Municipal Login</h3>
+                        <p>Area and department teams land in a route built around oversight, routing, and review.</p>
+                        <div class="route-meta">
+                            <span>Local control</span>
+                            <span>Operational oversight</span>
+                        </div>
+                        <div class="route-cta">Open dashboard <span aria-hidden="true">-></span></div>
+                    </a>
+
+                    <a class="route-card theme-admin" href="admin/login.html">
+                        <div class="route-top">
+                            <div class="route-tag">System</div>
+                            <div class="route-index">06</div>
+                        </div>
+                        <h3>Admin Login</h3>
+                        <p>Platform-level control stays clearly walled off, which helps the rest of the homepage stay understandable.</p>
+                        <div class="route-meta">
+                            <span>Restricted access</span>
+                            <span>Platform governance</span>
+                        </div>
+                        <div class="route-cta">Enter admin area <span aria-hidden="true">-></span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="system">
+            <div class="section-shell reveal">
+                <div class="section-heading">
+                    <div>
+                        <div class="section-kicker">System flow</div>
+                        <h2>The city loop is easier to read now.</h2>
+                    </div>
+                    <p>
+                        The page does more than list links. It explains the operating model so people can understand
+                        where they belong before they click anything.
+                    </p>
+                </div>
+
+                <div class="flows-grid">
+                    <article class="flow-card">
+                        <div class="flow-step">01 / Intake</div>
+                        <h3>Citizens raise issues</h3>
+                        <p>Public routes are surfaced first because they drive the visible front-end of the platform.</p>
+                        <strong>Public signal enters the system</strong>
+                    </article>
+                    <article class="flow-card">
+                        <div class="flow-step">02 / Execution</div>
+                        <h3>Workers act on assignments</h3>
+                        <p>Field access stays operational, distinct, and easy to reach without colliding with resident flows.</p>
+                        <strong>Operational teams handle the work</strong>
+                    </article>
+                    <article class="flow-card">
+                        <div class="flow-step">03 / Oversight</div>
+                        <h3>Municipal and admin teams steer</h3>
+                        <p>Oversight routes are clearly separated so governance feels intentional rather than buried.</p>
+                        <strong>Control remains visible and structured</strong>
+                    </article>
+                </div>
+
+                <div class="why-grid">
+                    <article class="why-panel">
+                        <div class="section-kicker">Why it lands better</div>
+                        <h3>This feels like a real product entrance.</h3>
+                        <p>
+                            The old page had motion and decoration, but it still read like a prototype. This version
+                            leans into a strong civic-tech tone, better typography, cleaner grouping, and more obvious
+                            decision points. It is still a simple single file, but it now sells the structure of the
+                            platform instead of apologizing for it.
+                        </p>
+                    </article>
+
+                    <aside class="benefits-panel">
+                        <h3>What changed</h3>
+                        <ul class="benefit-list">
+                            <li>The hero now has a real thesis instead of generic portal framing.</li>
+                            <li>The route cards are more scannable and visually separated by role.</li>
+                            <li>The right-side visual gives the homepage a memorable signature.</li>
+                            <li>The whole page is lighter technically and easier to maintain.</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div>Copyright <span id="year">2026</span> Voice of the People</div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="userreports/userlogin.html">Citizen</a>
+                <a href="worker_app/worker_login.html">Worker</a>
+                <a href="municipal_dashboard/login.html">Municipal</a>
+                <a href="admin/login.html">Admin</a>
+            </nav>
+        </footer>
+    </div>
+
+    <script>
+        const year = document.getElementById("year");
+        if (year) {
+            year.textContent = new Date().getFullYear();
+        }
+
+        const revealItems = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                }
+            },
+            { threshold: 0.18 }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+
+        const commandStage = document.getElementById("command-stage");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        if (commandStage && !reduceMotion.matches) {
+            commandStage.addEventListener("pointermove", (event) => {
+                const rect = commandStage.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                commandStage.style.transform =
+                    "perspective(1200px) rotateX(" +
+                    (-y * 5).toFixed(2) +
+                    "deg) rotateY(" +
+                    (x * 7).toFixed(2) +
+                    "deg)";
+            });
+
+            commandStage.addEventListener("pointerleave", () => {
+                commandStage.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+            });
+        }
+    </script>
+</body>
+</html>

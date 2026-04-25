@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Voice of the People - Municipal Authority Dashboard</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        #city-map {
+            z-index: 1;
+        }
+    </style>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 h-screen overflow-hidden">
+    <div class="flex h-full w-full">
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="flex items-center justify-between bg-white dark:bg-[#1a2131] border-b border-slate-200 dark:border-slate-800 px-8 py-4 shrink-0">
+                <div class="flex items-center gap-6">
+                    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">City Overview</h2>
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 min-w-[320px]">
+                        <span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+                        <input
+                            class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400 text-slate-900 dark:text-white"
+                            placeholder="Search by ticket ID or street..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-[#1a2131]"></span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-700">
+                        <div class="text-right">
+                            <p class="text-sm font-semibold">Admin User</p>
+                            <p class="text-xs text-slate-500">Public Works Dept.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-200 bg-cover bg-center border-2 border-primary/20"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCaubtHQBp_P3MXv-Lm-D_brx5YJp60XyP1uiqe8QXnKNp3fFdOOtGrXOBBwv6_2NFjDvHqzCLwvYaYKQae_X_4wInpgdPVIq8CGdEtZfrtiIA1LwRtsptOdVgjOb7bKn5-Wm68iZLikbaJBoX4RE1rSS0sq2RIYC_3p9kKQWzZFdWY7dM2Kwy9AxGt_T-gd4-4NIvl7BFH1fT_GC7s9qu3CwG1nsvUFnpCZ9x2gavB-kAYbSUZnaZS5Xoce2fpCRCp6DbuP0D91Tbv');">
+                        </div>
+                    </div>
+                
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 flex flex-col gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white dark:bg-[#1a2131] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <p class="text-slate-500 text-sm font-medium">Pending</p>
+                            <span class="material-symbols-outlined text-amber-500">pending_actions</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <h3 id="stat-pending" class="text-3xl font-bold text-slate-900 dark:text-white">...</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Active reports</p>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#1a2131] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <p class="text-slate-500 text-sm font-medium">Resolved</p>
+                            <span class="material-symbols-outlined text-emerald-500">task_alt</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <h3 id="stat-resolved" class="text-3xl font-bold text-slate-900 dark:text-white">...</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Completed issues</p>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#1a2131] p-6 rounded-xl border border-primary/20 dark:border-primary/30 shadow-sm relative overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 p-1 bg-primary/10 text-primary text-[10px] font-bold px-2 rounded-bl-lg">
+                            AI ASSISTED</div>
+                        <div class="flex justify-between items-start mb-4">
+                            <p class="text-slate-500 text-sm font-medium">High Priority (AI)</p>
+                            <span class="material-symbols-outlined text-rose-500">priority_high</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <h3 id="stat-high" class="text-3xl font-bold text-slate-900 dark:text-white">...</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Requires urgent attention</p>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#1a2131] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <p class="text-slate-500 text-sm font-medium">Active Workers</p>
+                            <span class="material-symbols-outlined text-primary">engineering</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <h3 id="stat-workers" class="text-3xl font-bold text-slate-900 dark:text-white">...</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Current field deployments</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <div class="xl:col-span-2 flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">map</span>
+                                Live Report Map
+                            </h3>
+                        </div>
+                        <div id="city-map"
+                            class="h-[500px] w-full bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden z-10 border border-slate-300 dark:border-slate-700">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-4">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent AI Priorities</h3>
+                        <div id="ai-feed" class="flex-1 flex flex-col gap-4 overflow-y-auto max-h-[500px] pr-2">
+                            <p class="text-xs text-slate-500 italic">Syncing live feed...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/municipalities.js"></script>
+    <script src="../js/admin_guard.js"></script>
+
+    <script>
+        async function updatePriorityFeed() {
+            const feedContainer = document.getElementById('ai-feed');
+            const API_BASE = "http://127.0.0.1:8003";
+
+            try {
+                const response = await fetch(`${API_BASE}/reports`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token') || ''}` }
+                });
+                if (!response.ok) throw new Error("Failed to fetch reports");
+                let reports = await response.json();
+
+                // Sort by newest first and take top 8
+                reports = reports
+                    .filter(r => r.lat && r.long)
+                    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+                    .slice(0, 8);
+
+                if (reports.length === 0) {
+                    feedContainer.innerHTML = '<p class="text-slate-500 text-sm italic">No reports found.</p>';
+                    return;
+                }
+
+                // Fetch vision analysis for each report
+                const processedReports = await Promise.all(reports.map(async (report) => {
+                    let analysisBrief = 'Awaiting AI Analysis...';
+                    let severityLevel = null;
+                    let incidentType = null;
+                    if (report.image_url) {
+                        const filename = report.image_url.split(/[/\\]/).pop();
+                        try {
+                            const vRes = await fetch(`${API_BASE}/vision/status/${encodeURIComponent(filename)}?t=${Date.now()}`);
+                            if (vRes.ok) {
+                                const vData = await vRes.json();
+                                if (vData.processed && vData.civic_analysis) {
+                                    analysisBrief = vData.civic_analysis.scene_description || 'AI Analysis complete';
+                                    severityLevel = vData.civic_analysis.severity_level;
+                                    incidentType = vData.civic_analysis.incident_type;
+                                }
+                            }
+                        } catch (e) { /* silent */ }
+                    }
+                    return { ...report, analysisBrief, severityLevel, incidentType };
+                }));
+
+                feedContainer.innerHTML = processedReports.map(report => {
+                    const isHigh = report.ai_priority === 'High' || (report.severityLevel && report.severityLevel >= 7);
+                    const borderColor = isHigh ? 'border-rose-500' : 'border-primary';
+                    const priorityLabel = isHigh ? 'HIGH PRIORITY' : report.status || 'REPORT';
+                    const priorityColor = isHigh ? 'text-rose-500' : 'text-primary';
+                    const sevBadge = report.severityLevel
+                        ? `<span class="text-[10px] font-bold ${report.severityLevel >= 7 ? 'text-rose-500' : report.severityLevel >= 4 ? 'text-amber-500' : 'text-emerald-500'}">${report.severityLevel}/10</span>`
+                        : '';
+
+                    return `
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border-l-4 ${borderColor} shadow-sm cursor-pointer hover:shadow-md hover:scale-[1.01] transition-all" onclick="focusReport(${report.lat}, ${report.long})">
+                        <div class="flex justify-between mb-1">
+                            <span class="text-xs font-bold ${priorityColor} uppercase">${priorityLabel}</span>
+                            <span class="text-[10px] text-slate-400">#${report.id}</span>
+                        </div>
+                        <h4 class="text-sm font-bold">${report.category}</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">${report.description || ''}</p>
+                        <div class="mt-2 bg-slate-50 dark:bg-slate-900/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[10px] font-bold text-indigo-500 uppercase flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[12px]">psychology</span> Vision AI Brief
+                                </span>
+                                ${sevBadge}
+                            </div>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 italic line-clamp-3">"${report.analysisBrief}"</p>
+                            ${report.incidentType ? `<span class="mt-1 inline-block text-[9px] bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full font-semibold uppercase">${report.incidentType}</span>` : ''}
+                        </div>
+                        <div class="mt-2 text-[10px] text-slate-400 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[12px]">location_on</span>
+                            ${report.lat.toFixed(4)}, ${report.long.toFixed(4)}
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                console.error("Error loading priority feed:", error);
+                feedContainer.innerHTML = '<p class="text-red-400 text-xs">Failed to load reports feed.</p>';
+            }
+        }
+
+        let cityMap = null;
+
+        function focusReport(lat, lng) {
+            if (cityMap) {
+                cityMap.flyTo([lat, lng], 16, { duration: 1.2 });
+            }
+        }
+
+        async function initMap() {
+            cityMap = L.map('city-map').setView([9.5916, 76.5222], 11);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(cityMap);
+
+            try {
+                // ✅ CORRECT PORT: 8003
+                const response = await fetch('http://127.0.0.1:8003/reports');
+                if (!response.ok) throw new Error("Failed to fetch reports for map");
+
+                const reports = await response.json();
+
+                reports.forEach(report => {
+                    if (report.lat && report.long) {
+                        const isHighPriority = report.ai_priority === 'High';
+                        const markerColor = isHighPriority ? 'red' : '#2463eb';
+
+                        L.circleMarker([report.lat, report.long], {
+                            color: markerColor,
+                            fillColor: markerColor,
+                            fillOpacity: 0.6,
+                            radius: 8,
+                            weight: 1
+                        }).addTo(cityMap)
+                            .bindPopup(`
+                            <div class="font-sans">
+                                <strong class="${isHighPriority ? 'text-red-600' : 'text-blue-600'}">${report.category}</strong><br>
+                                <span class="text-xs text-slate-600">${report.description}</span><br>
+                                <span class="text-[10px] font-bold mt-1 inline-block">Status: ${report.status}</span>
+                            </div>
+                        `);
+                    }
+                });
+            } catch (error) {
+                console.error("Error loading map data:", error);
+            }
+            return cityMap;
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (typeof fetchDashboardStats === 'function') {
+                const stats = await fetchDashboardStats();
+                if (stats) {
+                    document.getElementById('stat-pending').innerText = stats.pending;
+                    document.getElementById('stat-resolved').innerText = stats.resolved;
+                    document.getElementById('stat-high').innerText = stats.high_priority;
+                    document.getElementById('stat-workers').innerText = stats.active_workers;
+                } else {
+                    ['stat-pending', 'stat-resolved', 'stat-high', 'stat-workers'].forEach(id =>
+                        document.getElementById(id).innerText = '0'
+                    );
+                }
+            } else {
+                console.warn("fetchDashboardStats not defined.");
+            }
+
+            updatePriorityFeed();
+            const cityMap = await initMap();
+            if (typeof addNearbyMunicipalities === 'function' && cityMap) {
+                await addNearbyMunicipalities(cityMap);
+            }
+        });
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+</html>

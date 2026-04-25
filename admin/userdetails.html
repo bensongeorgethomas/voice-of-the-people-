@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>User Details - CityVoice Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-block;
+            white-space: nowrap;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-900 font-display h-screen overflow-hidden">
+    <div class="flex h-full w-full">
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+                <div class="flex items-center gap-4">
+                    <button onclick="window.history.back()"
+                        class="text-slate-500 hover:text-slate-700 transition-colors flex items-center">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <h1 class="text-xl font-bold text-slate-800">User Details</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm font-medium text-slate-600" id="admin-name"></span>
+                    <div
+                        class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white text-sm">person</span>
+                    </div>
+                
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div id="loading" class="text-center py-12 text-slate-500">
+                    <span class="material-symbols-outlined animate-spin text-4xl mb-2">progress_activity</span>
+                    <p>Loading user data...</p>
+                </div>
+
+                <div id="error" class="hidden text-center py-12 text-red-500">
+                    <span class="material-symbols-outlined text-4xl mb-2">error</span>
+                    <p id="error-message">User not found.</p>
+                </div>
+
+                <div id="content" class="hidden max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div
+                            class="bg-slate-50 border-b border-slate-200 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-primary text-white flex items-center justify-center text-3xl font-bold shadow-md shadow-blue-500/20"
+                                id="user-initial">
+                                -
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold text-slate-900" id="user-name">Loading...</h2>
+                                <p class="text-slate-500 flex items-center gap-1 text-sm mt-1">
+                                    <span class="material-symbols-outlined text-[16px]">mail</span>
+                                    <span id="user-email">loading@example.com</span>
+                                </p>
+                            </div>
+                            <div id="user-role-badge"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3
+                                class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 border-b border-slate-100 pb-2">
+                                Profile Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">User ID
+                                    </p>
+                                    <p class="text-base font-medium text-slate-800" id="user-id">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Phone
+                                        Number</p>
+                                    <p class="text-base font-medium text-slate-800" id="user-phone">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Role
+                                    </p>
+                                    <p class="text-base font-medium text-slate-800" id="user-role-text">-</p>
+                                </div>
+                                <div id="dept-container" class="hidden">
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
+                                        Department</p>
+                                    <p class="text-base font-medium text-slate-800" id="user-dept">-</p>
+                                </div>
+                                <div id="approval-container" class="hidden">
+                                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
+                                        Approval Status</p>
+                                    <p class="text-base font-medium text-slate-800" id="user-approval">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="approval-actions"
+                        class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mt-8">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary">verified_user</span>
+                            Approval Actions
+                        </h3>
+                        <p class="text-slate-600 text-sm mb-6 max-w-2xl">
+                            Approve or reject this Municipal Admin's registration request.
+                        </p>
+                        <div class="flex gap-4">
+                            <button id="approve-btn"
+                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm shadow-emerald-600/20 transition-all flex items-center gap-2">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                Approve Admin
+                            </button>
+                            <button id="reject-btn"
+                                class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm shadow-amber-500/20 transition-all flex items-center gap-2">
+                                <span class="material-symbols-outlined">cancel</span>
+                                Reject Admin
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 rounded-2xl border border-red-200 shadow-sm p-6 mt-8">
+                        <h3 class="text-lg font-bold text-red-700 flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined">warning</span>
+                            Danger Zone
+                        </h3>
+                        <p class="text-red-600/80 text-sm mb-6 max-w-2xl">
+                            Permanently delete this user and all associated data. This action cannot be reversed. Ensure
+                            you have the authority and reason to perform this deletion before proceeding.
+                        </p>
+                        <button id="delete-btn"
+                            class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm shadow-red-600/20 transition-all flex items-center gap-2">
+                            <span class="material-symbols-outlined">delete_forever</span>
+                            Delete User Permanently
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8003";
+        let targetUserId = null;
+        let userData = null;
+
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function roleBadgeClass(role) {
+            if (role === "Admin") return "bg-rose-100 text-rose-700";
+            if (role === "MunicipalAdmin") return "bg-violet-100 text-violet-700";
+            if (role === "FieldWorker") return "bg-emerald-100 text-emerald-700";
+            return "bg-slate-100 text-slate-600";
+        }
+
+        async function init() {
+            populateSystemInfo();
+            const idParam = getQueryParam("id");
+            if (!idParam) {
+                showError("No user ID provided.");
+                return;
+            }
+            targetUserId = parseInt(idParam, 10);
+            if (isNaN(targetUserId)) {
+                showError("Invalid user ID.");
+                return;
+            }
+
+            try {
+                // Fetch all users to find the specific one
+                const users = await fetchUsers();
+                if (!users || users.length === 0) {
+                    showError("Could not fetch user data.");
+                    return;
+                }
+
+                userData = users.find(u => u.id === targetUserId);
+                if (!userData) {
+                    showError("User not found in system.");
+                    return;
+                }
+
+                renderUserDetails(userData);
+                document.getElementById("loading").classList.add("hidden");
+                document.getElementById("content").classList.remove("hidden");
+
+            } catch (err) {
+                console.error(err);
+                showError("Error loading user details.");
+            }
+        }
+
+        function renderUserDetails(user) {
+            const nameStr = user.name || "Unknown";
+            document.getElementById("user-initial").textContent = nameStr.charAt(0).toUpperCase();
+            document.getElementById("user-name").textContent = nameStr;
+            document.getElementById("user-email").textContent = user.email || "-";
+            document.getElementById("user-id").textContent = user.id;
+            document.getElementById("user-phone").textContent = user.phone || "Not Provided";
+            document.getElementById("user-role-text").textContent = user.role || "Citizen";
+
+            const roleBadge = document.createElement("span");
+            roleBadge.className = `px-3 py-1 text-xs font-bold uppercase rounded-full ${roleBadgeClass(user.role)}`;
+            roleBadge.textContent = user.role;
+            document.getElementById("user-role-badge").innerHTML = "";
+            document.getElementById("user-role-badge").appendChild(roleBadge);
+
+            if (user.role === "FieldWorker" && user.department) {
+                document.getElementById("dept-container").classList.remove("hidden");
+                document.getElementById("user-dept").textContent = user.department;
+            }
+
+            if (user.role === "MunicipalAdmin") {
+                document.getElementById("approval-container").classList.remove("hidden");
+                const approvalCell = document.createElement("span");
+                const status = user.approval_status || "Pending";
+                let badgeClass = "bg-slate-100 text-slate-700";
+                if (status === "Approved") badgeClass = "bg-emerald-100 text-emerald-700";
+                if (status === "Pending") badgeClass = "bg-amber-100 text-amber-700";
+                if (status === "Rejected") badgeClass = "bg-red-100 text-red-700";
+
+                approvalCell.className = `px-3 py-1 font-bold rounded-full text-xs uppercase ${badgeClass}`;
+                approvalCell.textContent = status;
+                document.getElementById("user-approval").innerHTML = "";
+                document.getElementById("user-approval").appendChild(approvalCell);
+
+                const actionsDiv = document.getElementById("approval-actions");
+                if (actionsDiv) {
+                    actionsDiv.classList.remove("hidden");
+                    const approveBtn = document.getElementById("approve-btn");
+                    const rejectBtn = document.getElementById("reject-btn");
+
+                    if (status === "Approved") {
+                        approveBtn.classList.add("hidden");
+                    } else {
+                        approveBtn.classList.remove("hidden");
+                        approveBtn.addEventListener("click", handleApproveClick);
+                    }
+
+                    if (status === "Rejected") {
+                        rejectBtn.classList.add("hidden");
+                    } else {
+                        rejectBtn.classList.remove("hidden");
+                        rejectBtn.addEventListener("click", handleRejectClick);
+                    }
+                }
+            }
+
+            document.getElementById("delete-btn").addEventListener("click", handleDeleteClick);
+        }
+
+        function showError(msg) {
+            document.getElementById("loading").classList.add("hidden");
+            document.getElementById("error").classList.remove("hidden");
+            document.getElementById("error-message").textContent = msg;
+        }
+
+        function populateSystemInfo() {
+            const adminName = localStorage.getItem("name") || "Admin";
+            document.getElementById("admin-name").textContent = adminName;
+        }
+
+        async function handleDeleteClick() {
+            const conf = confirm(`Are you absolutely sure you want to permanently delete user "${userData.name || userData.email}" (ID: ${userData.id})? This action CANNOT be undone.`);
+            if (!conf) return;
+
+            const btn = document.getElementById("delete-btn");
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Deleting...';
+
+            try {
+                await deleteUserApi(targetUserId);
+                alert("User deleted successfully.");
+                window.location.href = "useradminandsystem.html";
+            } catch (err) {
+                console.error(err);
+                alert("Failed to delete user: " + err.message);
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined">delete_forever</span> Delete User Permanently';
+            }
+        }
+
+        async function handleApproveClick() {
+            if (!confirm(`Approve Municipal Admin #${targetUserId}?`)) return;
+            const btn = document.getElementById("approve-btn");
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Approving...';
+            try {
+                await updateMunicipalApproval(targetUserId, "approve");
+                alert("User approved successfully.");
+                init(); // reload data
+            } catch (err) {
+                console.error(err);
+                alert("Failed to approve: " + err.message);
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Approve Admin';
+            }
+        }
+
+        async function handleRejectClick() {
+            if (!confirm(`Reject Municipal Admin #${targetUserId}?`)) return;
+            const btn = document.getElementById("reject-btn");
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Rejecting...';
+            try {
+                await updateMunicipalApproval(targetUserId, "reject");
+                alert("User rejected successfully.");
+                init(); // reload data
+            } catch (err) {
+                console.error(err);
+                alert("Failed to reject: " + err.message);
+                btn.innerHTML = '<span class="material-symbols-outlined">cancel</span> Reject Admin';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", init);
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>

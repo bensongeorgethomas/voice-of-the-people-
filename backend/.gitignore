@@ -1,0 +1,6 @@
+# Secrets
+.env
+service_account_key.json
+*.json
+__pycache__/
+*.pyc

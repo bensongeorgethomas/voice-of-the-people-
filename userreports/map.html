@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Community Interactive Map - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 100%;
+            width: 100%;
+            z-index: 10;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8b5cf6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f091a",
+                        "success-green": "#10b981",
+                        "warning-orange": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        /* Sidebar specific styles */
+        .sidebar-active-link {
+            background-color: rgba(36, 99, 235, 0.1);
+            color: #2463eb;
+        }
+        @media (min-width: 1024px) {
+            .main-content-offset {
+                margin-left: 16rem; /* Adjusts main content for the 64px sidebar */
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#0e121b] dark:text-white h-screen flex flex-col overflow-hidden">
+
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col z-50">
+        <div class="p-8 flex items-center gap-3 text-primary">
+            <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+            <h2 class="text-xl font-black tracking-tight dark:text-white uppercase">Voice</h2>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="reporttracks.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="reportissue.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">add_circle</span> Report Issue
+            </a>
+            <a href="map.html" class="sidebar-active-link flex items-center gap-3 p-3 rounded-xl font-bold">
+                <span class="material-symbols-outlined">map</span> Community Map
+            </a>
+            <a href="userprofile.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">person</span> My Profile
+            </a>
+            <a href="review.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">analytics</span> Analysis
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc5mfrJfcCOsPCwvVdYKJBl3NcWMCZqo4UjrXQwJo65Fw8wLALw01WOBSmdcb9bSs_HgEaXT9w6nCKmLIHcLbOdhhP1nmsEVQDAjgVo8y7PNZk6jXBCqF7tYvde5fYjvumdmmkLBWs1xXPXoF5cPDd3Cm6OXhmoEFaR6X1CgmA2Hyg233grjdCbeuuENY5I5ZCp8dFM0KcoEilTZSYiZSLyCPJsUva2cdpk8kQTH5I2bt7C4L3tZEIHlK6BMTsjT3paIjlej5fHOsh"
+                    class="size-10 rounded-full border-2 border-primary" alt="Alex Johnson">
+                <div class="overflow-hidden">
+                    <p id="sidebar-user-name" class="text-xs font-black truncate dark:text-white">Alex Johnson</p>
+                    <p id="sidebar-user-role" class="text-[10px] text-primary font-bold uppercase">Citizen</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content-offset h-full flex flex-col">
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-40 h-16 shrink-0">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4 text-primary">
+                    <div class="size-6 lg:hidden">
+                        <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+                    </div>
+                    <h2
+                        class="text-[#0e121b] dark:text-white text-xl font-black leading-tight tracking-tight uppercase">
+                        Voice of the People</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="#">Dashboard</a>
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="#">Report Issue</a>
+                    <a class="text-primary text-sm font-bold uppercase tracking-wider border-b-2 border-primary pb-1"
+                        href="map.html">Community Map</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-4">
+                <div class="flex gap-2">
+                    <button
+                        class="flex size-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0e121b] dark:text-white hover:bg-slate-200 transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-700 ml-2">
+                        <div class="text-right hidden sm:block">
+                            <p id="header-user-name" class="text-xs font-bold">Alex Johnson</p>
+                            <p id="header-user-role"
+                                class="text-[10px] text-slate-500 uppercase font-bold text-primary">Citizen</p>
+                        </div>
+                        <button
+                            class="flex size-10 items-center justify-center rounded-lg bg-primary text-white hover:bg-blue-700 transition-colors">
+                            <span class="material-symbols-outlined">account_circle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex overflow-hidden">
+            <aside
+                class="w-80 md:w-96 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col z-30">
+                <div class="p-6 border-b border-slate-100 dark:border-slate-800">
+                    <h3 class="text-sm font-black uppercase tracking-widest flex items-center gap-2">
+                        <span class="size-2 bg-red-500 rounded-full animate-pulse"></span>
+                        Live Community Feed
+                    </h3>
+                </div>
+                <div id="loading-feed" class="flex justify-center p-4">
+                    <span class="size-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></span>
+                </div>
+                <div id="feed-container" class="flex-1 overflow-y-auto p-4 space-y-4">
+                    <!-- Dynamic Feed Items will be inserted here -->
+                </div>
+                <div class="p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+                    <button
+                        class="w-full py-2.5 bg-primary text-white text-xs font-black uppercase tracking-widest rounded-lg hover:bg-blue-700 transition-colors">
+                        Report New Issue
+                    </button>
+                </div>
+            </aside>
+
+            <section class="flex-1 relative bg-[#e5e7eb] dark:bg-slate-950 flex flex-col">
+
+                <div class="absolute top-6 left-6 right-6 z-[400] flex flex-wrap gap-3 pointer-events-none">
+                    <div
+                        class="bg-white dark:bg-slate-800 p-2 rounded-xl shadow-xl flex items-center gap-2 border border-slate-200 dark:border-slate-700 pointer-events-auto">
+                        <div class="flex items-center gap-1 px-3 py-1.5 bg-slate-50 dark:bg-slate-900 rounded-lg">
+                            <span class="material-symbols-outlined text-sm text-slate-400">filter_list</span>
+                            <span class="text-xs font-black uppercase tracking-widest">Filters</span>
+                        </div>
+                        <select id="filter-category"
+                            class="bg-transparent border-none text-xs font-bold focus:ring-0 cursor-pointer pr-8 py-1.5 dark:text-white">
+                            <option value="all">All Issue Types</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Sanitation">Sanitation</option>
+                            <option value="Public Safety">Public Safety</option>
+                            <option value="Environment">Environment</option>
+                        </select>
+                        <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+                        <select id="filter-status"
+                            class="bg-transparent border-none text-xs font-bold focus:ring-0 cursor-pointer pr-8 py-1.5 dark:text-white">
+                            <option value="all">All Statuses</option>
+                            <option value="Pending">Reported</option>
+                            <option value="Assigned">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="map" class="flex-1 w-full h-full"></div>
+
+                <div class="absolute bottom-6 right-6 z-[400]">
+                    <div
+                        class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700">
+                        <h4 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Map Legend</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3">
+                                <div class="size-3 bg-primary rounded-sm"></div>
+                                <span class="text-[10px] font-bold uppercase dark:text-white">Pending</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="size-3 bg-amber-500 rounded-sm"></div>
+                                <span class="text-[10px] font-bold uppercase dark:text-white">Assigned</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="size-3 bg-emerald-500 rounded-sm"></div>
+                                <span class="text-[10px] font-bold uppercase dark:text-white">Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Initialize Map
+            const map = L.map('map').setView([9.5916, 76.5222], 11); // Kottayam district center
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            const feedContainer = document.getElementById("feed-container");
+            const loadingFeed = document.getElementById("loading-feed");
+            const filterCategory = document.getElementById("filter-category");
+            const filterStatus = document.getElementById("filter-status");
+
+            let allReports = [];
+            let markers = [];
+
+            async function loadReports() {
+                try {
+                    allReports = await fetchAllReports();
+                    renderMap(allReports);
+                    renderFeed(allReports);
+
+                    // Focus map on first report if available
+                    if (allReports.length > 0 && allReports[0].lat && allReports[0].long) {
+                        map.setView([allReports[0].lat, allReports[0].long], 13);
+                    }
+
+                    loadingFeed.style.display = "none";
+                } catch (error) {
+                    console.error("Failed to load reports", error);
+                    loadingFeed.innerHTML = "<p class='text-red-500 text-xs text-center'>Failed to load data.</p>";
+                }
+            }
+
+            async function loadCorporations() {
+                const corporations = await fetchCorporations();
+
+                const corpIcon = L.divIcon({
+                    html: '<span class="material-symbols-outlined text-4xl text-amber-600 drop-shadow-md">gavel</span>',
+                    className: 'bg-transparent',
+                    iconSize: [36, 36],
+                    iconAnchor: [18, 18]
+                });
+
+                corporations.forEach(corp => {
+                    L.marker([corp.lat, corp.lng], { icon: corpIcon, zIndexOffset: 1000 })
+                        .bindPopup(`
+                        <div class="font-display">
+                            <strong class="text-sm block mb-1 text-amber-700">${corp.name}</strong>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-700">
+                                Corporation (Major City)
+                            </span>
+                        </div>
+                    `)
+                        .addTo(map);
+                });
+            }
+
+            async function loadMunicipalities() {
+                const center = map.getCenter();
+                const municipalities = await fetchNearbyMunicipalities(center.lat, center.lng);
+
+                const buildingIcon = L.divIcon({
+                    html: '<span class="material-symbols-outlined text-3xl text-purple-600 drop-shadow-md">account_balance</span>',
+                    className: 'bg-transparent',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+
+                municipalities.forEach(mun => {
+                    L.marker([mun.lat, mun.lng], { icon: buildingIcon })
+                        .bindPopup(`
+                        <div class="font-display">
+                            <strong class="text-sm block mb-1 text-purple-700">${mun.name}</strong>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-purple-100 text-purple-700">
+                                ${mun.type}
+                            </span>
+                            <p class="text-xs text-slate-500 mt-1">${mun.distance_km} km away</p>
+                        </div>
+                    `)
+                        .addTo(map);
+                });
+            }
+
+            function getStatusColor(status) {
+                switch (status) {
+                    case 'Resolved': return '#10b981'; // success-green
+                    case 'Assigned': return '#f59e0b'; // warning-orange
+                    case 'Pending': return '#2463eb'; // primary
+                    default: return '#64748b'; // slate
+                }
+            }
+
+            function getStatusBg(status) {
+                switch (status) {
+                    case 'Resolved': return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400';
+                    case 'Assigned': return 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400';
+                    case 'Pending': return 'bg-blue-100 text-primary dark:bg-blue-900/40 dark:text-blue-400';
+                    default: return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
+                }
+            }
+
+            function renderMap(reports) {
+                // Clear existing markers
+                markers.forEach(m => map.removeLayer(m));
+                markers = [];
+
+                reports.forEach(report => {
+                    if (!report.lat || !report.long) return;
+
+                    const color = getStatusColor(report.status);
+
+                    const marker = L.circleMarker([report.lat, report.long], {
+                        radius: 8,
+                        fillColor: color,
+                        color: "#fff",
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 0.8
+                    });
+
+                    marker.bindPopup(`
+                    <div class="font-display">
+                        <strong class="text-sm block mb-1">${report.category}</strong>
+                        <p class="text-xs text-slate-600 mb-2">${report.description}</p>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${getStatusBg(report.status)}">
+                            ${report.status}
+                        </span>
+                    </div>
+                `);
+
+                    marker.addTo(map);
+                    markers.push(marker);
+                });
+            }
+
+            function renderFeed(reports) {
+                feedContainer.innerHTML = "";
+
+                // Sort by Date (newest first)
+                const sorted = [...reports].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                if (sorted.length === 0) {
+                    feedContainer.innerHTML = "<p class='text-sm text-slate-400 text-center p-4'>No reports found.</p>";
+                    return;
+                }
+
+                sorted.forEach(report => {
+                    const item = document.createElement("div");
+                    item.className = "p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-800/50 hover:border-primary/30 transition-colors cursor-pointer group";
+
+                    const timeAgo = getTimeAgo(new Date(report.created_at));
+
+                    item.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter ${getStatusBg(report.status)}">${report.status}</span>
+                        <span class="text-[10px] text-slate-400 font-medium tracking-tight">${timeAgo}</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-primary transition-colors">${report.category}</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${report.description}</p>
+                `;
+
+                    item.addEventListener("click", () => {
+                        if (report.lat && report.long) {
+                            map.setView([report.lat, report.long], 15);
+                            // Find and open popup
+                            // Note: In a real app we might link marker to feed item more directly
+                        }
+                    });
+
+                    feedContainer.appendChild(item);
+                });
+            }
+
+            function getTimeAgo(date) {
+                const seconds = Math.floor((new Date() - date) / 1000);
+                let interval = seconds / 31536000;
+                if (interval > 1) return Math.floor(interval) + "y ago";
+                interval = seconds / 2592000;
+                if (interval > 1) return Math.floor(interval) + "mo ago";
+                interval = seconds / 86400;
+                if (interval > 1) return Math.floor(interval) + "d ago";
+                interval = seconds / 3600;
+                if (interval > 1) return Math.floor(interval) + "h ago";
+                interval = seconds / 60;
+                if (interval > 1) return Math.floor(interval) + "m ago";
+                return "Just now";
+            }
+
+            // Filters
+            function applyFilters() {
+                const cat = filterCategory.value;
+                const stat = filterStatus.value;
+
+                const filtered = allReports.filter(r => {
+                    const matchCat = cat === "all" || r.category === cat;
+                    const matchStat = stat === "all" || r.status === stat;
+                    return matchCat && matchStat;
+                });
+
+                renderMap(filtered);
+                renderFeed(filtered);
+            }
+
+            filterCategory.addEventListener("change", applyFilters);
+            filterStatus.addEventListener("change", applyFilters);
+
+            // Initial Load
+            loadReports();
+            loadCorporations();
+            loadMunicipalities();
+            loadAndDisplayUser();
+        });
+    </script>
+</body>
+
+</html>

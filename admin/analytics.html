@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>System Analytics &amp; Reporting - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="../js/admin_guard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-background-light text-slate-900 font-display">
+
+    <div class="flex h-screen overflow-hidden">
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+            <header
+                class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 flex items-center justify-between px-6 z-10 sticky top-0">
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2 text-slate-500 hover:bg-slate-100 rounded-lg">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <h1 class="text-xl font-bold text-slate-800">System Analytics</h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div
+                        class="hidden sm:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+                        <span class="material-symbols-outlined text-slate-500 text-sm">calendar_today</span>
+                        <span class="text-sm font-medium text-slate-600">Last 30 Days</span>
+                    </div>
+                    <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <div
+                        class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">
+                        AD
+                    </div>
+                
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 md:p-8 scroll-smooth">
+                <div class="max-w-7xl mx-auto space-y-8">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                                    <span class="material-symbols-outlined">inbox</span>
+                                </div>
+                                <span
+                                    class="text-xs font-bold px-2 py-1 bg-green-50 text-green-600 rounded-lg flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">trending_up</span>
+                                    Live
+                                </span>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Total Complaints</p>
+                            <h4 id="stat-total" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-purple-50 text-purple-600 rounded-xl">
+                                    <span class="material-symbols-outlined">timer</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Avg. Resolution Time</p>
+                            <h4 id="stat-time" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-amber-50 text-amber-600 rounded-xl">
+                                    <span class="material-symbols-outlined">star</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Citizen Satisfaction</p>
+                            <h4 id="stat-satisfaction" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-red-50 text-red-600 rounded-xl">
+                                    <span class="material-symbols-outlined">warning</span>
+                                </div>
+                                <span
+                                    class="text-xs font-bold px-2 py-1 bg-red-50 text-red-600 rounded-lg flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">priority_high</span>
+                                    Action Needed
+                                </span>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Unresolved Tickets</p>
+                            <h4 id="stat-unresolved" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+                                    <span class="material-symbols-outlined">shield</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Municipality Risk Score</p>
+                            <h4 id="stat-risk" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-rose-50 text-rose-600 rounded-xl">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Hotspot Zones</p>
+                            <h4 id="stat-hotspots" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-orange-50 text-orange-600 rounded-xl">
+                                    <span class="material-symbols-outlined">restart_alt</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Reopen Rate</p>
+                            <h4 id="stat-reopen-rate" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                            <p id="stat-reopen-context" class="text-xs text-slate-400 mt-2">Resolved cases reopened</p>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-red-50 text-red-600 rounded-xl">
+                                    <span class="material-symbols-outlined">gpp_bad</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">SLA Breach Rate</p>
+                            <h4 id="stat-sla-breach" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                            <p id="stat-sla-context" class="text-xs text-slate-400 mt-2">Across open + closed tickets</p>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-cyan-50 text-cyan-700 rounded-xl">
+                                    <span class="material-symbols-outlined">engineering</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Worker Utilization</p>
+                            <h4 id="stat-utilization" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                            <p id="stat-utilization-context" class="text-xs text-slate-400 mt-2">Active assignments capacity model</p>
+                        </div>
+
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
+                                    <span class="material-symbols-outlined">tour</span>
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm font-medium">Slowest Ward (Median)</p>
+                            <h4 id="stat-ward-median" class="text-3xl font-bold text-slate-800 mt-1">...</h4>
+                            <p id="stat-ward-name" class="text-xs text-slate-400 mt-2">Ward median resolution time</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-bold text-slate-800">Complaint Volume Trends</h3>
+                                <button class="text-blue-600 text-sm font-bold hover:underline">View Report</button>
+                            </div>
+                            <div class="h-64 relative">
+                                <canvas id="volumeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-6">Issue Distribution</h3>
+                            <div class="h-64 relative flex items-center justify-center">
+                                <canvas id="distributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-6">Backlog Aging Buckets</h3>
+                            <div class="h-72 relative">
+                                <canvas id="backlogChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-6">Seasonal Hotspot Trends</h3>
+                            <div class="h-72 relative">
+                                <canvas id="seasonalHotspotChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm overflow-x-auto">
+                            <h3 class="font-bold text-slate-800 mb-4">Median Resolution Time by Ward</h3>
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-slate-500 border-b border-slate-100">
+                                        <th class="pb-3 font-semibold">Ward</th>
+                                        <th class="pb-3 font-semibold">Median Time</th>
+                                        <th class="pb-3 font-semibold">Resolved</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ward-resolution-body" class="text-slate-700"></tbody>
+                            </table>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm overflow-x-auto">
+                            <h3 class="font-bold text-slate-800 mb-4">Worker Utilization</h3>
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-slate-500 border-b border-slate-100">
+                                        <th class="pb-3 font-semibold">Worker</th>
+                                        <th class="pb-3 font-semibold">Active Tasks</th>
+                                        <th class="pb-3 font-semibold">Utilization</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="worker-utilization-body" class="text-slate-700"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-blue-600 rounded-xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg shadow-blue-500/20">
+                        <div class="space-y-1">
+                            <h4 class="text-lg font-bold">Monthly Performance Report is Ready</h4>
+                            <p class="text-blue-100 text-sm">Summary of all departmental KPIs and citizen feedback.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="bg-white/10 hover:bg-white/20 transition-colors px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 border border-white/20">
+                                <span class="material-symbols-outlined text-lg">visibility</span>
+                                Preview
+                            </button>
+                            <button
+                                class="bg-white text-blue-600 hover:bg-blue-50 transition-colors px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">download</span>
+                                Export PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8003";
+        const charts = {};
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatPercent(value) {
+            const numeric = Number(value || 0);
+            return `${(numeric * 100).toFixed(1)}%`;
+        }
+
+        function parseDateTime(value) {
+            if (!value) return null;
+            const parsed = new Date(value);
+            return Number.isNaN(parsed.getTime()) ? null : parsed;
+        }
+
+        function median(values) {
+            if (!values.length) return null;
+            const sorted = [...values].sort((a, b) => a - b);
+            const middle = Math.floor(sorted.length / 2);
+            if (sorted.length % 2) return sorted[middle];
+            return (sorted[middle - 1] + sorted[middle]) / 2;
+        }
+
+        function seasonFromMonth(month) {
+            if ([12, 1, 2].includes(month)) return "Winter";
+            if ([3, 4, 5].includes(month)) return "Spring";
+            if ([6, 7, 8].includes(month)) return "Summer";
+            return "Fall";
+        }
+
+        function slaTargetHours(priority) {
+            const normalized = String(priority || "Low").toLowerCase();
+            if (normalized === "high") return 24;
+            if (normalized === "medium") return 48;
+            return 72;
+        }
+
+        function createOrReplaceChart(key, canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            if (charts[key]) charts[key].destroy();
+            charts[key] = new Chart(canvas.getContext("2d"), config);
+        }
+
+        function buildFallbackAdvancedMetrics(reports) {
+            const now = new Date();
+            const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const wardResolutionMap = {};
+            const backlogCounts = { "0-2 days": 0, "3-7 days": 0, "8-14 days": 0, "15-30 days": 0, "31+ days": 0 };
+            const seasonalBuckets = {
+                Winter: { hotspot_count: 0, ward_counts: {} },
+                Spring: { hotspot_count: 0, ward_counts: {} },
+                Summer: { hotspot_count: 0, ward_counts: {} },
+                Fall: { hotspot_count: 0, ward_counts: {} }
+            };
+            const monthlyHotspots = monthLabels.map((label) => ({ month: label, hotspot_count: 0 }));
+            const workerActiveCounts = {};
+            const knownWorkers = new Set();
+
+            let everResolvedCount = 0;
+            let reopenedCount = 0;
+            let slaCandidates = 0;
+            let slaBreached = 0;
+            let activeAssignments = 0;
+
+            reports.forEach((report) => {
+                const createdAt = parseDateTime(report.created_at);
+                const resolvedAt = parseDateTime(report.resolved_at);
+                const ward = report.location || (
+                    Number.isFinite(Number(report.lat)) && Number.isFinite(Number(report.long))
+                        ? `Zone ${Number(report.lat).toFixed(2)}, ${Number(report.long).toFixed(2)}`
+                        : "Unknown"
+                );
+                const isResolved = report.status === "Resolved";
+
+                if (createdAt && resolvedAt && resolvedAt >= createdAt) {
+                    const hours = Math.max((resolvedAt - createdAt) / 36e5, 0);
+                    if (!wardResolutionMap[ward]) wardResolutionMap[ward] = [];
+                    wardResolutionMap[ward].push(hours);
+                }
+
+                if (!isResolved && createdAt) {
+                    const ageDays = Math.max((now - createdAt) / 864e5, 0);
+                    if (ageDays <= 2) backlogCounts["0-2 days"] += 1;
+                    else if (ageDays <= 7) backlogCounts["3-7 days"] += 1;
+                    else if (ageDays <= 14) backlogCounts["8-14 days"] += 1;
+                    else if (ageDays <= 30) backlogCounts["15-30 days"] += 1;
+                    else backlogCounts["31+ days"] += 1;
+                }
+
+                if (resolvedAt) {
+                    everResolvedCount += 1;
+                    if (!isResolved) reopenedCount += 1;
+                }
+
+                if (createdAt) {
+                    slaCandidates += 1;
+                    const target = slaTargetHours(report.ai_priority);
+                    const elapsedHours = isResolved && resolvedAt
+                        ? Math.max((resolvedAt - createdAt) / 36e5, 0)
+                        : Math.max((now - createdAt) / 36e5, 0);
+                    if (elapsedHours > target) slaBreached += 1;
+                }
+
+                const isHotspot = Boolean(report.hotspot_flag) || report.ai_priority === "High" || Number(report.severity || 0) >= 8;
+                if (isHotspot && createdAt) {
+                    const month = createdAt.getMonth() + 1;
+                    const season = seasonFromMonth(month);
+                    seasonalBuckets[season].hotspot_count += 1;
+                    seasonalBuckets[season].ward_counts[ward] = (seasonalBuckets[season].ward_counts[ward] || 0) + 1;
+                    monthlyHotspots[month - 1].hotspot_count += 1;
+                }
+
+                const workerName = report.assigned_worker && report.assigned_worker !== "Unassigned"
+                    ? report.assigned_worker
+                    : null;
+                if (workerName) {
+                    knownWorkers.add(workerName);
+                    if (!isResolved) {
+                        workerActiveCounts[workerName] = (workerActiveCounts[workerName] || 0) + 1;
+                        activeAssignments += 1;
+                    }
+                }
+            });
+
+            const medianResolutionByWard = Object.entries(wardResolutionMap)
+                .map(([ward, values]) => ({
+                    ward,
+                    median_resolution_hours: Number((median(values) || 0).toFixed(1)),
+                    resolved_count: values.length
+                }))
+                .sort((a, b) => b.median_resolution_hours - a.median_resolution_hours)
+                .slice(0, 12);
+
+            const backlogTotal = Object.values(backlogCounts).reduce((sum, value) => sum + value, 0);
+            const backlogAgingBuckets = Object.entries(backlogCounts).map(([bucket, count]) => ({
+                bucket,
+                count,
+                share: backlogTotal ? Number((count / backlogTotal).toFixed(3)) : 0
+            }));
+
+            const workerCount = knownWorkers.size;
+            const perWorker = Object.entries(workerActiveCounts)
+                .map(([name, activeTasks], index) => ({
+                    worker_id: index + 1,
+                    name,
+                    active_tasks: activeTasks,
+                    utilization_rate: Number((activeTasks / 5).toFixed(3))
+                }))
+                .sort((a, b) => b.active_tasks - a.active_tasks);
+
+            const seasonalHotspotTrends = ["Winter", "Spring", "Summer", "Fall"].map((season) => {
+                const wardCounts = seasonalBuckets[season].ward_counts;
+                const topWards = Object.entries(wardCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 3)
+                    .map(([ward, count]) => ({ ward, count }));
+                return {
+                    season,
+                    hotspot_count: seasonalBuckets[season].hotspot_count,
+                    top_wards: topWards
+                };
+            });
+
+            return {
+                median_resolution_by_ward: medianResolutionByWard,
+                backlog_aging_buckets: backlogAgingBuckets,
+                reopen_rate: everResolvedCount ? Number((reopenedCount / everResolvedCount).toFixed(3)) : 0,
+                reopened_count: reopenedCount,
+                ever_resolved_count: everResolvedCount,
+                sla_breach_rate: slaCandidates ? Number((slaBreached / slaCandidates).toFixed(3)) : 0,
+                sla_breach_breakdown: {
+                    total_candidates: slaCandidates,
+                    breached: slaBreached
+                },
+                worker_utilization: {
+                    capacity_per_worker: 5,
+                    active_assignments: activeAssignments,
+                    worker_count: workerCount,
+                    engaged_workers: perWorker.filter((row) => row.active_tasks > 0).length,
+                    global_utilization_rate: workerCount ? Number((activeAssignments / (workerCount * 5)).toFixed(3)) : 0,
+                    per_worker: perWorker
+                },
+                seasonal_hotspot_trends: seasonalHotspotTrends,
+                monthly_hotspot_trends: monthlyHotspots
+            };
+        }
+
+        function renderVolumeChart(dailyTrends) {
+            const labels = dailyTrends.map((point) => {
+                const date = parseDateTime(point.date);
+                return date ? date.toLocaleDateString("en-US", { day: "numeric", month: "short" }) : point.date;
+            });
+            const values = dailyTrends.map((point) => Number(point.count || 0));
+
+            createOrReplaceChart("volume", "volumeChart", {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "New Complaints",
+                        data: values,
+                        borderColor: "#2463eb",
+                        backgroundColor: "rgba(36, 99, 235, 0.12)",
+                        borderWidth: 2,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 2,
+                        pointHoverRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { color: "#64748b" } },
+                        x: { grid: { display: false }, ticks: { color: "#64748b", maxTicksLimit: 10 } }
+                    }
+                }
+            });
+        }
+
+        function renderDistributionChart(categories) {
+            const labels = Object.keys(categories || {});
+            const values = Object.values(categories || {});
+            const colors = [
+                "#2463eb", "#7c3aed", "#059669", "#d97706", "#dc2626",
+                "#0ea5e9", "#16a34a", "#db2777", "#ca8a04", "#475569"
+            ];
+
+            createOrReplaceChart("distribution", "distributionChart", {
+                type: "doughnut",
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { usePointStyle: true, padding: 18, font: { size: 11 }, color: "#475569" }
+                        }
+                    },
+                    cutout: "68%"
+                }
+            });
+        }
+
+        function renderBacklogChart(backlogBuckets) {
+            const labels = backlogBuckets.map((row) => row.bucket);
+            const values = backlogBuckets.map((row) => Number(row.count || 0));
+            createOrReplaceChart("backlog", "backlogChart", {
+                type: "bar",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "Open Tickets",
+                        data: values,
+                        backgroundColor: ["#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#2563eb"],
+                        borderColor: "#1d4ed8",
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { color: "#64748b" } },
+                        x: { grid: { display: false }, ticks: { color: "#64748b" } }
+                    }
+                }
+            });
+        }
+
+        function renderSeasonalChart(monthlyTrends) {
+            const labels = monthlyTrends.map((row) => row.month);
+            const values = monthlyTrends.map((row) => Number(row.hotspot_count || 0));
+            createOrReplaceChart("seasonal", "seasonalHotspotChart", {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "Hotspot Reports",
+                        data: values,
+                        borderColor: "#dc2626",
+                        backgroundColor: "rgba(220, 38, 38, 0.12)",
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2,
+                        pointRadius: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { color: "#64748b" } },
+                        x: { grid: { display: false }, ticks: { color: "#64748b" } }
+                    }
+                }
+            });
+        }
+
+        function renderWardTable(rows) {
+            const tableBody = document.getElementById("ward-resolution-body");
+            if (!tableBody) return;
+            if (!rows.length) {
+                tableBody.innerHTML = `<tr><td colspan="3" class="py-6 text-sm text-slate-400">No resolved ward data yet.</td></tr>`;
+                return;
+            }
+            tableBody.innerHTML = rows.map((row) => `
+                <tr class="border-b border-slate-50">
+                    <td class="py-3 pr-3">${escapeHtml(row.ward)}</td>
+                    <td class="py-3 pr-3 font-semibold">${Number(row.median_resolution_hours || 0).toFixed(1)}h</td>
+                    <td class="py-3">${Number(row.resolved_count || 0)}</td>
+                </tr>
+            `).join("");
+        }
+
+        function renderWorkerTable(rows) {
+            const tableBody = document.getElementById("worker-utilization-body");
+            if (!tableBody) return;
+            if (!rows.length) {
+                tableBody.innerHTML = `<tr><td colspan="3" class="py-6 text-sm text-slate-400">No worker utilization records yet.</td></tr>`;
+                return;
+            }
+            tableBody.innerHTML = rows.slice(0, 8).map((row) => `
+                <tr class="border-b border-slate-50">
+                    <td class="py-3 pr-3">${escapeHtml(row.name || `Worker #${row.worker_id}`)}</td>
+                    <td class="py-3 pr-3 font-semibold">${Number(row.active_tasks || 0)}</td>
+                    <td class="py-3">${formatPercent(row.utilization_rate)}</td>
+                </tr>
+            `).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const token = localStorage.getItem("token") || localStorage.getItem("access_token");
+                const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
+
+                const [reportsResponse, analyticsResponse] = await Promise.all([
+                    fetch(`${API_BASE}/reports`, { headers: authHeaders }),
+                    fetch(`${API_BASE}/analytics`, { headers: authHeaders })
+                ]);
+
+                const reports = reportsResponse.ok ? await reportsResponse.json() : [];
+                const analytics = analyticsResponse.ok ? await analyticsResponse.json() : {};
+                const advanced = analytics.advanced_metrics || buildFallbackAdvancedMetrics(reports);
+
+                const totalCount = reports.length;
+                const unresolvedCount = reports.filter((report) => report.status !== "Resolved").length;
+                const riskScore = analytics?.strategic_intelligence?.municipality_risk_score ?? null;
+                const hotspotZones = analytics?.strategic_intelligence?.hotspot_zones || [];
+
+                setText("stat-total", totalCount);
+                setText("stat-unresolved", unresolvedCount);
+                setText("stat-time", `${Number(analytics.avg_time || 0).toFixed(1)} Hrs`);
+                setText("stat-satisfaction", `${Number(analytics.satisfaction || 0).toFixed(1)}/5.0`);
+                setText("stat-risk", riskScore === null ? "N/A" : riskScore);
+                setText("stat-hotspots", hotspotZones.length);
+
+                setText("stat-reopen-rate", formatPercent(advanced.reopen_rate));
+                setText(
+                    "stat-reopen-context",
+                    `${Number(advanced.reopened_count || 0)} reopened of ${Number(advanced.ever_resolved_count || 0)} ever-resolved`
+                );
+
+                setText("stat-sla-breach", formatPercent(advanced.sla_breach_rate));
+                setText(
+                    "stat-sla-context",
+                    `${Number(advanced?.sla_breach_breakdown?.breached || 0)} breaches of ${Number(advanced?.sla_breach_breakdown?.total_candidates || 0)} tickets`
+                );
+
+                const workerUtilization = advanced.worker_utilization || {};
+                setText("stat-utilization", formatPercent(workerUtilization.global_utilization_rate));
+                setText(
+                    "stat-utilization-context",
+                    `${Number(workerUtilization.active_assignments || 0)} active / ${Number(workerUtilization.worker_count || 0) * Number(workerUtilization.capacity_per_worker || 0)} capacity`
+                );
+
+                const slowestWard = (advanced.median_resolution_by_ward || [])[0];
+                if (slowestWard) {
+                    setText("stat-ward-median", `${Number(slowestWard.median_resolution_hours || 0).toFixed(1)} Hrs`);
+                    setText("stat-ward-name", slowestWard.ward || "Unknown");
+                } else {
+                    setText("stat-ward-median", "N/A");
+                    setText("stat-ward-name", "No resolved records");
+                }
+
+                renderVolumeChart(analytics.daily_trends || []);
+                renderDistributionChart(analytics.categories || {});
+                renderBacklogChart(advanced.backlog_aging_buckets || []);
+                renderSeasonalChart(advanced.monthly_hotspot_trends || []);
+                renderWardTable(advanced.median_resolution_by_ward || []);
+                renderWorkerTable(workerUtilization.per_worker || []);
+            } catch (error) {
+                console.error("Error syncing dashboard:", error);
+                setText("stat-total", "ERR");
+            }
+        });
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+</html>

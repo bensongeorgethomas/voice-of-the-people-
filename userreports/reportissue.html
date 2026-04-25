@@ -1,0 +1,619 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Report Issue - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8b5cf6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f091a",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .sidebar-active-link {
+            background-color: rgba(36, 99, 235, 0.1);
+            color: #2463eb;
+        }
+
+        @media (min-width: 1024px) {
+            .main-content-offset {
+                margin-left: 16rem;
+            }
+        }
+
+        .report-hero {
+            background: linear-gradient(115deg, #0f172a 0%, #1d4ed8 45%, #60a5fa 100%);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+        }
+
+        .report-shell {
+            background:
+                radial-gradient(1200px 300px at 0% -10%, rgba(37, 99, 235, 0.08), transparent 60%),
+                radial-gradient(1000px 300px at 100% 0%, rgba(14, 165, 233, 0.08), transparent 55%),
+                #ffffff;
+        }
+
+        .dark .report-shell {
+            background:
+                radial-gradient(1200px 300px at 0% -10%, rgba(37, 99, 235, 0.18), transparent 60%),
+                radial-gradient(1000px 300px at 100% 0%, rgba(14, 165, 233, 0.16), transparent 55%),
+                #1e293b;
+        }
+
+        .map-tip {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 6px 10px;
+            z-index: 700;
+            backdrop-filter: blur(6px);
+        }
+
+        .map-coords {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            background: rgba(248, 250, 252, 0.92);
+            color: #0f172a;
+            border: 1px solid rgba(203, 213, 225, 0.95);
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            z-index: 700;
+            backdrop-filter: blur(6px);
+        }
+
+        .dark .map-coords {
+            background: rgba(15, 23, 42, 0.85);
+            color: #e2e8f0;
+            border-color: rgba(71, 85, 105, 0.9);
+        }
+
+        .control-label {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+        }
+
+        .input-surface {
+            box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+        }
+
+        .upload-zone {
+            background:
+                linear-gradient(180deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.85));
+            border: 2px dashed rgba(148, 163, 184, 0.6);
+        }
+
+        .dark .upload-zone {
+            background:
+                linear-gradient(180deg, rgba(15, 23, 42, 0.75), rgba(2, 6, 23, 0.8));
+            border-color: rgba(71, 85, 105, 0.85);
+        }
+
+        .submit-glow {
+            box-shadow: 0 14px 34px rgba(37, 99, 235, 0.35);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#0e121b] dark:text-white min-h-screen flex flex-col">
+
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col z-50">
+        <div class="p-8 flex items-center gap-3 text-primary">
+            <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+            <h2 class="text-xl font-black uppercase">Voice</h2>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="reporttracks.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="reportissue.html" class="sidebar-active-link flex items-center gap-3 p-3 rounded-xl font-bold">
+                <span class="material-symbols-outlined">add_circle</span> Report Issue
+            </a>
+            <a href="map.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">map</span> Community Map
+            </a>
+            <a href="messages.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">chat</span> Messages
+            </a>
+            <a href="userprofile.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">person</span> My Profile
+            </a>
+            <a href="review.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">analytics</span> Analysis
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <img id="sidebar-avatar"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc5mfrJfcCOsPCwvVdYKJBl3NcWMCZqo4UjrXQwJo65Fw8wLALw01WOBSmdcb9bSs_HgEaXT9w6nCKmLIHcLbOdhhP1nmsEVQDAjgVo8y7PNZk6jXBCqF7tYvde5fYjvumdmmkLBWs1xXPXoF5cPDd3Cm6OXhmoEFaR6X1CgmA2Hyg233grjdCbeuuENY5I5ZCp8dFM0KcoEilTZSYiZSLyCPJsUva2cdpk8kQTH5I2bt7C4L3tZEIHlK6BMTsjT3paIjlej5fHOsh"
+                    class="size-10 rounded-full border-2 border-primary object-cover" alt="User Avatar">
+                <div class="overflow-hidden">
+                    <p id="sidebar-user-name" class="text-xs font-black truncate dark:text-white">Alex Johnson</p>
+                    <p id="sidebar-user-role" class="text-[10px] text-primary font-bold uppercase">Citizen</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content-offset min-h-screen flex flex-col">
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-40">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4 text-primary">
+                    <div class="size-6 lg:hidden">
+                        <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+                    </div>
+                    <h2
+                        class="text-[#0e121b] dark:text-white text-xl font-black leading-tight tracking-tight uppercase">
+                        Voice of the People
+                    </h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="reporttracks.html">Dashboard</a>
+                    <a class="text-primary text-sm font-bold uppercase tracking-wider border-b-2 border-primary pb-1"
+                        href="reportissue.html">Report Issue</a>
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="map.html">Community Map</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-4">
+                <div class="flex gap-2">
+                    <button
+                        class="flex size-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0e121b] dark:text-white hover:bg-slate-200 transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-700 ml-2">
+                        <div class="text-right hidden sm:block">
+                            <p id="header-user-name" class="text-xs font-bold">Alex Johnson</p>
+                            <p id="header-user-role"
+                                class="text-[10px] text-slate-500 uppercase font-bold text-primary">Citizen</p>
+                        </div>
+                        <button
+                            class="flex size-10 items-center justify-center rounded-lg bg-primary text-white hover:bg-blue-700 transition-colors border-2 border-primary">
+                            <span class="material-symbols-outlined filled-icon">account_circle</span>
+                        </button>
+                        <button onclick="logout()" title="Logout"
+                            class="flex size-10 items-center justify-center rounded-lg bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white transition-colors border-2 border-transparent">
+                            <span class="material-symbols-outlined llen-icon">logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-10 space-y-8">
+            <section class="report-hero rounded-2xl p-6 md:p-8 text-white">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                    <div>
+                        <p class="text-[11px] font-black uppercase tracking-[0.2em] text-blue-100">Civic Intake</p>
+                        <h1 class="text-3xl md:text-4xl font-black mt-2">Report an Issue</h1>
+                        <p class="text-blue-100 text-sm mt-2 max-w-xl">Pin the exact location, describe the issue
+                            clearly, and attach evidence for faster municipal action.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-white/15 border border-white/20 rounded-lg px-3 py-2">
+                            <p class="uppercase tracking-[0.16em] text-blue-100 font-black">Routing</p>
+                            <p class="font-bold mt-1">Auto Department</p>
+                        </div>
+                        <div class="bg-white/15 border border-white/20 rounded-lg px-3 py-2">
+                            <p class="uppercase tracking-[0.16em] text-blue-100 font-black">Validation</p>
+                            <p class="font-bold mt-1">Image Check</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="report-shell dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+                <div class="relative mb-6">
+                    <div id="map" class="h-[400px] w-full rounded-xl z-0 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div class="map-tip">Tap map to pin issue location</div>
+                    <div id="selected-location" class="map-coords">Location not selected</div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="control-label block font-bold mb-2 uppercase text-slate-500">Category</label>
+                            <select id="category"
+                                class="input-surface w-full p-3 border rounded-lg bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 focus:ring-primary focus:border-primary transition-all">
+                                <option>Pothole</option>
+                                <option>Street Light</option>
+                                <option>Waste</option>
+                                <option>Water Leak</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="control-label block font-bold uppercase text-slate-500">Severity
+                                    (1-5)</label>
+                                <span id="severity-value"
+                                    class="text-xs font-black px-2 py-1 rounded bg-blue-50 text-primary border border-blue-200">3/5</span>
+                            </div>
+                            <input id="report-severity" type="range" min="1" max="5" value="3"
+                                class="w-full accent-primary h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-700" />
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="control-label block font-bold mb-2 uppercase text-slate-500">Description</label>
+                        <textarea id="report-description"
+                            class="input-surface w-full p-3 border rounded-lg bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 focus:ring-primary focus:border-primary transition-all"
+                            rows="4" placeholder="Describe the issue in detail..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="control-label block font-bold mb-2 uppercase text-slate-500">Upload Image</label>
+                        <label
+                            class="upload-zone flex flex-col items-center justify-center w-full h-32 rounded-lg cursor-pointer hover:brightness-[0.98] transition-colors">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <span class="material-symbols-outlined text-slate-400 text-3xl mb-2">cloud_upload</span>
+                                <p class="text-sm text-slate-500"><span class="font-bold">Click to upload</span> or drag
+                                    and drop</p>
+                            </div>
+                            <input type="file" id="report-image" class="hidden" accept="image/*" />
+                        </label>
+                        <p id="image-meta" class="hidden mt-2 text-xs font-semibold text-slate-500"></p>
+
+                        <div id="ai-loading"
+                            class="hidden flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 mt-2">
+                            <span
+                                class="material-symbols-outlined animate-spin text-primary mr-2">progress_activity</span>
+                            <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Analyzing image...
+                                please wait...</span>
+                        </div>
+
+                        <button id="btn-verify-image" type="button"
+                            class="mt-3 text-sm font-bold text-primary hover:text-blue-700 flex items-center gap-2 transition-colors hidden">
+                            <span class="material-symbols-outlined text-lg">smart_toy</span>
+                            Verify Image with AI
+                        </button>
+                        <div id="ai-feedback" class="mt-2 hidden rounded-lg p-3 text-sm">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <button id="report-submit"
+                    class="submit-glow w-full mt-8 bg-gradient-to-r from-primary to-blue-500 text-white p-4 rounded-xl font-bold hover:from-blue-700 hover:to-blue-600 transition-all flex items-center justify-center gap-2">
+                    <span>Submit Report</span>
+                    <span class="material-symbols-outlined">send</span>
+                </button>
+            </section>
+        </main>
+    </div>
+
+
+    <script src="../js/api.js"></script>
+
+    <script>
+
+        // ================= SAFE USER LOAD =================
+        function loadSavedProfilePicture() {
+            try {
+                const savedImage = localStorage.getItem('profile_picture');
+                if (savedImage) {
+                    const sidebarAvatar = document.getElementById('sidebar-avatar');
+                    if (sidebarAvatar) sidebarAvatar.src = savedImage;
+                }
+            } catch (err) {
+                console.warn("Profile picture load failed:", err);
+            }
+        }
+
+        loadSavedProfilePicture();
+
+        // NEVER allow optional UI to crash page
+        try {
+            if (typeof loadAndDisplayUser === "function") {
+                loadAndDisplayUser();
+            }
+        } catch (err) {
+            console.warn("User loader crashed:", err);
+        }
+
+
+
+        // ================= SAFE MAP =================
+        let selectedLat = null;
+        let selectedLong = null;
+        const selectedLocationEl = document.getElementById('selected-location');
+        const severityInput = document.getElementById('report-severity');
+        const severityValueEl = document.getElementById('severity-value');
+
+        function updateSelectedLocation(lat, lng, label = "Pinned") {
+            if (!selectedLocationEl) return;
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+                selectedLocationEl.textContent = "Location not selected";
+                return;
+            }
+            selectedLocationEl.textContent = `${label}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        }
+
+        function updateSeverityBadge() {
+            if (!severityInput || !severityValueEl) return;
+            severityValueEl.textContent = `${severityInput.value}/5`;
+        }
+
+        updateSeverityBadge();
+        severityInput?.addEventListener('input', updateSeverityBadge);
+
+        try {
+
+            const map = L.map('map').setView([9.9312, 76.2673], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            let marker;
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    selectedLat = pos.coords.latitude;
+                    selectedLong = pos.coords.longitude;
+
+                    map.setView([selectedLat, selectedLong], 15);
+
+                    marker = L.marker([selectedLat, selectedLong])
+                        .addTo(map)
+                        .bindPopup("Your Location")
+                        .openPopup();
+                    updateSelectedLocation(selectedLat, selectedLong, "Current");
+                },
+                () => {
+                    console.warn("Geolocation blocked");
+                    updateSelectedLocation(null, null);
+                }
+            );
+
+            map.on('click', (e) => {
+                selectedLat = e.latlng.lat;
+                selectedLong = e.latlng.lng;
+
+                if (marker) map.removeLayer(marker);
+
+                marker = L.marker([selectedLat, selectedLong])
+                    .addTo(map)
+                    .bindPopup("Selected Location")
+                    .openPopup();
+                updateSelectedLocation(selectedLat, selectedLong, "Pinned");
+            });
+
+        } catch (err) {
+            console.warn("Map crashed:", err);
+            updateSelectedLocation(null, null);
+        }
+
+
+
+        // ================= AI IMAGE VERIFICATION =================
+
+        const imageInput = document.getElementById('report-image');
+        const verifyBtn = document.getElementById('btn-verify-image');
+        const feedbackEl = document.getElementById('ai-feedback');
+        const loadingEl = document.getElementById('ai-loading');
+        const imageMetaEl = document.getElementById('image-meta');
+
+
+        // Show button when file selected
+        imageInput?.addEventListener('change', () => {
+            const file = imageInput.files?.[0];
+
+            if (file) {
+                verifyBtn.classList.remove('hidden');
+                feedbackEl.classList.add('hidden');
+                if (imageMetaEl) {
+                    const sizeKb = Math.max(1, Math.round(file.size / 1024));
+                    imageMetaEl.textContent = `Selected: ${file.name} (${sizeKb} KB)`;
+                    imageMetaEl.classList.remove('hidden');
+                }
+            } else {
+                verifyBtn.classList.add('hidden');
+                if (imageMetaEl) {
+                    imageMetaEl.classList.add('hidden');
+                    imageMetaEl.textContent = "";
+                }
+            }
+
+        });
+
+
+        // VERY SAFE CLICK HANDLER
+        verifyBtn?.addEventListener('click', async (e) => {
+
+            e.preventDefault();
+
+            const file = imageInput.files[0];
+
+            if (!file) {
+                alert("Select an image first.");
+                return;
+            }
+
+            loadingEl.classList.remove('hidden');
+            verifyBtn.classList.add('hidden');
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+
+                const response = await fetch('http://127.0.0.1:8003/analyze-image', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server error: " + response.status);
+                }
+
+                const result = await response.json();
+
+                console.log("AI RESULT:", result);
+
+                feedbackEl.classList.remove('hidden');
+
+                if (result.valid) {
+
+                    feedbackEl.className =
+                        "mt-2 rounded-lg p-3 text-sm bg-emerald-50 text-emerald-700 border border-emerald-200";
+
+                    feedbackEl.innerHTML =
+                        `<b>Valid Issue</b><br>${result.reason}`;
+
+                } else {
+
+                    feedbackEl.className =
+                        "mt-2 rounded-lg p-3 text-sm bg-rose-50 text-rose-700 border border-rose-200";
+
+                    feedbackEl.innerHTML =
+                        `<b>Review Needed</b><br>${result.reason}`;
+                }
+
+            } catch (err) {
+
+                console.error("AI ERROR:", err);
+
+                alert("AI request failed:\n" + err.message + "\n\nCheck:\n- Backend running\n- Port correct\n- No CORS issue");
+
+            } finally {
+
+                loadingEl.classList.add('hidden');
+                verifyBtn.classList.remove('hidden');
+
+            }
+
+        });
+
+
+
+        // ================= REPORT SUBMIT =================
+
+        document.getElementById('report-submit')
+            ?.addEventListener('click', async () => {
+
+                if (!selectedLat || !selectedLong) {
+                    alert("Click the map to select a location.");
+                    return;
+                }
+
+                const desc = document.getElementById('report-description').value;
+
+                if (!desc) {
+                    alert("Enter description.");
+                    return;
+                }
+
+                try {
+
+                    const token = (typeof getAuthToken === 'function' ? getAuthToken() : null)
+                        || localStorage.getItem('token')
+                        || localStorage.getItem('access_token');
+
+                    if (!token) {
+                        window.location.href = '/index.html';
+                        return;
+                    }
+
+                    const category = document.getElementById('category').value;
+                    const severity = document.getElementById('report-severity').value;
+                    const imageFile = imageInput.files[0];
+
+                    const reportResponse = await submitReport(
+                        category,
+                        desc,
+                        severity,
+                        selectedLat,
+                        selectedLong,
+                        imageFile
+                    );
+
+                    if (!reportResponse || !reportResponse.status) {
+                        throw new Error("Submission failed. No server response.");
+                    }
+
+                    // Save the latest submitted context so the success page can show nearby municipal centers
+                    localStorage.setItem('last_report_context', JSON.stringify({
+                        lat: selectedLat,
+                        lng: selectedLong,
+                        category: category,
+                        severity: Number(severity),
+                        description: desc,
+                        submitted_at: new Date().toISOString(),
+                        ticket_id: reportResponse?.id || null,
+                        citizen_feedback: reportResponse?.citizen_feedback || null
+                    }));
+
+                    alert("Report Submitted!");
+                    window.location.assign("reportsuccessfully.html");
+
+                } catch (err) {
+
+                    console.error(err);
+                    alert(err?.message || "Submission failed.");
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

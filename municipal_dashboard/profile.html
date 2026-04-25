@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - Municipal Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen overflow-hidden">
+
+    <div class="flex h-full w-full">
+
+        <!-- SIDEBAR -->
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">Municipal Auth</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Overview</span>
+                </a>
+                <a href="attendance.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">timer</span>
+                    <span class="font-medium">Attendance & Timer</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">report_problem</span>
+                    <span class="font-medium">Complaints Monitor</span>
+                </a>
+                <a href="heatmap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">map</span>
+                    <span class="font-medium">Geospatial Heatmap</span>
+                </a>
+                <a href="workforce.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="font-medium">Workforce Dispatch</span>
+                </a>
+                <a href="vision_upload.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+
+                    <span class="material-symbols-outlined">image_search</span>
+
+                    <span class="font-medium">Vision Upload</span>
+
+                </a>
+
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all active">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">My Profile</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <header
+                class="bg-white dark:bg-[#1a2131] border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Admin Profile</h2>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8">
+                <div class="max-w-4xl mx-auto space-y-6">
+
+                    <!-- Profile Card -->
+                    <div
+                        class="bg-white dark:bg-[#1a2131] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8 flex items-center gap-6">
+                        <div
+                            class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-primary border-4 border-primary/20">
+                            <span class="material-symbols-outlined text-5xl">manage_accounts</span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-1" id="profile-name">
+                                Loading...</h1>
+                            <p class="text-slate-500 mb-3 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg">mail</span>
+                                <span id="profile-email">...</span>
+                            </p>
+                            <span
+                                class="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                                <span id="profile-role">Municipal Admin</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Accomplishments / Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div
+                            class="bg-white dark:bg-[#1a2131] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-600">
+                                    <span class="material-symbols-outlined">assignment_turned_in</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-500">Total Resolved</p>
+                                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-resolved">0
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400">Issues resolved across the city.</p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#1a2131] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center text-amber-600">
+                                    <span class="material-symbols-outlined">warning</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-500">Active Issues</p>
+                                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-pending">0
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400">Pending complaints requiring attention.</p>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-[#1a2131] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center text-emerald-600">
+                                    <span class="material-symbols-outlined">groups</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-500">Workforce</p>
+                                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-workers">0
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400">Active field workers on duty.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/municipal_api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Guard
+            if (typeof adminGuard === 'function') adminGuard();
+
+            // Load Basic Profile Info (from localStorage if available, usually set on login)
+            // Ideally we fetch from an endpoint, but for now localStorage is the source of truth for current session (except name might be outdated)
+            // Let's rely on what we have + stats.
+
+            const email = localStorage.getItem('email') || 'admin@city.gov'; // Fallback
+            const role = localStorage.getItem('role') || 'MunicipalAdmin';
+            // Name might not be stored, let's look for it
+            const name = localStorage.getItem('name') || 'Administrator';
+
+            document.getElementById('profile-name').textContent = name;
+            document.getElementById('profile-email').textContent = email;
+            document.getElementById('profile-role').textContent = role.replace(/([A-Z])/g, ' $1').trim(); // Space out CamelCase
+
+            // Load Stats as Accomplishments
+            const stats = await fetchDashboardStats();
+            document.getElementById('stat-resolved').textContent = stats.resolved || 0;
+            document.getElementById('stat-pending').textContent = stats.pending || 0;
+            document.getElementById('stat-workers').textContent = stats.active_workers || 0;
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assign Worker - Voice of the People</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen overflow-hidden">
+
+    <div class="flex h-full w-full">
+
+        <!-- SIDEBAR -->
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">Municipal Auth</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Overview</span>
+                </a>
+                <a href="attendance.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">timer</span>
+                    <span class="font-medium">Attendance & Timer</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">report_problem</span>
+                    <span class="font-medium">Complaints Monitor</span>
+                </a>
+                <a href="heatmap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">map</span>
+                    <span class="font-medium">Geospatial Heatmap</span>
+                </a>
+                <a href="workforce.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all active">
+                    <span class="material-symbols-outlined">engineering</span>
+                    <span class="font-medium">Workforce Dispatch</span>
+                </a>
+                <a href="vision_upload.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">image_search</span>
+                    <span class="font-medium">Vision Upload</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-slate-400 hover:text-white">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-medium">My Profile</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col overflow-y-auto relative bg-slate-50 dark:bg-[#111621]">
+            <header
+                class="bg-white dark:bg-[#1a2131] border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center sticky top-0 z-10 gap-4">
+                <a href="workforce.html"
+                    class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <span class="material-symbols-outlined text-slate-500">arrow_back</span>
+                </a>
+                <div>
+                    <h2 class="text-xl font-bold inline-flex items-center gap-2">
+                        Assign Worker
+                    </h2>
+                    <p class="text-sm text-slate-500">Schedule deployment for AI-verified complaints</p>
+                </div>
+            </header>
+
+            <div class="flex-1 p-8 max-w-4xl mx-auto w-full">
+
+                <div
+                    class="bg-white dark:bg-[#1a2131] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div
+                        class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-xl"
+                                id="worker-initial">
+                                W
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white" id="display-worker-name">
+                                    Worker Name</h3>
+                                <p class="text-sm text-slate-500">Selected Field Worker</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-8">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                                    1. Select AI-Verified Task <span class="text-red-500">*</span>
+                                </label>
+                                <span
+                                    class="text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400 px-2 py-0.5 rounded-full font-medium inline-flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> Vision Analyzed
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-4">Only complaints that have been verified by Vision AI
+                                can be assigned to workers.</p>
+
+                            <div id="loading-tasks" class="py-12 flex flex-col items-center justify-center">
+                                <div
+                                    class="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin">
+                                </div>
+                                <p class="mt-4 text-slate-500 text-sm">Loading verified tasks...</p>
+                            </div>
+
+                            <div id="empty-tasks"
+                                class="hidden py-8 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl flex flex-col items-center justify-center text-center">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-600 mb-2">inbox</span>
+                                <h4 class="font-semibold text-slate-700 dark:text-slate-300">No Verified Tasks</h4>
+                                <p class="text-sm text-slate-500 max-w-sm mt-1">There are no pending tasks that have
+                                    been verified by the Vision AI. Please scan new complaints in the Vision Upload page
+                                    first.</p>
+                                <a href="vision_upload.html"
+                                    class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700">
+                                    Go to Vision Upload <span
+                                        class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                </a>
+                            </div>
+
+                            <div id="verified-tasks-list"
+                                class="hidden space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                    2. Scheduled Date <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-symbols-outlined text-slate-400">calendar_month</span>
+                                    </div>
+                                    <input type="date" id="scheduled-date"
+                                        class="w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900 dark:text-white"
+                                        required>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                    3. Scheduled Time <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span class="material-symbols-outlined text-slate-400">schedule</span>
+                                    </div>
+                                    <input type="time" id="scheduled-time"
+                                        class="w-full pl-10 pr-3 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900 dark:text-white"
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-6 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <button type="button" onclick="window.location.href='workforce.html'"
+                            class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            Cancel
+                        </button>
+                        <button id="btn-submit-assignment" type="button" disabled
+                            class="px-6 py-2.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[20px]">send</span>
+                            Confirm Assignment
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#1a2131] rounded-2xl shadow-2xl w-full max-w-sm p-8 text-center transform scale-95 opacity-0 transition-all duration-300"
+            id="success-modal-content">
+            <div
+                class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-emerald-500 text-3xl">check_circle</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Assignment Successful</h3>
+            <p class="text-slate-500 text-sm mb-6">The worker has been notified and scheduled for the verified task.</p>
+            <button onclick="window.location.href='workforce.html'"
+                class="w-full py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-lg hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors">
+                Return to Dispatch
+            </button>
+        </div>
+    </div>
+
+    <script src="js/municipal_api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        let selectedWorkerId = null;
+        let selectedTaskId = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof adminGuard === 'function') adminGuard();
+
+            // Extract querying params
+            const params = new URLSearchParams(window.location.search);
+            selectedWorkerId = params.get('worker_id');
+            const workerName = params.get('worker_name') || 'Unknown Worker';
+
+            if (!selectedWorkerId) {
+                alert("No worker selected. Returning to workforce dispatch.");
+                window.location.href = 'workforce.html';
+                return;
+            }
+
+            // Set UI details
+            document.getElementById('display-worker-name').textContent = workerName;
+            document.getElementById('worker-initial').textContent = workerName.charAt(0).toUpperCase();
+
+            // Setup date/time to today/now
+            const now = new Date();
+            document.getElementById('scheduled-date').value = now.toISOString().split('T')[0];
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('scheduled-time').value = `${hours}:${minutes}`;
+
+            // Attach event listeners
+            document.getElementById('btn-submit-assignment').addEventListener('click', handleAssign);
+
+            // Fetch and filter complaints
+            await loadVerifiedTasks();
+        });
+
+        async function loadVerifiedTasks() {
+            try {
+                const allReports = await fetchComplaints();
+
+                // Filter for tasks that are Pending/Reopened AND have been processed by AI
+                // Either action_view exists (recently analyzed via intelligent feed) 
+                // or ai_priority is present indicating it was verified in the pipeline.
+                const verifiedTasks = allReports.filter(r =>
+                    (r.status === 'Pending' || r.status === 'Reopened') &&
+                    (r.action_view || r.ai_priority)
+                );
+
+                document.getElementById('loading-tasks').classList.add('hidden');
+
+                if (verifiedTasks.length === 0) {
+                    document.getElementById('empty-tasks').classList.remove('hidden');
+                    return;
+                }
+
+                const listEl = document.getElementById('verified-tasks-list');
+                listEl.classList.remove('hidden');
+
+                listEl.innerHTML = verifiedTasks.map(task => `
+                    <div onclick="selectTask(this, ${task.id})" class="task-card border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 rounded-xl p-4 cursor-pointer hover:border-blue-300 dark:hover:border-blue-700 transition-all flex gap-4">
+                        <div class="hidden sm:block flex-shrink-0 w-24 h-24 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 overflow-hidden">
+                            <img src="${task.image_url ? (task.image_url.startsWith('http') ? task.image_url : API_BASE + '/' + task.image_url) : 'https://placehold.co/100x100?text=No+Img'}" 
+                               class="w-full h-full object-cover" alt="Task Image" onerror="this.onerror=null;this.src='https://placehold.co/100x100?text=Err';">
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="font-bold text-slate-800 dark:text-white text-base capitalize line-clamp-1">${task.category}</h4>
+                                <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-400 text-xs px-2 py-0.5 rounded-md font-bold">#${task.id}</span>
+                            </div>
+                            <p class="text-sm text-slate-500 line-clamp-2 leading-relaxed mb-auto">${task.description || 'No description provided.'}</p>
+                            
+                            <div class="mt-3 flex items-center gap-3 text-xs text-slate-500 font-medium">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> ${new Date(task.created_at || Date.now()).toLocaleDateString()}</span>
+                                <span class="flex items-center gap-1 ${task.ai_priority === 'High' ? 'text-rose-500' : 'text-slate-500'}">
+                                    <span class="material-symbols-outlined text-[14px]">${task.ai_priority === 'High' ? 'warning' : 'info'}</span>
+                                    Priority: ${task.ai_priority || 'Normal'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center pl-2">
+                            <div class="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center text-transparent selection-indicator transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">check</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error("Failed to load tasks", err);
+                document.getElementById('loading-tasks').innerHTML = '<p class="text-rose-500 text-sm">Error loading tasks. Please try again.</p>';
+            }
+        }
+
+        window.selectTask = (element, taskId) => {
+            selectedTaskId = taskId;
+
+            // Remove active state from all
+            document.querySelectorAll('.task-card').forEach(el => {
+                el.classList.remove('border-blue-500', 'dark:border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-900/10');
+                const indicator = el.querySelector('.selection-indicator');
+                indicator.classList.remove('bg-blue-500', 'border-blue-500', 'text-white');
+                indicator.classList.add('border-slate-300', 'dark:border-slate-600', 'text-transparent');
+            });
+
+            // Add active state to selected
+            element.classList.add('border-blue-500', 'dark:border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-900/10');
+            const indicator = element.querySelector('.selection-indicator');
+            indicator.classList.add('bg-blue-500', 'border-blue-500', 'text-white');
+            indicator.classList.remove('border-slate-300', 'dark:border-slate-600', 'text-transparent');
+
+            // Enable submit button
+            document.getElementById('btn-submit-assignment').disabled = false;
+        }
+
+        async function handleAssign() {
+            if (!selectedTaskId || !selectedWorkerId) return;
+
+            const dateStr = document.getElementById('scheduled-date').value;
+            const timeStr = document.getElementById('scheduled-time').value;
+
+            if (!dateStr || !timeStr) {
+                alert("Please select both a date and time for the assignment.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit-assignment');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span> Processing...';
+
+            try {
+                // Pass the scheduled datetime if the backend supports it, otherwise it just uses worker_id currently.
+                // We format the API call. In municipal_api.js `assignTask` sends only worker_id. 
+                // Let's call the API via municipal_api.js method or directly.
+                // Here we'll use the existing `assignTask` for compatibility but add the datetime info if we enhance the API later.
+                // municipal_api.js currently hardcodes `{ worker_id: workerId }`.
+                // So we'll use a direct fetch to optionally include scheduled_for if we want, or just stick to assignTask!
+
+                const response = await fetch(`${API_BASE}/reports/${selectedTaskId}/assign`, {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify({
+                        worker_id: parseInt(selectedWorkerId),
+                        scheduled_date: dateStr,
+                        scheduled_time: timeStr
+                    })
+                });
+
+                if (!response.ok) {
+                    const data = await response.json();
+                    throw new Error(data.detail || 'Failed to assign task');
+                }
+
+                // Show success modal
+                const modal = document.getElementById('success-modal');
+                const content = document.getElementById('success-modal-content');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+
+            } catch (err) {
+                alert("Assignment failed: " + err.message);
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">send</span> Confirm Assignment';
+            }
+        }
+    </script>
+</body>
+
+</html>

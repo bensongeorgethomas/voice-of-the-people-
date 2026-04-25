@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>My Tasks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-slate-100 to-blue-50 h-screen w-screen overflow-hidden flex">
+
+    <div id="worker-sidebar-container"></div>
+
+    <div class="ml-16 md:ml-64 h-full w-full flex flex-col transition-all duration-300 relative">
+
+        <header class="bg-white p-4 pt-8 md:pt-4 shadow-sm z-30 safe-area-pt shrink-0">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800">My Assignments</h1>
+                    <p class="text-slate-500 text-xs flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">person</span>
+                        <span id="header-worker-name">Loading...</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400">search</span>
+                <input type="text" id="task-search" placeholder="Search tasks..."
+                    class="w-full bg-slate-100 border border-slate-200 text-slate-800 placeholder-slate-400 rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none transition-all" />
+            </div>
+
+
+        </header>
+
+        <main class="p-4 flex flex-col gap-4 flex-1 overflow-y-auto safe-area-pb overscroll-contain"
+            id="task-container">
+            <div class="flex flex-col items-center justify-center py-12 text-slate-400">
+                <span
+                    class="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></span>
+                <p>Loading tasks...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/worker_api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // - Re-using existing logic
+            authGuard();
+            const name = localStorage.getItem('worker_name') || 'Field Worker';
+            document.getElementById('header-worker-name').innerText = name;
+
+            const tasks = await fetchMyTasks();
+            const container = document.getElementById('task-container');
+            const searchInput = document.getElementById('task-search');
+
+
+            function renderTasks(filterText = '') {
+                if (tasks.length === 0) {
+                    container.innerHTML = `
+                        <div class="flex flex-col items-center justify-center py-20 text-slate-400">
+                            <span class="material-symbols-outlined text-4xl mb-2">assignment_turned_in</span>
+                            <p>No assigned tasks.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const filtered = tasks.filter(t =>
+                    t.category.toLowerCase().includes(filterText.toLowerCase()) ||
+                    t.description.toLowerCase().includes(filterText.toLowerCase()) ||
+                    t.id.toString().includes(filterText)
+                );
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-10 text-slate-400 italic">No matches found.</div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = filtered.map(t => `
+                    <div onclick="window.location.href='review.html?id=${t.id}'" 
+                        class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 active-press cursor-pointer relative overflow-hidden group hover:border-blue-200 transition-colors">
+                        
+                        ${t.ai_priority === 'High' ?
+                        `<div class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] font-bold px-2 py-1 rounded-bl-xl">High Priority</div>` : ''}
+
+                        <div class="flex justify-between items-start mb-2 gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono font-bold text-slate-400">#${t.id}</span>
+                            </div>
+                            <span class="${getSeverityColor(t.severity, t.ai_priority)} text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
+                               ${t.status}
+                            </span>
+                        </div>
+
+                        <h3 class="font-bold text-slate-900 text-lg mb-1 group-hover:text-blue-600 transition-colors">${t.category}</h3>
+                        <p class="text-sm text-slate-500 line-clamp-2 mb-3">${t.description}</p>
+                        
+                        <div class="flex items-center gap-4 text-xs text-slate-400 border-t border-slate-50 pt-3">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">event</span>
+                                ${new Date(t.created_at).toLocaleDateString()}
+                            </div>
+                             ${t.lat ? `
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Location Pinned
+                            </div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+
+            renderTasks();
+
+            searchInput.addEventListener('input', (e) => {
+                renderTasks(e.target.value);
+            });
+        });
+    </script>
+</body>
+
+</html>

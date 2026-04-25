@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>My Reports Tracking Dashboard - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8b5cf6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f091a",
+                        "status-submitted": "#94a3b8",
+                        "status-assigned": "#8b5cf6",
+                        "status-progress": "#f59e0b",
+                        "status-resolved": "#10b981",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Sidebar specific styles */
+    .sidebar-active-link {
+        background-color: rgba(36, 99, 235, 0.1);
+        color: #2463eb;
+    }
+    @media (min-width: 1024px) {
+        .main-content-offset {
+            margin-left: 16rem; /* Adjusts main content for the 64px sidebar */
+        }
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    .progress-line {
+        position: relative;
+    }
+    .progress-line::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #e2e8f0;
+        transform: translateY(-50%);
+        z-index: 0;
+    }
+</style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#0e121b] dark:text-white min-h-screen flex flex-col">
+
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col z-50">
+        <div class="p-8 flex items-center gap-3 text-primary">
+            <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+            <h2 class="text-xl font-black tracking-tight dark:text-white uppercase">Voice</h2>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="reporttracks.html" class="sidebar-active-link flex items-center gap-3 p-3 rounded-xl font-bold">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="reportissue.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">add_circle</span> Report Issue
+            </a>
+            <a href="map.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">map</span> Community Map
+            </a>
+            <a href="messages.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">chat</span> Messages
+            </a>
+            <a href="userprofile.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">person</span> My Profile
+            </a>
+            <a href="review.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">analytics</span> Analysis
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <img id="sidebar-avatar"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc5mfrJfcCOsPCwvVdYKJBl3NcWMCZqo4UjrXQwJo65Fw8wLALw01WOBSmdcb9bSs_HgEaXT9w6nCKmLIHcLbOdhhP1nmsEVQDAjgVo8y7PNZk6jXBCqF7tYvde5fYjvumdmmkLBWs1xXPXoF5cPDd3Cm6OXhmoEFaR6X1CgmA2Hyg233grjdCbeuuENY5I5ZCp8dFM0KcoEilTZSYiZSLyCPJsUva2cdpk8kQTH5I2bt7C4L3tZEIHlK6BMTsjT3paIjlej5fHOsh"
+                    class="size-10 rounded-full border-2 border-primary object-cover" alt="Alex Johnson">
+                <div class="overflow-hidden">
+                    <p id="sidebar-user-name" class="text-xs font-black truncate dark:text-white">Alex Johnson</p>
+                    <p id="sidebar-user-role" class="text-[10px] text-primary font-bold uppercase">Citizen</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content-offset min-h-screen flex flex-col">
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-40">
+            <div class="flex items-center gap-8">
+                <div class="flex lg:hidden items-center gap-4 text-primary">
+                    <div class="size-6">
+                        <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+                    </div>
+                    <h2
+                        class="text-[#0e121b] dark:text-white text-xl font-black leading-tight tracking-tight uppercase">
+                        Voice of the People</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-primary text-sm font-bold uppercase tracking-wider border-b-2 border-primary pb-1"
+                        href="reporttracks.html">Dashboard</a>
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="reportissue.html">Report Issue</a>
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="map.html">Community Map</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-4">
+                <div class="flex gap-2">
+                    <button
+                        class="flex size-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0e121b] dark:text-white hover:bg-slate-200 transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-700 ml-2">
+                        <div class="text-right hidden sm:block">
+                            <p id="header-user-name" class="text-xs font-bold">Alex Johnson</p>
+                            <p id="header-user-role"
+                                class="text-[10px] text-slate-500 uppercase font-bold text-primary">Citizen</p>
+                        </div>
+                        <button
+                            class="flex size-10 items-center justify-center rounded-lg bg-primary text-white hover:bg-blue-700 transition-colors border-2 border-primary">
+                            <span class="material-symbols-outlined">account_circle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col max-w-7xl mx-auto w-full px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+                <div>
+                    <h1 class="text-3xl font-black tracking-tight uppercase">My Reports Tracking</h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">Track the status and history of your submitted
+                        civic issues.</p>
+                </div>
+                <div class="flex gap-3">
+                    <div
+                        class="bg-white dark:bg-slate-800 p-3 px-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-4">
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Active</p>
+                            <p class="text-xl font-black text-primary">04</p>
+                        </div>
+                        <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase">Resolved</p>
+                            <p class="text-xl font-black text-status-resolved">12</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="flex-1 space-y-4">
+                    <div
+                        class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-12 text-center">
+                        <p class="text-slate-500">Loading reports...</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </main>
+
+        <footer
+            class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-6">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">© 2023 Voice of the People Civic
+                    Platform</p>
+                <div class="flex gap-6">
+                    <a class="text-xs text-slate-400 hover:text-primary font-bold uppercase tracking-widest"
+                        href="#">Privacy Policy</a>
+                    <a class="text-xs text-slate-400 hover:text-primary font-bold uppercase tracking-widest"
+                        href="#">Terms of Service</a>
+                    <a class="text-xs text-slate-400 hover:text-primary font-bold uppercase tracking-widest"
+                        href="#">Accessibility</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://127.0.0.1:8003';
+
+        // Get token from localStorage
+        function getAuthToken() {
+            return localStorage.getItem('token');
+        }
+
+        // ================= PROFILE PICTURE SYNC =================
+        function loadSavedProfilePicture() {
+            const savedImage = localStorage.getItem('profile_picture');
+            if (savedImage) {
+                const sidebarAvatar = document.getElementById('sidebar-avatar');
+                if (sidebarAvatar) sidebarAvatar.src = savedImage;
+            }
+        }
+        loadSavedProfilePicture();
+        loadAndDisplayUser();
+        // =======================================================
+        let allUserReports = [];
+        let currentUserId = null;
+
+        // Fetch current user data
+        async function loadUserData() {
+            try {
+                const token = getAuthToken();
+                if (!token) {
+                    window.location.href = '/index.html';
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    window.location.href = '/index.html';
+                    return;
+                }
+
+                const userData = await response.json();
+                updateUserInfo(userData);
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                window.location.href = '/index.html';
+            }
+        }
+
+        // Update user information in UI
+        function updateUserInfo(userData) {
+            // Update all instances of "Alex Johnson"
+            const nameElements = document.querySelectorAll('p');
+            nameElements.forEach(el => {
+                if (el.textContent.trim() === 'Alex Johnson') {
+                    el.textContent = userData.name;
+                }
+            });
+        }
+
+        // Fetch user's reports
+        async function loadUserReports() {
+            try {
+                const token = getAuthToken();
+                const headers = {
+                    'Authorization': `Bearer ${token}`
+                };
+
+                // Fetch current user details for rendering if needed
+                const userResponse = await fetch(`${API_BASE_URL}/auth/me`, { headers });
+                if (!userResponse.ok) {
+                    console.error('Failed to fetch user');
+                    return;
+                }
+                const currentUser = await userResponse.json();
+
+                // Use the shared fetchMyReports() api logic
+                let userReports = await fetchMyReports();
+
+                // Backup in case the api.js path isn't perfectly relative or fails completely here
+                if (!userReports || !Array.isArray(userReports)) {
+                    console.error("fetchMyReports failed or returned non-array. Display empty.");
+                    updateReportsList([], currentUser.id);
+                    updateStatistics([]);
+                    return;
+                }
+
+                // Fetch intelligence feedback and vision status concurrently
+                const [intelResponses, visionResponses] = await Promise.all([
+                    Promise.all(userReports.map((report) =>
+                        fetch(`${API_BASE_URL}/intelligence/citizen/reports/${report.id}`, { headers })
+                            .then((res) => (res.ok ? res.json() : null))
+                            .catch(() => null)
+                    )),
+                    Promise.all(userReports.map((report) => {
+                        if (!report.image_url) return Promise.resolve(null);
+                        const filename = report.image_url.split('/').pop();
+                        return fetch(`${API_BASE_URL}/vision/status/${filename}`)
+                            .then((res) => (res.ok ? res.json() : null))
+                            .catch(() => null);
+                    }))
+                ]);
+
+                const intelById = new Map();
+                const visionById = new Map();
+
+                userReports.forEach((report, idx) => {
+                    if (intelResponses[idx]) intelById.set(report.id, intelResponses[idx]);
+                    if (visionResponses[idx]) visionById.set(report.id, visionResponses[idx]);
+                });
+
+                const enrichedReports = userReports.map((report) => ({
+                    ...report,
+                    citizen_feedback: intelById.get(report.id) || null,
+                    vision_status: visionById.get(report.id) || null
+                }));
+
+                allUserReports = enrichedReports;
+                currentUserId = currentUser.id;
+                updateReportsList(allUserReports, currentUserId);
+                updateStatistics(allUserReports);
+            } catch (error) {
+                console.error('Error loading reports:', error);
+            }
+        }
+
+        // Update statistics counters
+        function updateStatistics(reports) {
+            const activeReports = reports.filter(r => r.status !== 'Resolved').length;
+            const resolvedReports = reports.filter(r => r.status === 'Resolved').length;
+
+            // Update Active counter
+            const activeEl = document.querySelector('.text-xl.font-black.text-primary');
+            if (activeEl) {
+                activeEl.textContent = String(activeReports).padStart(2, '0');
+            }
+
+            // Update Resolved counter
+            const resolvedEl = document.querySelector('.text-xl.font-black.text-status-resolved');
+            if (resolvedEl) {
+                resolvedEl.textContent = String(resolvedReports).padStart(2, '0');
+            }
+        }
+
+
+
+        // Update reports list
+        function updateReportsList(reports, userId) {
+            const container = document.querySelector('.flex-1.space-y-4');
+            if (!container) return;
+
+            // Clear existing reports
+            container.innerHTML = '';
+
+            if (reports.length === 0) {
+                container.innerHTML = `
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-12 text-center">
+                    <p class="text-slate-500">No reports found. <a href="reportissue.html" class="text-primary hover:underline">Create your first report!</a></p>
+                </div>
+            `;
+                return;
+            }
+
+            // Sort reports by date (newest first)
+            reports.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+            // Display reports
+            reports.forEach(report => {
+                const reportCard = createReportCard(report);
+                container.insertAdjacentHTML('beforeend', reportCard);
+            });
+        }
+
+        // Create report card HTML
+        function createReportCard(report) {
+            const statusInfo = getStatusInfo(report.status);
+            const formattedDate = new Date(report.created_at).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+
+            const imageUrl = report.image_url ?
+                (report.image_url.startsWith('http') ? report.image_url : `${API_BASE_URL}/${report.image_url}`) :
+                'https://via.placeholder.com/300x300?text=No+Image';
+
+            const citizenFeedback = report.citizen_feedback;
+            const feedbackHtml = citizenFeedback ? `
+                <div class="mt-4 grid grid-cols-2 gap-3 text-[10px] text-slate-500 dark:text-slate-400">
+                    <div>
+                        <span class="font-bold text-slate-600 dark:text-slate-300">AI category:</span>
+                        ${citizenFeedback.auto_detected_category || 'General'}
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-600 dark:text-slate-300">Priority:</span>
+                        ${citizenFeedback.expected_priority || 'Standard'}
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-600 dark:text-slate-300">Duplicate:</span>
+                        ${citizenFeedback.duplicate_alert ? 'Possible match' : 'No'}
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-600 dark:text-slate-300">Spam check:</span>
+                        ${citizenFeedback.spam_warning ? 'Needs review' : 'No'}
+                    </div>
+                </div>
+            ` : '';
+
+            // AI Authenticity Check
+            const vision = report.vision_status;
+            let authenticityHtml = '';
+            if (vision && vision.processed) {
+                if (vision.ai_generated) {
+                    authenticityHtml = `
+                        <div class="mt-3 p-2.5 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 flex items-start gap-2.5 shadow-sm">
+                            <span class="text-red-500 text-lg leading-none">🤖</span>
+                            <div>
+                                <p class="text-xs font-bold text-red-700 dark:text-red-400">AI-Generated Image Detected</p>
+                                <p class="text-[10px] text-red-600 dark:text-red-300/80 mt-0.5">This image appears to be artificially generated.</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (vision.ai_generated === false && vision.civic_analysis) {
+                    authenticityHtml = `
+                        <div class="mt-3 p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/50 flex items-start gap-2.5 shadow-sm">
+                            <span class="text-emerald-500 text-lg leading-none">✅</span>
+                            <div>
+                                <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Authentic Image Verified</p>
+                                <p class="text-[10px] text-emerald-600 dark:text-emerald-300/80 mt-0.5">Passed AI-generation detection checks.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            // Resolution and assignment details
+            let resolutionHtml = '';
+            if (report.status === 'Resolved' && report.resolution_image_url) {
+                const proofUrl = report.resolution_image_url.startsWith('http') ? report.resolution_image_url : `${API_BASE_URL}/${report.resolution_image_url}`;
+                resolutionHtml = `
+                    <div class="mt-6 p-4 border border-emerald-200 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl flex flex-col sm:flex-row gap-4 items-start">
+                        <div class="w-full sm:w-32 h-24 rounded-lg overflow-hidden flex-shrink-0 border border-emerald-200 cursor-pointer overflow-hidden relative group" onclick="window.open('${proofUrl}', '_blank')">
+                            <img src="${proofUrl}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="material-symbols-outlined text-emerald-600 text-lg">verified</span>
+                                <span class="text-sm font-bold text-emerald-700 uppercase tracking-wide">Issue Resolved</span>
+                            </div>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 mt-2">The assigned worker (<span class="font-bold">${report.assigned_worker || 'Staff'}</span>) has completed this task.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (report.status === 'Resolved') {
+                resolutionHtml = `
+                    <div class="mt-6 p-4 border border-emerald-200 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="material-symbols-outlined text-emerald-600 text-lg">verified</span>
+                            <span class="text-sm font-bold text-emerald-700 uppercase tracking-wide">Issue Resolved</span>
+                        </div>
+                        <p class="text-xs text-slate-700 dark:text-slate-300 mt-2">The assigned worker (<span class="font-bold">${report.assigned_worker || 'Staff'}</span>) has completed this task.</p>
+                    </div>
+                `;
+            } else if (report.assigned_worker && report.assigned_worker !== 'Unassigned') {
+                resolutionHtml = `
+                    <div class="mt-6 p-3 border border-indigo-200 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl flex items-center gap-3">
+                        <span class="material-symbols-outlined text-indigo-600">engineering</span>
+                        <p class="text-xs text-indigo-800 dark:text-indigo-200"><span class="font-bold">${report.assigned_worker}</span> is currently assigned to this issue.</p>
+                    </div>
+                `;
+            }
+
+            return `
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden hover:shadow-md transition-shadow group">
+                <div class="p-6">
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="relative w-full md:w-48 h-48 rounded-xl overflow-hidden flex-shrink-0 border border-slate-100 dark:border-slate-700">
+                            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('${imageUrl}');"></div>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-1.5 text-slate-500 mb-3">
+                                    <span class="material-symbols-outlined text-lg">calendar_today</span>
+                                    <span class="text-sm font-semibold">Submitted: ${formattedDate}</span>
+                                </div>
+                                <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+                                    <p class="text-sm text-slate-700 dark:text-slate-300">${report.description}</p>
+                                </div>
+                                ${authenticityHtml}
+                                ${feedbackHtml}
+                                ${resolutionHtml}
+                            </div>
+                            <div class="mt-auto pt-6">
+                                ${createProgressBar(report.status)}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        }
+
+        // Get status styling
+        function getStatusInfo(status) {
+            const statusMap = {
+                'Pending': {
+                    bgClass: 'bg-slate-100 dark:bg-slate-900/30',
+                    textClass: 'text-slate-600 dark:text-slate-400'
+                },
+                'Assigned': {
+                    bgClass: 'bg-blue-100 dark:bg-blue-900/30',
+                    textClass: 'text-blue-600 dark:text-blue-400'
+                },
+                'Resolved': {
+                    bgClass: 'bg-emerald-100 dark:bg-emerald-900/30',
+                    textClass: 'text-emerald-600 dark:text-emerald-400'
+                },
+                'Verification Pending': {
+                    bgClass: 'bg-amber-100 dark:bg-amber-900/30',
+                    textClass: 'text-amber-600 dark:text-amber-400'
+                }
+            };
+            return statusMap[status] || statusMap['Pending'];
+        }
+
+        // Create progress bar
+        function createProgressBar(status) {
+            const steps = ['Submitted', 'Assigned', 'In-Progress', 'Resolved'];
+            let currentStep = 0;
+
+            if (status === 'Assigned') currentStep = 1;
+            else if (status === 'Resolved') currentStep = 3;
+            else currentStep = 0;
+
+            let progressHTML = '<div class="mt-6"><div class="progress-line flex justify-between">';
+
+            steps.forEach((step, index) => {
+                const isCompleted = index <= currentStep;
+                const isCurrent = index === currentStep;
+                const isResolved = status === 'Resolved' && step === 'Resolved';
+
+                let bgClass = isCompleted ? 'bg-primary' : 'bg-slate-200 dark:bg-slate-700';
+                let textClass = isCompleted ? 'text-primary' : 'text-slate-400';
+                let iconClass = isCompleted ? 'text-white' : 'text-slate-400';
+                let ringClass = isCurrent ? 'ring-4 ring-blue-100 dark:ring-blue-900/30' : '';
+
+                if (isResolved) {
+                    bgClass = 'bg-emerald-500';
+                    textClass = 'text-emerald-600';
+                    iconClass = 'text-white';
+                    ringClass = 'ring-4 ring-emerald-100 dark:ring-emerald-900/30';
+                }
+
+                progressHTML += `
+                <div class="relative z-10 flex flex-col items-center gap-2">
+                    <div class="size-6 rounded-full ${bgClass} flex items-center justify-center ${ringClass}">
+                        ${isCompleted ? `<span class="material-symbols-outlined text-xs font-bold ${iconClass}">check</span>` : ''}
+                    </div>
+                    <span class="text-[10px] font-black uppercase ${textClass}">${step}</span>
+                </div>
+            `;
+            });
+
+            progressHTML += '</div></div>';
+            return progressHTML;
+        }
+
+        // Load everything on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserData();
+            loadUserReports();
+        });
+    </script>
+
+</body>
+
+</html>

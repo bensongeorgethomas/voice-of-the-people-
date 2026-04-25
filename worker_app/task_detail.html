@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Task Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen safe-area-pb">
+
+    <!-- SIDEBAR -->
+    <div id="worker-sidebar-container"></div>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="ml-16 md:ml-64 flex flex-col min-h-screen transition-all duration-300">
+
+        <!-- HEADER -->
+        <header
+            class="bg-white p-4 pt-12 shadow-sm sticky top-0 z-50 safe-area-pt flex justify-between items-center bg-white/90 backdrop-blur-md">
+            <div class="flex items-center gap-1">
+                <a href="javascript:history.back()"
+                    class="p-2 -ml-2 rounded-full hover:bg-slate-100 active-press text-slate-600">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </a>
+                <h1 class="text-lg font-bold text-slate-800">Task Details</h1>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="p-4 flex flex-col gap-6" id="detail-container">
+            <div class="flex flex-col items-center justify-center py-12 text-slate-400">
+                <span
+                    class="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></span>
+                <p>Loading details...</p>
+            </div>
+        </main>
+
+        <!-- ACTION BUTTONS FIXED BOTTOM (Inside wrapper to respect margin but stick to bottom) -->
+        <div id="action-bar"
+            class="sticky bottom-0 left-0 right-0 p-4 bg-white border-t border-slate-200 safe-area-pb flex gap-3 hidden z-30">
+            <!-- Populated by JS -->
+        </div>
+
+    </div>
+
+    <!-- RESOLVE MODAL (Outside wrapper, full screen overlay) -->
+    <div id="resolve-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-sm sm:rounded-2xl rounded-t-2xl p-6 animate-slide-up">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-bold text-lg">Mark as Resolved</h3>
+                <button onclick="closeResolveModal()"
+                    class="p-2 bg-slate-100 rounded-full text-slate-500 hover:text-slate-800">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <label class="block">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Upload Proof (Optional)</span>
+                    <div
+                        class="mt-2 flex items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
+                        <div class="text-center text-slate-400">
+                            <span class="material-symbols-outlined text-3xl mb-1">add_a_photo</span>
+                            <p class="text-xs">Tap to capture</p>
+                        </div>
+                        <input type="file" class="hidden" accept="image/*" capture="environment">
+                    </div>
+                </label>
+
+                <button onclick="updateStatus('Resolved')"
+                    class="w-full bg-emerald-600 active:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg active-press mt-4">
+                    Confirm Resolution
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/worker_api.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const taskId = urlParams.get('id');
+        let currentStatus = '';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            authGuard();
+            // No Drawer Info needed here
+
+            if (!taskId) {
+                alert('No Task ID provided');
+                window.location.href = 'task_list.html';
+                return;
+            }
+
+            const tasks = await fetchMyTasks();
+            const task = tasks.find(t => t.id == taskId);
+
+            if (!task) {
+                document.getElementById('detail-container').innerHTML = `
+                    <div class="text-center py-10 text-red-500 font-bold">Task not found or access denied.</div>
+                `;
+                return;
+            }
+
+            currentStatus = task.status;
+            renderDetail(task);
+            updateActionBar(task.status);
+        });
+
+        // Toggle Drawer Function Removed
+
+
+        function renderDetail(t) {
+            const container = document.getElementById('detail-container');
+            const mapUrl = t.lat ? `https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.long}` : '#';
+            const xpReward = estimateTaskXP(t);
+            const missionClass = t.ai_priority === 'High'
+                ? 'Critical Raid'
+                : (t.severity >= 5 ? 'Field Operation' : 'Routine Patrol');
+
+            container.innerHTML = `
+                <!-- STATUS & ID -->
+                <div class="flex justify-between items-center">
+                    <div class="bg-slate-200 text-slate-600 px-3 py-1 rounded-lg text-xs font-mono font-bold">#${t.id}</div>
+                    <div class="${getSeverityColor(t.severity, t.ai_priority)} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        ${t.status}
+                    </div>
+                </div>
+
+                <!-- MAIN INFO -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">${t.category}</h2>
+                    <p class="text-slate-600 leading-relaxed">${t.description}</p>
+                    
+                    ${t.image_url ? `
+                    <div class="mt-4 rounded-xl overflow-hidden border border-slate-100">
+                        <img src="${API_BASE}/${t.image_url}" class="w-full h-48 object-cover" alt="Issue photo">
+                    </div>` : ''}
+                </div>
+
+                <!-- LOCATION -->
+                <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-100">
+                    ${t.lat ? `
+                    <a href="${mapUrl}" target="_blank" class="flex items-center gap-4 p-4 hover:bg-slate-50 rounded-xl transition-colors active-press">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined">directions</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-900">Get Directions</h4>
+                            <p class="text-xs text-slate-500">Open in Google Maps</p>
+                        </div>
+                        <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                    </a>
+                    ` : '<div class="p-4 text-center text-slate-400 italic">No location data available.</div>'}
+                </div>
+
+                <!-- META -->
+                 <div class="px-4 text-xs text-slate-400 flex justify-between">
+                    <span>Reported: ${new Date(t.created_at).toLocaleString()}</span>
+                    <span>Severity: ${t.severity}/10</span>
+                </div>
+
+                <!-- QUEST REWARD -->
+                <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-800 rounded-2xl p-4 text-white">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-blue-200 font-bold">Mission Simulation</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <div>
+                            <p class="text-sm font-bold">${missionClass}</p>
+                            <p class="text-xs text-blue-100">Complete this mission to advance your rank.</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-blue-200">Reward</p>
+                            <p class="text-xl font-black text-emerald-300">+${xpReward} XP</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SPACER for Bottom Bar -->
+                <div class="h-24"></div>
+            `;
+        }
+
+        function updateActionBar(status) {
+            const bar = document.getElementById('action-bar');
+            bar.classList.remove('hidden'); // Always show container, content differs
+
+            if (status === 'Resolved') {
+                bar.innerHTML = `
+                    <div class="w-full bg-emerald-50 text-emerald-600 font-bold py-3 rounded-xl text-center border-2 border-emerald-100">
+                        <span class="material-symbols-outlined align-middle mr-1">check_circle</span>
+                        Task Completed
+                    </div>
+                `;
+            } else if (status === 'In Progress') {
+                bar.innerHTML = `
+                    <button onclick="openResolveModal()" class="w-full bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg active-press transition-colors">
+                        Mark as Resolved
+                    </button>
+                 `;
+            }
+            // Default "Start Work" + "Resolve" is already in HTML
+        }
+
+        window.updateStatus = async (status) => {
+            try {
+                if (status === 'Resolved') {
+                    // Check for file
+                    const fileInput = document.querySelector('input[type="file"]');
+                    if (fileInput && fileInput.files.length > 0) {
+                        await uploadProof(taskId, fileInput.files[0]);
+                    }
+                    // Note: uploadProof also marks Resolved in backend now, but let's be safe
+                    // If we didn't upload file, we still call updateTaskStatus
+                    if (!fileInput || fileInput.files.length === 0) {
+                        await updateTaskStatus(taskId, status);
+                    }
+                } else {
+                    await updateTaskStatus(taskId, status);
+                }
+                // Reload to reflect state
+                window.location.reload();
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        };
+
+        window.openResolveModal = () => document.getElementById('resolve-modal').classList.remove('hidden');
+        window.closeResolveModal = () => document.getElementById('resolve-modal').classList.add('hidden');
+    </script>
+</body>
+
+</html>

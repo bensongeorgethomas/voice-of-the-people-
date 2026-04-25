@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Location Map</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        .map-panel {
+            min-height: 420px;
+            height: clamp(420px, 58vh, 760px);
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+            border-radius: 0.5rem;
+            z-index: 10;
+            background: #e2e8f0;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #cbd5e1;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen safe-area-pb flex flex-col">
+
+    <div id="worker-sidebar-container"></div>
+
+    <header
+        class="bg-white p-4 pt-12 shadow-sm sticky top-0 z-30 safe-area-pt flex items-center gap-3 md:ml-16 lg:ml-64 transition-all duration-300">
+        <button onclick="goBack()" class="p-2 -ml-2 rounded-full hover:bg-slate-100 text-slate-600 lg:hidden">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div>
+            <h1 class="text-lg font-bold text-slate-800">Task Location</h1>
+            <p class="text-xs text-slate-500" id="headerSubtitle">Loading...</p>
+        </div>
+    </header>
+
+    <main
+        class="flex-grow flex flex-col p-4 w-full h-full md:ml-16 lg:ml-64 transition-all duration-300 relative box-border">
+
+        <div id="loading"
+            class="flex flex-col items-center justify-center py-20 text-slate-500 absolute inset-0 z-50 bg-slate-50">
+            <span class="material-symbols-outlined text-4xl text-slate-300 mb-2 animate-pulse">map</span>
+            <p class="font-semibold text-slate-700">Loading map data...</p>
+        </div>
+
+        <div id="content" class="hidden flex flex-col gap-4 h-full">
+
+            <div
+                class="map-panel bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex-grow relative overflow-hidden">
+                <div id="map"></div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 max-w-4xl mx-auto w-full">
+                <div class="flex items-start gap-3 mb-4">
+                    <span class="material-symbols-outlined text-rose-500 mt-1">location_on</span>
+                    <div>
+                        <h3 class="font-bold text-slate-800" id="locationName">---</h3>
+                        <p class="text-sm text-slate-500" id="coordsDisplay">---, ---</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <a id="btnNavigate" href="#" target="_blank" class="btn-primary gap-2">
+                        <span class="material-symbols-outlined">navigation</span>
+                        Open Google Maps
+                    </a>
+
+                    <div id="depotRouteContainer" class="hidden w-full">
+                        <a id="btnDepotRoute" href="#" target="_blank"
+                            class="btn-secondary gap-2 text-emerald-700 border-emerald-200 bg-emerald-50 w-full">
+                            <span class="material-symbols-outlined">directions_car</span>
+                            <span id="depotBtnText">Route from Depot</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="errorState"
+            class="hidden flex flex-col items-center top-0 justify-center py-20 text-center absolute inset-0 bg-slate-50 z-50">
+            <span class="material-symbols-outlined text-4xl text-rose-300 mb-2">error</span>
+            <p class="font-bold text-slate-700">Location Not Available</p>
+            <p class="text-sm text-slate-500 mt-1 mb-6">Could not load location details for this task.</p>
+            <button onclick="goBack()" class="btn-secondary max-w-xs mx-auto">Go Back</button>
+        </div>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/worker_api.js"></script>
+    <script>
+        // Auth Check
+        const token = authGuard();
+        if (!token) redirectToWorkerLogin();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let taskId = urlParams.get('id');
+        let map;
+        let resizeHandlerBound = false;
+
+        function goBack() {
+            if (taskId) {
+                window.location.href = `review.html?id=${taskId}`;
+            } else {
+                window.location.href = 'task_list.html';
+            }
+        }
+
+        async function init() {
+            try {
+                const tasks = await fetchMyTasks();
+                if (!Array.isArray(tasks) || tasks.length === 0) {
+                    console.warn("No tasks found for worker");
+                    showError("No Assigned Tasks", "You currently have no assigned tasks with mappable location data.");
+                    return;
+                }
+
+                // If no taskId, pick highest-priority/current first task (same behavior as review page).
+                if (!taskId) {
+                    taskId = tasks[0].id;
+                    const newUrl = new URL(window.location);
+                    newUrl.searchParams.set('id', taskId);
+                    window.history.replaceState({}, '', newUrl);
+                }
+
+                const task = tasks.find((t) => String(t.id) === String(taskId));
+                if (!task) {
+                    showError("Task Not Found", `Task #${taskId} is not assigned to your account.`);
+                    return;
+                }
+
+                document.getElementById('headerSubtitle').textContent = `Task #${task.id}`;
+
+                const taskLat = Number.parseFloat(task.lat ?? task.latitude);
+                const taskLong = Number.parseFloat(task.long ?? task.lng ?? task.longitude);
+
+                if (!Number.isFinite(taskLat) || !Number.isFinite(taskLong)) {
+                    console.warn("Task has no location data", task);
+                    showError("Location Not Available", `Task #${task.id} does not have valid coordinates.`);
+                    return;
+                }
+
+                // 2. Update Info UI
+                document.getElementById('locationName').textContent = task.location || 'Unknown Location';
+                document.getElementById('coordsDisplay').textContent = `${taskLat}, ${taskLong}`;
+
+                // FIXED: Standardize Google Maps Destination URL
+                document.getElementById('btnNavigate').href = `https://www.google.com/maps/dir/?api=1&destination=${taskLat},${taskLong}`;
+
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('content').classList.remove('hidden');
+
+                // 3. Initialize Leaflet Map (Give the DOM a moment to un-hide content)
+                setTimeout(() => {
+                    initLeaflet(taskLat, taskLong).catch((leafletErr) => {
+                        console.error("Leaflet failed to initialize", leafletErr);
+                        showError("Map Initialization Failed", "The map engine could not be initialized.");
+                    });
+                }, 100);
+
+            } catch (err) {
+                console.error(err);
+                showError("Failed to Load Tasks", "Could not load your assigned tasks from the server.");
+            }
+        }
+
+        async function initLeaflet(taskLat, taskLong) {
+            if (typeof L === 'undefined') {
+                throw new Error("Leaflet library failed to load");
+            }
+
+            if (map) {
+                map.remove();
+            }
+
+            // Create map
+            map = L.map('map').setView([taskLat, taskLong], 15);
+
+            // Add Tiles (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Task Marker (Red/Default)
+            const taskMarker = L.marker([taskLat, taskLong]).addTo(map)
+                .bindPopup("<b>Task Location</b><br>Assigned Task").openPopup();
+
+            const fitLayers = [taskMarker];
+
+            // 4. Fetch Depot/Municipality & Add to Map
+            try {
+                const depotRes = await fetch(`${API_BASE}/municipalities/nearby?lat=${taskLat}&long=${taskLong}&limit=1`);
+                if (depotRes.ok) {
+                    const depots = await depotRes.json();
+                    if (depots && depots.length > 0) {
+                        const depot = depots[0];
+
+                        // Update Route Button with fixed proper URL formatting
+                        const depotBtn = document.getElementById('btnDepotRoute');
+                        document.getElementById('depotBtnText').textContent = `Route from ${depot.name}`;
+                        depotBtn.href = `https://www.google.com/maps/dir/?api=1&origin=${depot.lat},${depot.lng}&destination=${taskLat},${taskLong}&travelmode=driving`;
+                        document.getElementById('depotRouteContainer').classList.remove('hidden');
+
+                        // Custom Icon for Municipality/Depot
+                        // Use L.divIcon with pure HTML/CSS badge - no external image dependency
+                        const initial = (depot.name || 'M').charAt(0).toUpperCase();
+                        const depotIcon = L.divIcon({
+                            html: `<div style="
+                                display:flex;flex-direction:column;align-items:center;
+                                filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+                            ">
+                                <div style="
+                                    width:52px;height:52px;
+                                    background:linear-gradient(135deg,#15803d,#16a34a);
+                                    border-radius:50%;
+                                    border:3px solid white;
+                                    display:flex;align-items:center;justify-content:center;
+                                    flex-direction:column;
+                                    box-shadow:0 2px 8px rgba(0,0,0,0.35);
+                                ">
+                                    <span style="font-size:20px;line-height:1;">🏛️</span>
+                                    <span style="
+                                        color:white;font-weight:bold;font-size:10px;
+                                        line-height:1;letter-spacing:0.5px;
+                                    ">${initial}</span>
+                                </div>
+                                <div style="
+                                    background:rgba(21,128,61,0.92);
+                                    color:white;font-size:9.5px;font-weight:600;
+                                    padding:2px 6px;border-radius:4px;margin-top:3px;
+                                    white-space:nowrap;max-width:110px;
+                                    overflow:hidden;text-overflow:ellipsis;
+                                    box-shadow:0 1px 4px rgba(0,0,0,0.3);
+                                    text-align:center;
+                                ">${depot.name.replace(' Municipality', '')}</div>
+                            </div>`,
+                            iconSize: [110, 88],
+                            iconAnchor: [55, 55],
+                            popupAnchor: [0, -58],
+                            className: ''
+                        });
+
+                        // Popup content
+                        const popupContent = `
+                            <div style="text-align:center;min-width:140px;padding:4px 0">
+                                <div style="font-size:26px;margin-bottom:4px">🏛️</div>
+                                <b style="font-size:13px">${depot.name}</b>
+                                <br><span style="color:#16a34a;font-size:11px;font-weight:600">Nearest Facility</span>
+                                <br><span style="color:#888;font-size:10px">${(depot.distance_km || 0).toFixed(1)} km away</span>
+                            </div>`;
+
+                        const depotMarker = L.marker([depot.lat, depot.lng], { icon: depotIcon }).addTo(map)
+                            .bindPopup(popupContent);
+
+                        fitLayers.push(depotMarker);
+
+                        // Draw road-following route; if unavailable, fall back to straight dashed line.
+                        try {
+                            const routedLatLngs = await fetchRoadRoute(depot.lat, depot.lng, taskLat, taskLong);
+                            const roadLine = L.polyline(routedLatLngs, {
+                                color: '#2563eb',
+                                weight: 5,
+                                opacity: 0.85
+                            }).addTo(map);
+                            fitLayers.push(roadLine);
+                        } catch (routeErr) {
+                            console.warn("Road route fetch failed, using straight line", routeErr);
+                            const fallbackLatLngs = [
+                                [taskLat, taskLong],
+                                [depot.lat, depot.lng]
+                            ];
+                            const fallbackLine = L.polyline(fallbackLatLngs, {
+                                color: 'blue',
+                                dashArray: '5, 10'
+                            }).addTo(map);
+                            fitLayers.push(fallbackLine);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn("Depot fetch failed", e);
+            }
+
+            // Fit bounds to show all relevant layers.
+            const group = new L.featureGroup(fitLayers);
+            map.fitBounds(group.getBounds(), { padding: [50, 50] });
+
+            // Ensure Leaflet repaints after hidden -> visible transition.
+            setTimeout(() => map.invalidateSize(), 0);
+            if (!resizeHandlerBound) {
+                window.addEventListener('resize', () => map?.invalidateSize());
+                resizeHandlerBound = true;
+            }
+        }
+
+        async function fetchRoadRoute(fromLat, fromLng, toLat, toLng) {
+            const routeUrl = `https://router.project-osrm.org/route/v1/driving/${fromLng},${fromLat};${toLng},${toLat}?overview=full&geometries=geojson`;
+            const response = await fetch(routeUrl);
+            if (!response.ok) {
+                throw new Error(`OSRM error: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const coordinates = data?.routes?.[0]?.geometry?.coordinates;
+            if (!Array.isArray(coordinates) || coordinates.length < 2) {
+                throw new Error("No usable route geometry from OSRM");
+            }
+
+            // GeoJSON coordinates are [lng, lat]; Leaflet uses [lat, lng].
+            return coordinates.map(([lng, lat]) => [lat, lng]);
+        }
+
+        function showError(title = "Location Not Available", message = "Could not load location details for this task.") {
+            const titleEl = document.querySelector('#errorState .font-bold');
+            const msgEl = document.querySelector('#errorState .text-sm');
+            if (titleEl) titleEl.textContent = title;
+            if (msgEl) msgEl.textContent = message;
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('content').classList.add('hidden');
+            document.getElementById('errorState').classList.remove('hidden');
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

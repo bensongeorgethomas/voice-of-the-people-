@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Report Submission Success - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "success-green": "#10b981",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .success-checkmark {
+            font-variation-settings: 'FILL' 1, 'wght' 700, 'GRAD' 0, 'opsz' 48;
+        }
+        /* Sidebar specific styles */
+        .sidebar-active-link {
+            background-color: rgba(36, 99, 235, 0.1);
+            color: #2463eb;
+        }
+        @media (min-width: 1024px) {
+            .main-content-offset {
+                margin-left: 16rem; /* Adjusts main content for the 64px sidebar */
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#0e121b] dark:text-white min-h-screen flex flex-col">
+
+    <aside
+        class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-background-dark border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col z-50">
+        <div class="p-8 flex items-center gap-3 text-primary">
+            <span class="material-symbols-outlined text-3xl font-bold">campaign</span>
+            <h2 class="text-xl font-black tracking-tight dark:text-white uppercase">Voice</h2>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="reporttracks.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="reportissue.html" class="sidebar-active-link flex items-center gap-3 p-3 rounded-xl font-bold">
+                <span class="material-symbols-outlined">add_circle</span> Report Issue
+            </a>
+            <a href="userprofile.html"
+                class="flex items-center gap-3 p-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                <span class="material-symbols-outlined">person</span> My Profile
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <img id="sidebar-avatar"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc5mfrJfcCOsPCwvVdYKJBl3NcWMCZqo4UjrXQwJo65Fw8wLALw01WOBSmdcb9bSs_HgEaXT9w6nCKmLIHcLbOdhhP1nmsEVQDAjgVo8y7PNZk6jXBCqF7tYvde5fYjvumdmmkLBWs1xXPXoF5cPDd3Cm6OXhmoEFaR6X1CgmA2Hyg233grjdCbeuuENY5I5ZCp8dFM0KcoEilTZSYiZSLyCPJsUva2cdpk8kQTH5I2bt7C4L3tZEIHlK6BMTsjT3paIjlej5fHOsh"
+                    class="size-10 rounded-full border-2 border-primary" alt="Alex Johnson">
+                <div class="overflow-hidden">
+                    <p id="sidebar-user-name" class="text-xs font-black truncate dark:text-white">Alex Johnson</p>
+                    <p id="sidebar-user-role" class="text-[10px] text-primary font-bold uppercase">Citizen</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content-offset min-h-screen flex flex-col">
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-40">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4 text-primary">
+                    <div class="size-6 lg:hidden"> <span
+                            class="material-symbols-outlined text-3xl font-bold">campaign</span>
+                    </div>
+                    <h2
+                        class="text-[#0e121b] dark:text-white text-xl font-black leading-tight tracking-tight uppercase">
+                        Voice of the People</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="reporttracks.html">Dashboard</a>
+                    <a class="text-primary text-sm font-bold uppercase tracking-wider border-b-2 border-primary pb-1"
+                        href="reportissue.html">Report Issue</a>
+                    <a class="text-[#0e121b] dark:text-white text-sm font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                        href="map.html">Community Map</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-4">
+                <div class="flex gap-2">
+                    <button
+                        class="flex size-10 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0e121b] dark:text-white hover:bg-slate-200 transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-700 ml-2">
+                        <div class="text-right hidden sm:block">
+                            <p id="header-user-name" class="text-xs font-bold">Alex Johnson</p>
+                            <p id="header-user-role" class="text-[10px] text-slate-500 uppercase font-bold">Citizen</p>
+                        </div>
+                        <button
+                            class="flex size-10 items-center justify-center rounded-lg bg-primary text-white hover:bg-blue-700 transition-colors">
+                            <span class="material-symbols-outlined">account_circle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full px-6 py-12">
+            <div class="w-full text-center space-y-6">
+                <div class="flex justify-center">
+                    <div
+                        class="size-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-success-green animate-pulse">
+                        <span class="material-symbols-outlined text-6xl success-checkmark">check_circle</span>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <h1 class="text-4xl font-black tracking-tight uppercase">Report Successfully Submitted!</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg">Thank you for helping improve our community.
+                        Your contribution makes a difference.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden text-left mt-8">
+                    <div class="flex flex-col md:flex-row">
+                        <div class="p-8 flex-1 space-y-6">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">
+                                        Ticket ID</p>
+                                    <p id="ticket-id" class="text-xl font-black text-primary">#VP-PENDING</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">
+                                        Issue Type</p>
+                                    <p id="issue-type" class="text-xl font-black uppercase">Issue Report</p>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Location
+                                </p>
+                                <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300 mb-4">
+                                    <span class="material-symbols-outlined text-primary">location_on</span>
+                                    <span id="report-location-text" class="font-bold">Loading selected
+                                        location...</span>
+                                </div>
+                                <div id="report-location-map"
+                                    class="h-52 bg-slate-100 dark:bg-slate-900 rounded-xl overflow-hidden relative border border-slate-200 dark:border-slate-700">
+                                </div>
+                                <p id="center-search-status" class="mt-3 text-xs text-slate-500">Loading nearest Kerala
+                                    municipal centers...</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Nearest
+                                    Municipal Centers (Kerala)</p>
+                                <ul id="nearest-centers-list" class="space-y-2">
+                                    <li class="text-sm text-slate-500 italic">Searching nearest municipal centers...
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-slate-50 dark:bg-slate-900/50 p-8 md:w-80 border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-700">
+                            <h3 class="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">What happens
+                                next?</h3>
+                            <div class="space-y-4">
+                                <div class="flex gap-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">psychology</span>
+                                    <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                                        <span class="font-bold block text-slate-900 dark:text-white mb-0.5">AI
+                                            Prioritization</span>
+                                        Our system is analyzing the urgency and category to ensure efficient routing.
+                                    </p>
+                                </div>
+                                <div class="flex gap-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+                                    <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                                        <span class="font-bold block text-slate-900 dark:text-white mb-0.5">Official
+                                            Notification</span>
+                                        City officials in the relevant department will be notified immediately.
+                                    </p>
+                                </div>
+                                <div class="flex gap-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">mail</span>
+                                    <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                                        <span class="font-bold block text-slate-900 dark:text-white mb-0.5">Stay
+                                            Updated</span>
+                                        You'll receive email notifications for every status update on this ticket.
+                                    </p>
+                                </div>
+                            </div>
+                            <div id="citizen-ai-feedback" class="mt-6 hidden">
+                                <h4 class="text-xs font-black uppercase tracking-widest text-slate-400 mb-3">AI Feedback
+                                </h4>
+                                <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                                    <div>
+                                        <span class="font-bold">Auto-detected category:</span>
+                                        <span id="ai-category">Unknown</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold">Expected priority:</span>
+                                        <span id="ai-priority">Standard</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold">Duplicate check:</span>
+                                        <span id="ai-duplicate">No</span>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold">Spam check:</span>
+                                        <span id="ai-spam">No</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-8">
+                    <a class="px-8 py-4 bg-primary text-white rounded-xl font-black uppercase tracking-widest text-sm hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2"
+                        href="reporttracks.html">
+                        <span class="material-symbols-outlined">analytics</span>
+                        Track My Reports
+                    </a>
+                    <a class="px-8 py-4 bg-white dark:bg-slate-800 text-[#0e121b] dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2"
+                        href="reportissue.html">
+                        <span class="material-symbols-outlined">add_circle</span>
+                        Submit Another Issue
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-6">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">© 2023 Voice of the People Civic
+                    Platform</p>
+                <div class="flex gap-6">
+                    <a class="text-xs text-slate-400 hover:text-primary font-bold uppercase tracking-widest"
+                        href="#">Privacy Policy</a>
+                    <a class="text-xs text-slate-400 hover:text-primary font-bold uppercase tracking-widest"
+                        href="#">Terms of Service</a>
+                    <a class="text-xs text-slate-400 hover:text-primary font-bold uppercase tracking-widest"
+                        href="#">Accessibility</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/kerala_municipal_centers.js"></script>
+    <script>
+        function readLatestReportContext() {
+            try {
+                const raw = localStorage.getItem('last_report_context');
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                const lat = Number(parsed?.lat);
+                const lng = Number(parsed?.lng);
+                if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+                return {
+                    ...parsed,
+                    lat,
+                    lng
+                };
+            } catch {
+                return null;
+            }
+        }
+
+        function formatLatLng(lat, lng) {
+            return `Lat ${lat.toFixed(5)}, Lng ${lng.toFixed(5)}`;
+        }
+
+        function fallbackTicketId(context) {
+            if (context?.ticket_id) return `#VP-${context.ticket_id}`;
+            if (!context?.submitted_at) return '#VP-PENDING';
+
+            const seed = String(new Date(context.submitted_at).getTime());
+            return `#VP-${seed.slice(-6)}`;
+        }
+
+        function renderNoLocationState() {
+            const locationEl = document.getElementById('report-location-text');
+            const mapEl = document.getElementById('report-location-map');
+            const statusEl = document.getElementById('center-search-status');
+            const listEl = document.getElementById('nearest-centers-list');
+
+            locationEl.textContent = 'Location unavailable. Please submit a new report with map selection.';
+            statusEl.textContent = 'No stored report location found in this browser session.';
+            listEl.innerHTML = '<li class="text-sm text-slate-500 italic">No nearest-center data available.</li>';
+            mapEl.innerHTML = '<div class="h-full flex items-center justify-center text-sm text-slate-500">Map unavailable for this report.</div>';
+        }
+
+        async function initializeSuccessPage() {
+            try {
+                if (typeof loadAndDisplayUser === 'function') {
+                    loadAndDisplayUser();
+                }
+            } catch (error) {
+                console.warn('User sync failed:', error);
+            }
+
+            const context = readLatestReportContext();
+            if (!context) {
+                renderNoLocationState();
+                return;
+            }
+
+            const locationEl = document.getElementById('report-location-text');
+            const statusEl = document.getElementById('center-search-status');
+            const listEl = document.getElementById('nearest-centers-list');
+            const issueTypeEl = document.getElementById('issue-type');
+            const ticketIdEl = document.getElementById('ticket-id');
+            const aiFeedbackEl = document.getElementById('citizen-ai-feedback');
+            const aiCategoryEl = document.getElementById('ai-category');
+            const aiPriorityEl = document.getElementById('ai-priority');
+            const aiDuplicateEl = document.getElementById('ai-duplicate');
+            const aiSpamEl = document.getElementById('ai-spam');
+
+            locationEl.textContent = formatLatLng(context.lat, context.lng);
+            issueTypeEl.textContent = (context.category || 'Issue Report').toUpperCase();
+            ticketIdEl.textContent = fallbackTicketId(context);
+
+            if (context.citizen_feedback) {
+                const feedback = context.citizen_feedback || {};
+                if (aiCategoryEl) aiCategoryEl.textContent = feedback.auto_detected_category || 'General';
+                if (aiPriorityEl) aiPriorityEl.textContent = feedback.expected_priority || 'Standard';
+                if (aiDuplicateEl) aiDuplicateEl.textContent = feedback.duplicate_alert ? 'Possible match' : 'No';
+                if (aiSpamEl) aiSpamEl.textContent = feedback.spam_warning ? 'Needs review' : 'No';
+                if (aiFeedbackEl) aiFeedbackEl.classList.remove('hidden');
+            }
+
+            const map = L.map('report-location-map').setView([context.lat, context.lng], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            const reportMarker = L.marker([context.lat, context.lng]).addTo(map);
+            reportMarker.bindPopup('Reported Issue Location').openPopup();
+
+            statusEl.textContent = 'Loading Kerala municipal centers from current map data...';
+
+            try {
+                const allCenters = await window.KeralaMunicipalCenters.fetchAll();
+                const nearest = window.KeralaMunicipalCenters.findNearest(context.lat, context.lng, allCenters, 5);
+
+                if (!nearest.length) {
+                    statusEl.textContent = 'No Kerala municipal centers found for this location.';
+                    listEl.innerHTML = '<li class="text-sm text-slate-500 italic">No centers found.</li>';
+                    return;
+                }
+
+                listEl.innerHTML = nearest.map((center, index) => `
+                <li class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">${index + 1}. ${center.name}</p>
+                        <p class="text-xs text-slate-500">${formatLatLng(center.lat, center.lon)}</p>
+                    </div>
+                    <span class="text-xs font-bold text-primary whitespace-nowrap">${center.distance_km.toFixed(1)} km</span>
+                </li>
+            `).join('');
+
+                const bounds = L.latLngBounds([[context.lat, context.lng]]);
+                if (window.KeralaMunicipalCenters && typeof window.KeralaMunicipalCenters.addMarkersToMap === 'function') {
+                    window.KeralaMunicipalCenters.addMarkersToMap(map, nearest);
+                } else {
+                    nearest.forEach((center) => {
+                        L.marker([center.lat, center.lon])
+                            .addTo(map)
+                            .bindPopup(`${center.name}<br/>${center.distance_km.toFixed(1)} km away`);
+                    });
+                }
+                nearest.forEach((center) => {
+                    bounds.extend([center.lat, center.lon]);
+                });
+                map.fitBounds(bounds.pad(0.25));
+
+                statusEl.textContent = `Loaded ${allCenters.length} Kerala municipal centers. Showing nearest ${nearest.length}.`;
+            } catch (error) {
+                console.error('Unable to load municipal centers:', error);
+                statusEl.textContent = 'Unable to fetch municipal centers right now. Please try again.';
+                listEl.innerHTML = '<li class="text-sm text-rose-600">Failed to load nearest municipal centers.</li>';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initializeSuccessPage);
+    </script>
+
+</body>
+
+</html>

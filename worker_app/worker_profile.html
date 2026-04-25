@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-slate-100 to-blue-50 min-h-screen safe-area-pb">
+
+    <!-- SIDEBAR -->
+    <div id="worker-sidebar-container"></div>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="ml-16 md:ml-64 min-h-screen flex flex-col transition-all duration-300">
+
+        <!-- HEADER -->
+        <header class="bg-blue-600 text-white p-4 pt-12 shadow-md sticky top-0 z-30 safe-area-pt">
+            <h1 class="text-xl font-bold">My Profile</h1>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="p-4 flex flex-col gap-6" id="profile-container">
+            <!-- PROFILE CARD -->
+            <div
+                class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800" id="profile-name">Loading...</h2>
+                <p class="text-slate-500" id="profile-email">...</p>
+                <div class="mt-4 flex gap-2">
+                    <span id="profile-role"
+                        class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wider">Field
+                        Worker</span>
+                </div>
+            </div>
+
+            <!-- STATS GRID -->
+            <div class="grid grid-cols-2 gap-4">
+                <div
+                    class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl font-bold text-slate-800" id="stat-total">-</span>
+                    <span class="text-xs text-slate-500 uppercase font-bold mt-1">Assigned</span>
+                </div>
+                <div
+                    class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl font-bold text-emerald-600" id="stat-resolved">-</span>
+                    <span class="text-xs text-slate-500 uppercase font-bold mt-1">Resolved</span>
+                </div>
+                <div
+                    class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl font-bold text-orange-500" id="stat-pending">-</span>
+                    <span class="text-xs text-slate-500 uppercase font-bold mt-1">Pending</span>
+                </div>
+                <div
+                    class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl font-bold text-blue-600" id="stat-rate">-%</span>
+                    <span class="text-xs text-slate-500 uppercase font-bold mt-1">Success Rate</span>
+                </div>
+            </div>
+
+            <!-- RANK AND XP -->
+            <section id="rank-panel" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <p class="text-xs text-slate-400 uppercase font-black tracking-widest">League Rank</p>
+                <h3 id="rank-title" class="text-xl font-black text-slate-800 mt-1">Loading rank...</h3>
+                <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+                    <span id="rank-level">Level -</span>
+                    <span id="rank-xp">0 / 0 XP</span>
+                </div>
+                <div class="mt-2 h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="rank-progress-bar"
+                        class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full" style="width:0%">
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- SKILLS -->
+            <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-black uppercase tracking-wider text-slate-600">Skill Matrix</h3>
+                    <span class="text-xs text-slate-400">Simulation</span>
+                </div>
+                <div id="skill-list" class="space-y-3">
+                    <p class="text-sm text-slate-500">Loading skills...</p>
+                </div>
+            </section>
+
+            <!-- ACCOMPLISHMENTS -->
+            <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <h3 class="text-sm font-black uppercase tracking-wider text-slate-600 mb-4">Accomplishments</h3>
+                <div id="accomplishment-list" class="space-y-2">
+                    <p class="text-sm text-slate-500">Loading accomplishments...</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+
+    <script src="js/worker_api.js"></script>
+    <script>
+
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = value;
+        }
+
+        function getSafeStats(stats) {
+            const safe = stats && typeof stats === 'object' ? stats : {};
+            return {
+                total_assignments: Number(safe.total_assignments) || 0,
+                resolved_count: Number(safe.resolved_count) || 0,
+                pending_count: Number(safe.pending_count) || 0,
+                completion_rate: Number(safe.completion_rate) || 0
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = authGuard();
+            if (!token) return;
+
+            // Safe DOM update helper
+            const setTextSafe = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+
+            // Initial Loading State
+            setTextSafe('profile-name', 'Loading...');
+            setTextSafe('rank-title', 'Updating...');
+
+            try {
+                // 1. Load User Info immediately from local/network
+                setTextSafe('profile-name', localStorage.getItem('worker_name') || 'Field Worker');
+
+                try {
+                    const authResponse = await fetch(`${API_BASE}/auth/me`, { headers: getHeaders() });
+                    if (authResponse.ok) {
+                        const user = await authResponse.json();
+                        setTextSafe('profile-email', user?.email || 'N/A');
+                        if (user?.name) {
+                            localStorage.setItem('worker_name', user.name);
+                            setTextSafe('profile-name', user.name);
+                        }
+                        if (user?.department) {
+                            localStorage.setItem('worker_department', user.department);
+                            setTextSafe('profile-role', user.department);
+                        }
+                    }
+                } catch (e) {
+                    console.warn("Auth check failed, using cached data", e);
+                    setTextSafe('profile-email', localStorage.getItem('worker_email') || 'N/A');
+                }
+
+                const cachedDepartment = localStorage.getItem('worker_department');
+                if (cachedDepartment) {
+                    setTextSafe('profile-role', cachedDepartment);
+                }
+
+                // 2. Load Stats and Tasks in parallel with error isolation
+                const [statsResult, tasksResult] = await Promise.allSettled([
+                    fetchWorkerStats(),
+                    fetchMyTasks()
+                ]);
+
+                // Handle Stats
+                let stats = { total_assignments: 0, resolved_count: 0, pending_count: 0, completion_rate: 0 };
+                if (statsResult.status === 'fulfilled') {
+                    stats = getSafeStats(statsResult.value);
+                } else {
+                    console.error("Failed to load stats:", statsResult.reason);
+                    // Use zeros or maybe cached values if available
+                }
+
+                // Handle Tasks
+                let tasks = [];
+                if (tasksResult.status === 'fulfilled') {
+                    tasks = Array.isArray(tasksResult.value) ? tasksResult.value : [];
+                } else {
+                    console.error("Failed to load tasks:", tasksResult.reason);
+                }
+
+                // 3. Update UI
+                setTextSafe('stat-total', stats.total_assignments);
+                setTextSafe('stat-resolved', stats.resolved_count);
+                setTextSafe('stat-pending', stats.pending_count);
+                setTextSafe('stat-rate', `${stats.completion_rate}%`);
+
+                // 4. Gamification & Charts
+                try {
+                    const fantasy = buildWorkerFantasyProfile(stats, tasks);
+
+                    setTextSafe('rank-title', fantasy.rankTitle || 'Rookie');
+                    setTextSafe('rank-level', `Level ${fantasy.levelInfo?.level ?? 1}`);
+                    setTextSafe('rank-xp', `${fantasy.levelInfo?.currentLevelXp ?? 0} / ${fantasy.levelInfo?.nextLevelXp ?? 1000} XP`);
+
+                    const progressBar = document.getElementById('rank-progress-bar');
+                    if (progressBar) {
+                        const pct = Number(fantasy.levelInfo?.progressPercent) || 0;
+                        progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+                    }
+
+                    // Render Skills
+                    const skillList = document.getElementById('skill-list');
+                    if (skillList) {
+                        const skills = Array.isArray(fantasy.skills) ? fantasy.skills : [];
+                        skillList.innerHTML = skills.length ? skills.map(skill => `
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <p class="font-bold text-slate-700 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-blue-600">${skill.icon}</span>
+                                        ${skill.name}
+                                    </p>
+                                    <span class="font-bold text-slate-500">${skill.value}%</span>
+                                </div>
+                                <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full" style="width:${skill.value}%"></div>
+                                </div>
+                            </div>
+                        `).join('') : '<p class="text-sm text-slate-500">No skill data available.</p>';
+                    }
+
+                    // Render Accomplishments
+                    const accomplishmentList = document.getElementById('accomplishment-list');
+                    if (accomplishmentList) {
+                        const accomplishments = Array.isArray(fantasy.accomplishments) ? fantasy.accomplishments : [];
+                        accomplishmentList.innerHTML = accomplishments.length ? accomplishments.map(ac => `
+                            <div class="rounded-xl border ${ac.unlocked ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-slate-50'} p-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined ${ac.unlocked ? 'text-emerald-600' : 'text-slate-400'} text-base">${ac.icon}</span>
+                                    <p class="text-sm font-bold ${ac.unlocked ? 'text-emerald-700' : 'text-slate-700'}">${ac.name}</p>
+                                </div>
+                                <p class="text-xs mt-1 ${ac.unlocked ? 'text-emerald-600' : 'text-slate-500'}">
+                                    ${ac.unlocked ? 'Unlocked' : ac.detail}
+                                </p>
+                            </div>
+                        `).join('') : '<p class="text-sm text-slate-500">No accomplishments available.</p>';
+                    }
+
+
+
+                } catch (calcErr) {
+                    console.error("Gamification logic failed:", calcErr);
+                }
+
+            } catch (globalErr) {
+                console.error('Critical error initializing worker profile:', globalErr);
+                setTextSafe('profile-name', 'Profile Error');
+                alert('We had trouble loading your full profile. Some information may be missing. Please check your connection.');
+            }
+        });
+    </script>
+</body>
+
+</html>

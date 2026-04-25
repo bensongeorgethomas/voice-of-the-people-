@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>My Profile - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7c3aed",
+                        "primary-light": "#8b5cf6",
+                        "primary-dark": "#6d28d9",
+                        "background-dark": "#080b14",
+                        "surface-dark": "#0f1320",
+                        "card-dark": "#141928",
+                    },
+                    fontFamily: { "display": ["Inter", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "0.375rem", "lg": "0.625rem", "xl": "0.875rem", "2xl": "1.25rem", "3xl": "1.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080b14;
+            color: #e2e8f0;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .filled-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 260px;
+            background: #0a0d18;
+            border-right: 1px solid rgba(124, 58, 237, 0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 50;
+        }
+
+        @media (max-width: 1023px) {
+            .sidebar {
+                display: none;
+            }
+        }
+
+        .sidebar-logo {
+            padding: 1.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+        }
+
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-logo-text {
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .sidebar-logo-sub {
+            font-size: 0.6rem;
+            color: #7c3aed;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(124, 58, 237, 0.08);
+            color: #a78bfa;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(79, 70, 229, 0.1));
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .nav-item .material-symbols-outlined {
+            font-size: 1.2rem;
+        }
+
+        .nav-item.logout {
+            color: #f87171;
+            margin-top: 0.5rem;
+        }
+
+        .nav-item.logout:hover {
+            background: rgba(239, 68, 68, 0.08);
+            color: #ef4444;
+        }
+
+        .sidebar-user {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(124, 58, 237, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(124, 58, 237, 0.5);
+        }
+
+        .sidebar-user-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .sidebar-user-role {
+            font-size: 0.65rem;
+            color: #7c3aed;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Main layout */
+        @media (min-width: 1024px) {
+            .main-wrap {
+                margin-left: 260px;
+            }
+        }
+
+        /* Header */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(8, 11, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+            padding: 0.875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        .topbar-subtitle {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Hero card */
+        .hero-card {
+            background: linear-gradient(135deg, #0f1320 0%, #141928 100%);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Avatar ring */
+        .avatar-ring {
+            position: relative;
+            display: inline-block;
+        }
+
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5, #7c3aed);
+            background-size: 200% 200%;
+            animation: rotateGrad 3s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotateGrad {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .avatar-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #080b14;
+        }
+
+        .avatar-cam-btn {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            z-index: 2;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border: 2px solid #080b14;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            color: white;
+        }
+
+        .avatar-cam-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .avatar-cam-btn .material-symbols-outlined {
+            font-size: 0.85rem;
+        }
+
+        /* Badge */
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.3rem 0.875rem;
+            border-radius: 9999px;
+            background: rgba(124, 58, 237, 0.15);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            color: #a78bfa;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .role-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #7c3aed;
+        }
+
+        /* Edit button */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.625rem;
+            background: transparent;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            color: #a78bfa;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(124, 58, 237, 0.08);
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+
+        /* Info card */
+        .info-card {
+            background: #0f1320;
+            border: 1px solid rgba(124, 58, 237, 0.12);
+            border-radius: 1.25rem;
+            overflow: hidden;
+        }
+
+        .info-card-header {
+            padding: 1.25rem 1.75rem;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .info-card-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card-title .material-symbols-outlined {
+            font-size: 1rem;
+            color: #7c3aed;
+        }
+
+        .info-card-body {
+            padding: 1.75rem;
+        }
+
+        /* Info row */
+        .info-field label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #475569;
+            margin-bottom: 0.35rem;
+        }
+
+        .info-field p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .info-field-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-field-icon .material-symbols-outlined {
+            font-size: 0.95rem;
+            color: #7c3aed;
+        }
+
+        /* Toggle */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.07);
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .toggle-label .material-symbols-outlined {
+            font-size: 1.1rem;
+            color: #7c3aed;
+        }
+
+        .toggle-desc {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-top: 0.15rem;
+        }
+
+        /* Custom toggle switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #1e293b;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: '';
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            bottom: 2px;
+            background: #475569;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        input:checked+.slider {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border-color: #7c3aed;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+            background: white;
+        }
+
+        /* Stat cards */
+        .stat-card {
+            background: #0f1320;
+            border: 1px solid rgba(124, 58, 237, 0.15);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #475569;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: #e2e8f0;
+            line-height: 1;
+        }
+
+        .stat-delta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            color: #4ade80;
+        }
+
+        .stat-delta .material-symbols-outlined {
+            font-size: 0.875rem;
+        }
+
+        /* Impact section */
+        .impact-section {
+            background: linear-gradient(135deg, #0f1320, #141928);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 1.25rem;
+            overflow: hidden;
+        }
+
+        .impact-header {
+            padding: 1.25rem 1.75rem;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(79, 70, 229, 0.1));
+            border-bottom: 1px solid rgba(124, 58, 237, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .impact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .impact-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .impact-sub {
+            font-size: 0.65rem;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        /* Tier badge */
+        .tier-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.35rem 0.875rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .tier-gold {
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: #fbbf24;
+        }
+
+        .tier-gold .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fbbf24;
+        }
+
+        /* Activity items */
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.06);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.625rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-icon .material-symbols-outlined {
+            font-size: 1.1rem;
+        }
+
+        .activity-icon.resolved {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+        }
+
+        .activity-icon.submitted {
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+        }
+
+        .activity-icon.pending {
+            background: rgba(251, 191, 36, 0.12);
+            color: #fbbf24;
+        }
+
+        .activity-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .activity-meta {
+            font-size: 0.7rem;
+            color: #475569;
+            font-weight: 500;
+            margin-top: 0.15rem;
+        }
+
+        /* Edit modal overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #0f1320;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #7c3aed;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: #141928;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #7c3aed;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        /* Notification toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #0f1320;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 0.875rem;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast .material-symbols-outlined {
+            color: #4ade80;
+            font-size: 1.2rem;
+        }
+
+        .toast-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(124, 58, 237, 0.15);
+            overflow: hidden;
+            margin-top: 0.875rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                <span class="material-symbols-outlined" style="font-size:1.2rem;">campaign</span>
+            </div>
+            <div>
+                <div class="sidebar-logo-text">Voice</div>
+                <div class="sidebar-logo-sub">of the People</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="reporttracks.html" class="nav-item">
+                <span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+            <a href="reportissue.html" class="nav-item">
+                <span class="material-symbols-outlined">add_circle</span> Report Issue
+            </a>
+            <a href="map.html" class="nav-item">
+                <span class="material-symbols-outlined">map</span> Community Map
+            </a>
+            <a href="userprofile.html" class="nav-item active">
+                <span class="material-symbols-outlined filled-icon">person</span> My Profile
+            </a>
+            <a href="review.html" class="nav-item">
+                <span class="material-symbols-outlined">analytics</span> Analysis
+            </a>
+            <button onclick="logout()" class="nav-item logout"
+                style="background:none;border:none;width:100%;text-align:left;cursor:pointer;">
+                <span class="material-symbols-outlined">logout</span> Sign Out
+            </button>
+        </nav>
+
+        <div class="sidebar-user">
+            <div id="sidebar-avatar" class="sidebar-user-avatar"
+                style="background:#141928;display:flex;align-items:center;justify-content:center;color:#64748b;">
+                <span class="material-symbols-outlined">person</span>
+            </div>
+            <div>
+                <div class="sidebar-user-name" id="sidebar-name">Loading...</div>
+                <div class="sidebaruser-role">Citizen</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrap -->
+    <div class="main-wrap" style="min-height:100vh;">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div>
+                <div class="topbar-title">My Profile</div>
+                <div class="topbar-subtitle">Manage your account & activity</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <button
+                    style="width:38px;height:38px;border-radius:10px;background:#141928;border:1px solid rgba(124,58,237,0.2);display:flex;align-items:center;justify-content:center;color:#94a3b8;cursor:pointer;">
+                    <span class="material-symbols-outlined" style="font-size:1.2rem;">notifications</span>
+                </button>
+                <div
+                    style="display:flex;align-items:center;gap:0.75rem;padding-left:1rem;border-left:1px solid rgba(124,58,237,0.12);">
+                    <div style="text-align:right;">
+                        <div style="font-size:0.8rem;font-weight:700;color:#e2e8f0;" id="header-name">—</div>
+                        <div style="font-size:0.65rem;color:#7c3aed;font-weight:700;text-transform:uppercase;">Citizen
+                        </div>
+                    </div>
+                    <div
+                        style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#4f46e5);display:flex;align-items:center;justify-content:center;color:white;">
+                        <span class="material-symbols-outlined filled-icon"
+                            style="font-size:1.2rem;">account_circle</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main
+            style="max-width:1200px;margin:0 auto;padding:2rem 1.5rem;display:flex;flex-direction:column;gap:1.75rem;">
+
+            <!-- ═══ HERO CARD ═══ -->
+            <div class="hero-card">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:2rem;">
+                    <!-- Avatar -->
+                    <div class="avatar-ring" style="flex-shrink:0;">
+                        <div id="profile-image-preview" class="avatar-img"
+                            style="background:#141928;display:flex;align-items:center;justify-content:center;color:#64748b;">
+                            <span class="material-symbols-outlined" style="font-size:3rem;">person</span>
+                        </div>
+                        <button class="avatar-cam-btn" onclick="document.getElementById('profile-upload').click()"
+                            title="Change photo">
+                            <span class="material-symbols-outlined">photo_camera</span>
+                        </button>
+                        <input type="file" id="profile-upload" class="hidden" accept="image/*" />
+                    </div>
+
+                    <!-- Info -->
+                    <div style="flex:1;min-width:200px;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
+                            <h1 id="hero-name"
+                                style="font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-0.03em;">Loading…
+                            </h1>
+                            <div class="role-badge"><span class="dot"></span> Citizen</div>
+                        </div>
+                        <p id="hero-email"
+                            style="font-size:0.875rem;color:#64748b;margin-bottom:0.25rem;display:flex;align-items:center;gap:0.4rem;">
+                            <span class="material-symbols-outlined" style="font-size:1rem;color:#7c3aed;">mail</span> —
+                        </p>
+                        <p style="font-size:0.8rem;color:#475569;max-width:480px;margin-top:0.5rem;line-height:1.6;">
+                            Civic contributor dedicated to improving local infrastructure and community safety. Your
+                            reports matter.
+                        </p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-left:auto;">
+                        <button class="btn-primary" onclick="openEditModal()">
+                            <span class="material-symbols-outlined" style="font-size:1rem;">edit</span> Edit Profile
+                        </button>
+                        <button class="btn-ghost" onclick="logout()">
+                            <span class="material-symbols-outlined" style="font-size:0.9rem;">logout</span> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ STATS ROW ═══ -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;">
+                <div class="stat-card">
+                    <div class="stat-label">Reports Submitted</div>
+                    <div class="stat-value" id="stat-reports">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Issues Resolved</div>
+                    <div class="stat-value" id="stat-resolved">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Community Points</div>
+                    <div class="stat-value" style="color:#a78bfa;" id="stat-points">—</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="points-bar" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Rank / Tier</div>
+                    <div class="stat-value" id="stat-tier" style="font-size:1.5rem;padding-top:0.25rem;">
+                        —
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ MAIN GRID ═══ -->
+            <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;">
+                <!-- Row 1: Personal Info + Preferences -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                    <!-- Personal Information -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-card-title">
+                                <span class="material-symbols-outlined">badge</span> Personal Information
+                            </div>
+                            <button class="btn-ghost" style="padding:0.35rem 0.75rem;font-size:0.7rem;"
+                                onclick="openEditModal()">
+                                <span class="material-symbols-outlined" style="font-size:0.85rem;">edit</span> Edit
+                            </button>
+                        </div>
+                        <div class="info-card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                            <div class="info-field">
+                                <label>Full Name</label>
+                                <p class="info-field-icon">
+                                    <span class="material-symbols-outlined">person</span>
+                                    <span id="field-name">—</span>
+                                </p>
+                            </div>
+                            <div class="info-field">
+                                <label>Email Address</label>
+                                <p class="info-field-icon">
+                                    <span class="material-symbols-outlined">mail</span>
+                                    <span id="field-email">—</span>
+                                </p>
+                            </div>
+                            <div class="info-field">
+                                <label>Phone Number</label>
+                                <p class="info-field-icon">
+                                    <span class="material-symbols-outlined">phone</span>
+                                    <span id="field-phone">—</span>
+                                </p>
+                            </div>
+                            <div class="info-field">
+                                <label>Member Since</label>
+                                <p class="info-field-icon">
+                                    <span class="material-symbols-outlined">calendar_today</span>
+                                    <span id="field-since">—</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Row 2: Recent Activity -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <div class="info-card-title">
+                                <span class="material-symbols-outlined">history</span> Recent Activity
+                            </div>
+                            <a href="reporttracks.html" class="btn-ghost"
+                                style="padding:0.35rem 0.75rem;font-size:0.7rem;text-decoration:none;">
+                                View All
+                            </a>
+                        </div>
+                        <div class="info-card-body" id="activity-list">
+                            <!-- populated by JS -->
+                            <div class="text-center text-slate-500 py-4 text-sm">No recent activity</div>
+                        </div>
+                    </div>
+                </div>// end grid
+
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <div class="modal-title">Edit Profile</div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="edit-name" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="edit-phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="modal-actions">
+                <button class="btn-ghost" onclick="closeEditModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveProfile()">
+                    <span class="material-symbols-outlined" style="font-size:1rem;">save</span> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="material-symbols-outlined filled-icon">check_circle</span>
+        <div class="toast-text" id="toast-text">Profile updated successfully!</div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8003';
+
+        function getAuthToken() { return localStorage.getItem('token'); }
+
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/index.html';
+        }
+
+        function showToast(msg = 'Done!') {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // === Profile picture persistence ===
+        function loadSavedProfilePicture() {
+            const saved = localStorage.getItem('profile_picture');
+            if (saved) {
+                const el1 = document.getElementById('profile-image-preview');
+                const el2 = document.getElementById('sidebar-avatar');
+                if (el1) {
+                    el1.innerHTML = `<img src="${saved}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+                }
+                if (el2) {
+                    el2.style.background = 'transparent';
+                    el2.innerHTML = `<img src="${saved}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+                }
+            }
+        }
+
+        document.getElementById('profile-upload').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const src = ev.target.result;
+                const el1 = document.getElementById('profile-image-preview');
+                if (el1) el1.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+                const s = document.getElementById('sidebar-avatar');
+                if (s) {
+                    s.style.background = 'transparent';
+                    s.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+                }
+                try { localStorage.setItem('profile_picture', src); }
+                catch (err) { alert('Image too large to save locally.'); return; }
+                showToast('Profile photo updated!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // === Edit modal ===
+        function openEditModal() {
+            document.getElementById('edit-name').value = document.getElementById('field-name').textContent;
+            document.getElementById('edit-phone').value = document.getElementById('field-phone').textContent || '';
+            document.getElementById('edit-modal').classList.add('open');
+        }
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.remove('open');
+        }
+        document.getElementById('edit-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeEditModal();
+        });
+
+        function saveProfile() {
+            const name = document.getElementById('edit-name').value.trim();
+            const phone = document.getElementById('edit-phone').value.trim();
+            if (name) {
+                document.getElementById('field-name').textContent = name;
+                document.getElementById('hero-name').textContent = name;
+                document.getElementById('sidebar-name').textContent = name;
+                document.getElementById('header-name').textContent = name;
+                localStorage.setItem('profile_name', name);
+            }
+            if (phone) document.getElementById('field-phone').textContent = phone;
+            closeEditModal();
+            showToast('Profile updated successfully!');
+        }
+
+        // === Animate number ===
+        function animateNumber(el, target, duration = 1000) {
+            let start = 0;
+            const step = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += step;
+                if (start >= target) { start = target; clearInterval(timer); }
+                el.textContent = Math.floor(start).toLocaleString();
+            }, 16);
+        }
+
+        // === Fetch user profile from API ===
+        async function fetchUserProfile() {
+            try {
+                const token = getAuthToken();
+                if (!token) { window.location.href = '/index.html'; return; }
+
+                const response = await fetch(`${API_BASE_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) throw new Error('Unauthorized');
+                const user = await response.json();
+                populateProfile(user);
+            } catch (err) {
+                console.error('Profile fetch error:', err);
+                // Fall back to cached name if available
+                const cached = localStorage.getItem('profile_name');
+                if (cached) {
+                    document.getElementById('hero-name').textContent = cached;
+                    document.getElementById('field-name').textContent = cached;
+                    document.getElementById('sidebar-name').textContent = cached;
+                    document.getElementById('header-name').textContent = cached;
+                }
+                if (err.message.includes('Unauthorized')) window.location.href = '/index.html';
+            }
+
+            // Fetch and render the user's reports
+            try {
+                const myReports = await fetchMyReports();
+                renderMyReports(myReports);
+            } catch (err) {
+                console.error('Failed to fetch user reports:', err);
+            }
+
+            // In production, stats would come from API. For now we will leave them blank if there's no data.
+        }
+
+        function renderMyReports(reports) {
+            const listEl = document.getElementById('activity-list');
+            const safeReports = reports || [];
+
+            // Update stats
+            const resolvedCount = safeReports.filter(r => r.status === 'Resolved').length;
+            document.getElementById('stat-reports').textContent = safeReports.length;
+            document.getElementById('stat-resolved').textContent = resolvedCount;
+
+            // Calculate Community Points (e.g. 10 per report, 50 per resolved)
+            const pts = (safeReports.length * 10) + (resolvedCount * 50);
+            document.getElementById('stat-points').textContent = pts.toLocaleString();
+
+            const progress = Math.min((pts / 1000) * 100, 100);
+            const pb = document.getElementById('points-bar');
+            if (pb) pb.style.width = progress + '%';
+
+            // Calculate Tier
+            let tierName = 'Bronze Tier';
+            let tierColor = '#d97706'; // amber-600
+            if (pts >= 500) {
+                tierName = 'Gold Tier';
+                tierColor = '#fbbf24'; // amber-400
+            } else if (pts >= 100) {
+                tierName = 'Silver Tier';
+                tierColor = '#cbd5e1'; // slate-300
+            }
+
+            const tierEl = document.getElementById('stat-tier');
+            if (tierEl) {
+                tierEl.innerHTML = `
+                    <div class="tier-badge" style="color:${tierColor}; border-color:${tierColor}40; background:${tierColor}15; display:inline-flex; align-items:center; gap:0.375rem; padding:0.35rem 0.875rem; border-radius:9999px; font-size:0.65rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; border-width:1px; border-style:solid;">
+                        <span class="dot" style="background:${tierColor}; width:6px; height:6px; border-radius:50%;"></span> ${tierName}
+                    </div>
+                `;
+            }
+
+            if (safeReports.length === 0) {
+                listEl.innerHTML = '<div class="text-center text-slate-500 py-4 text-sm">No recent activity</div>';
+                return;
+            }
+
+            // Sort by latest first, limit to 5
+            const recent = safeReports.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5);
+
+            listEl.innerHTML = recent.map(r => {
+                let icon = 'pending';
+                let iconClass = 'pending';
+                let statusText = 'Report Under Review';
+
+                if (r.status === 'Resolved') {
+                    icon = 'check_circle';
+                    iconClass = 'resolved';
+                    statusText = 'Issue Resolved';
+                } else if (r.status === 'Verification Pending') {
+                    icon = 'fact_check';
+                    iconClass = 'submitted';
+                    statusText = 'Needs Your Verification';
+                } else if (r.status === 'Pending') {
+                    icon = 'pending';
+                    iconClass = 'pending';
+                    statusText = 'Report Under Review';
+                } else {
+                    icon = 'radio_button_checked';
+                    iconClass = 'submitted';
+                    statusText = r.status;
+                }
+
+                const dateStr = r.created_at
+                    ? new Date(r.created_at).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
+                    : 'Recently';
+
+                return `
+                <div class="activity-item">
+                    <div class="activity-icon ${iconClass}">
+                        <span class="material-symbols-outlined">${icon}</span>
+                    </div>
+                    <div>
+                        <div class="activity-title">Issue #${r.id} ${statusText}</div>
+                        <div class="activity-meta">${r.category} &bull; ${dateStr}</div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function populateProfile(user) {
+            const name = user.name || user.username || 'Citizen';
+            const email = user.email || '—';
+            const since = user.created_at
+                ? new Date(user.created_at).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+                : 'March 2024';
+
+            document.getElementById('hero-name').textContent = name;
+            document.getElementById('sidebar-name').textContent = name;
+            document.getElementById('header-name').textContent = name;
+            document.getElementById('hero-email').innerHTML =
+                `<span class="material-symbols-outlined" style="font-size:1rem;color:#7c3aed;">mail</span> ${email}`;
+            document.getElementById('field-name').textContent = name;
+            document.getElementById('field-email').textContent = email;
+            document.getElementById('field-phone').textContent = user.phone || '—';
+            document.getElementById('field-since').textContent = since;
+            localStorage.setItem('profile_name', name);
+        }
+
+        // === Init ===
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedProfilePicture();
+            fetchUserProfile();
+        });
+    </script>
+</body>
+
+</html>

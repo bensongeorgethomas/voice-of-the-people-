@@ -1,0 +1,32 @@
+/* Worker App Custom Styles */
+
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Better touch targets */
+button,
+a {
+    min-height: 44px;
+}
+
+/* iOS Safe Area Support */
+.safe-area-pt {
+    padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Card Press Effect */
+.active-press:active {
+    transform: scale(0.98);
+    transition: transform 0.1s;
+}
+
+/* Status Badge Styles */
+/* Status Badge Styles - helper class if needed, using standard CSS or utility classes directly in HTML */
+
+
+/* Sidebar / Drawer Styles - Removed (using Tailwind utilities) */

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Live AI Heatmap - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#2463eb", "background-dark": "#111621", "slate-sidebar": "#0f172a" },
+                    fontFamily: { "display": ["Public Sans"] }
+                },
+            },
+        }
+    </script>
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+            border-radius: 0.75rem;
+            z-index: 1;
+        }
+
+        .custom-pin {
+            background-color: #2463eb;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-background-dark font-display h-screen flex">
+    <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+    <main class="flex-1 flex flex-col overflow-hidden p-8 gap-6">
+        <header class="flex justify-between items-center">
+            <div>
+                <h2 class="text-2xl font-bold">Live AI Operations Map</h2>
+                <p class="text-slate-500 text-sm">Visualizing municipal reports and AI priority zones</p>
+            </div>
+            <div class="flex gap-3">
+                <span
+                    class="flex items-center gap-2 text-xs font-medium px-3 py-1 bg-amber-100 text-amber-700 rounded-full border border-amber-200">
+                    <span class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span> AI Processing Active
+                </span>
+            
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+        </header>
+
+        <div
+            class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex-1">
+            <div id="map"></div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        // Initialize the Map
+        // [0, 0] is center, 2 is zoom. We update this based on data.
+        const map = L.map('map').setView([9.9312, 76.2673], 13);
+
+        // Add "OpenStreetMap" tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        async function initMap() {
+            const reports = await fetchAllReports();
+
+            if (reports.length > 0) {
+                // Focus map on the first report's area
+                map.setView([reports[0].lat, reports[0].long], 13);
+
+                reports.forEach(report => {
+                    // Set color based on AI Priority
+                    const color = report.ai_priority === 'High' ? '#ef4444' :
+                        report.ai_priority === 'Medium' ? '#f59e0b' : '#10b981';
+
+                    // Create a marker
+                    const marker = L.circleMarker([report.lat, report.long], {
+                        radius: 8,
+                        fillColor: color,
+                        color: "#fff",
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 0.8
+                    }).addTo(map);
+
+                    // Add a popup with report details
+                    marker.bindPopup(`
+                        <div class="p-1">
+                            <strong class="text-sm">${report.category}</strong><br>
+                            <span class="text-xs text-slate-500">${report.description}</span><br>
+                            <div class="mt-2 text-[10px] font-bold uppercase" style="color:${color}">
+                                Priority: ${report.ai_priority}
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+        }
+        window.addEventListener('DOMContentLoaded', initMap);
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Complaints - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-light text-slate-900 font-display h-screen overflow-hidden">
+    <div class="flex h-full w-full">
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+                <div class="flex items-center gap-4">
+                    <h1 class="text-xl font-bold text-slate-800">Complaints</h1>
+                    <span class="text-sm text-slate-500">Review, assign, and close incident tickets</span>
+                </div>
+                <button onclick="exportCSV()"
+                    class="flex items-center gap-2 bg-white border border-slate-300 px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-50 transition-colors">
+                    <span class="material-symbols-outlined text-lg">download</span>
+                    Export CSV
+                </button>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div class="flex flex-wrap gap-3">
+                    <select id="status-filter"
+                        class="bg-white border border-slate-300 rounded-lg text-sm px-4 py-2 min-w-[170px]">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Verification Pending">Verification Pending</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                    <select id="priority-filter"
+                        class="bg-white border border-slate-300 rounded-lg text-sm px-4 py-2 min-w-[170px]">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <div class="relative min-w-[280px] flex-1 max-w-lg">
+                        <span
+                            class="absolute left-3 top-2.5 material-symbols-outlined text-slate-400 text-sm">search</span>
+                        <input id="search-input" type="text" placeholder="Search by ID, category, email, or keyword"
+                            class="pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-lg text-sm w-full" />
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+                                <th class="px-4 py-3 font-semibold">ID</th>
+                                <th class="px-4 py-3 font-semibold">Reporter</th>
+                                <th class="px-4 py-3 font-semibold">Severity / AI</th>
+                                <th class="px-4 py-3 font-semibold">Category</th>
+                                <th class="px-4 py-3 font-semibold">Status</th>
+                                <th class="px-4 py-3 font-semibold">Assigned</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaints-body" class="divide-y divide-slate-100">
+                            <tr>
+                                <td colspan="6" class="px-4 py-8 text-center text-slate-500 italic">Loading
+                                    complaints...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="assign-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="font-bold text-lg">Assign Field Worker</h3>
+                <button onclick="closeAssignModal()" class="text-slate-400 hover:text-slate-600">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-5">
+                <p class="text-sm text-slate-500 mb-4">Complaint #<span id="assign-complaint-id"
+                        class="font-bold text-slate-800"></span></p>
+                <div id="worker-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+            <div class="p-5 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
+                <button onclick="closeAssignModal()"
+                    class="px-4 py-2 rounded-lg text-sm font-bold text-slate-500 hover:bg-slate-200 transition-colors">Cancel</button>
+                <button id="confirm-assign-btn"
+                    class="px-4 py-2 rounded-lg text-sm font-bold bg-primary text-white hover:bg-blue-700 transition-colors">Assign</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="details-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div>
+                    <h3 class="font-bold text-lg">Complaint #<span id="detail-id">---</span></h3>
+                    <p class="text-xs text-slate-500 mt-1" id="detail-date">---</p>
+                </div>
+                <button onclick="closeDetailsModal()" class="text-slate-400 hover:text-slate-600">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Category</p>
+                        <p class="text-base font-bold text-slate-900" id="detail-category">---</p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Description</p>
+                        <p class="text-sm text-slate-700 whitespace-pre-wrap" id="detail-desc">---</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Reporter</p>
+                            <p class="text-sm text-slate-700" id="detail-user">---</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Assigned Worker</p>
+                            <p class="text-sm text-slate-700" id="detail-worker">---</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Status</p>
+                            <p class="text-sm text-slate-700" id="detail-status">---</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Priority</p>
+                            <p class="text-sm text-slate-700" id="detail-priority">---</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Issue Image</p>
+                        <img id="detail-image" src="" alt="Issue image"
+                            class="w-full h-56 object-cover rounded-xl bg-slate-100 border border-slate-200" />
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Resolution Proof
+                        </p>
+                        <img id="detail-proof" src="" alt="Resolution proof"
+                            class="w-full h-56 object-cover rounded-xl bg-slate-100 border border-slate-200" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 border-t border-slate-100 bg-slate-50 flex justify-end">
+                <button onclick="closeDetailsModal()"
+                    class="px-4 py-2 rounded-lg text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8003";
+        let allComplaints = [];
+        let currentComplaintId = null;
+
+        function toAssetUrl(path) {
+            if (!path) return "";
+            if (/^https?:\/\//i.test(path)) return path;
+            return `${API_BASE}/${String(path).replace(/^\/+/, "")}`;
+        }
+
+        function statusBadgeClass(status) {
+            if (status === "Resolved") return "bg-emerald-100 text-emerald-700";
+            if (status === "Pending") return "bg-amber-100 text-amber-700";
+            if (status === "Verification Pending") return "bg-violet-100 text-violet-700";
+            return "bg-blue-100 text-blue-700";
+        }
+
+        function getSeverityBadge(severity, aiPriority) {
+            const level = Number(severity || 0);
+            const isHigh = aiPriority === "High" || level >= 8;
+            if (isHigh) {
+                return `<span class="px-2 py-1 text-xs font-bold rounded-lg bg-rose-100 text-rose-700">Critical (${level || "-"}/10)</span>`;
+            }
+            if (level >= 5) {
+                return `<span class="px-2 py-1 text-xs font-bold rounded-lg bg-orange-100 text-orange-700">Medium (${level}/10)</span>`;
+            }
+            return `<span class="px-2 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Low (${level || "-"}/10)</span>`;
+        }
+
+        function getPriorityForFilter(report) {
+            const level = Number(report.severity || 0);
+            if (report.ai_priority === "High" || level >= 8) return "High";
+            if (level >= 5) return "Medium";
+            return "Low";
+        }
+
+        function renderTable(data) {
+            const body = document.getElementById("complaints-body");
+            if (!Array.isArray(data) || data.length === 0) {
+                body.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500 italic">No complaints found.</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = data.map((report) => `
+                <tr class="hover:bg-slate-50 transition-colors cursor-pointer" onclick="window.location.href='assign.html?id=${report.id}'">
+                    <td class="px-4 py-3 text-xs font-bold text-slate-500">#${report.id}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${report.user_email || "Anonymous"}</td>
+                    <td class="px-4 py-3">${getSeverityBadge(report.severity, report.ai_priority)}</td>
+                    <td class="px-4 py-3 text-sm font-semibold text-slate-800">${report.category || "General"}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-full ${statusBadgeClass(report.status)}">${report.status}</span>
+                    </td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${report.assigned_worker || "Unassigned"}</td>
+                </tr>
+            `).join("");
+        }
+
+        function applyFilters() {
+            const status = document.getElementById("status-filter").value;
+            const priority = document.getElementById("priority-filter").value;
+            const query = document.getElementById("search-input").value.trim().toLowerCase();
+
+            let filtered = [...allComplaints];
+            if (status !== "all") {
+                filtered = filtered.filter((report) => report.status === status);
+            }
+            if (priority !== "all") {
+                filtered = filtered.filter((report) => getPriorityForFilter(report) === priority);
+            }
+            if (query) {
+                filtered = filtered.filter((report) => {
+                    const hay = [
+                        report.id,
+                        report.user_email,
+                        report.category,
+                        report.description,
+                        report.status,
+                        report.assigned_worker
+                    ].join(" ").toLowerCase();
+                    return hay.includes(query);
+                });
+            }
+            renderTable(filtered);
+        }
+
+        async function loadComplaints() {
+            const reports = await fetchAllReports();
+            allComplaints = (reports || []).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            applyFilters();
+        }
+
+        async function openAssignModal(reportId) {
+            currentComplaintId = reportId;
+            document.getElementById("assign-complaint-id").textContent = reportId;
+            const modal = document.getElementById("assign-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            const workers = await fetchWorkers();
+            const list = document.getElementById("worker-list");
+            if (!workers.length) {
+                list.innerHTML = `<p class="text-xs text-slate-500 italic">No field workers found.</p>`;
+                return;
+            }
+
+            list.innerHTML = workers.map((worker) => `
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="worker_select" value="${worker.id}" class="w-4 h-4 text-primary border-slate-300 focus:ring-primary" />
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-slate-800">${worker.name}</p>
+                        <p class="text-xs text-slate-500">${worker.role || "FieldWorker"}</p>
+                    </div>
+                </label>
+            `).join("");
+        }
+
+        function closeAssignModal() {
+            const modal = document.getElementById("assign-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            currentComplaintId = null;
+        }
+
+        async function deleteComplaint(reportId) {
+            if (!confirm(`Delete complaint #${reportId}?`)) return;
+            try {
+                const token = localStorage.getItem("token") || localStorage.getItem("access_token") || "";
+                const response = await fetch(`${API_BASE}/reports/${reportId}`, {
+                    method: "DELETE",
+                    headers: token ? { Authorization: `Bearer ${token}` } : {}
+                });
+                if (!response.ok) {
+                    const data = await response.json().catch(() => ({}));
+                    throw new Error(data.detail || "Delete failed");
+                }
+                await loadComplaints();
+            } catch (error) {
+                alert(error.message || "Failed to delete complaint.");
+            }
+        }
+
+        function openDetailsModal(reportId) {
+            const report = allComplaints.find((item) => item.id === reportId);
+            if (!report) return;
+
+            document.getElementById("detail-id").textContent = report.id;
+            document.getElementById("detail-date").textContent = new Date(report.created_at).toLocaleString();
+            document.getElementById("detail-category").textContent = report.category || "General";
+            document.getElementById("detail-desc").textContent = report.description || "";
+            document.getElementById("detail-user").textContent = report.user_email || "Anonymous";
+            document.getElementById("detail-worker").textContent = report.assigned_worker || "Unassigned";
+            document.getElementById("detail-status").textContent = report.status || "Pending";
+            document.getElementById("detail-priority").textContent = `${report.ai_priority || "Low"} (${Number(report.severity || 0)}/10)`;
+
+            const issueImg = document.getElementById("detail-image");
+            const proofImg = document.getElementById("detail-proof");
+            issueImg.src = toAssetUrl(report.image_url) || "https://placehold.co/900x500?text=No+Issue+Image";
+            proofImg.src = toAssetUrl(report.resolution_image_url) || "https://placehold.co/900x500?text=No+Resolution+Proof";
+
+            const modal = document.getElementById("details-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById("details-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function exportCSV() {
+            if (!allComplaints.length) {
+                alert("No data available to export.");
+                return;
+            }
+
+            const rows = [["ID", "Reporter", "Category", "Description", "Severity", "AI Priority", "Status", "Assigned Worker", "Created At", "Latitude", "Longitude"]];
+            allComplaints.forEach((report) => {
+                rows.push([
+                    report.id,
+                    report.user_email || "Anonymous",
+                    report.category || "",
+                    report.description || "",
+                    report.severity || "",
+                    report.ai_priority || "",
+                    report.status || "",
+                    report.assigned_worker || "Unassigned",
+                    report.created_at ? new Date(report.created_at).toLocaleString() : "",
+                    report.lat ?? "",
+                    report.long ?? ""
+                ]);
+            });
+
+            const escapeCell = (value) => {
+                const text = String(value ?? "");
+                if (text.includes(",") || text.includes("\"") || text.includes("\n")) {
+                    return `"${text.replace(/"/g, "\"\"")}"`;
+                }
+                return text;
+            };
+            const csv = rows.map((row) => row.map(escapeCell).join(",")).join("\n");
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `complaints_export_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById("confirm-assign-btn").addEventListener("click", async () => {
+            const selected = document.querySelector("input[name='worker_select']:checked");
+            if (!selected || !currentComplaintId) {
+                alert("Select a worker first.");
+                return;
+            }
+            try {
+                await assignTask(currentComplaintId, Number(selected.value));
+                closeAssignModal();
+                await loadComplaints();
+            } catch (error) {
+                alert(error.message || "Failed to assign complaint.");
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            document.getElementById("status-filter").addEventListener("change", applyFilters);
+            document.getElementById("priority-filter").addEventListener("change", applyFilters);
+            document.getElementById("search-input").addEventListener("input", applyFilters);
+            await loadComplaints();
+        });
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>

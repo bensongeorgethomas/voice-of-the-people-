@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Messages - Voice of the People</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        display: ["Public Sans", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+    <div class="flex min-h-screen">
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col">
+            <header class="bg-white dark:bg-[#1a2131] border-b border-slate-200 dark:border-slate-800 px-4 md:px-8 py-4 flex items-center justify-between">
+                <div>
+                    <h1 id="page-title" class="text-xl md:text-2xl font-extrabold">Messages</h1>
+                    <p class="text-xs md:text-sm text-slate-500">Admin can chat with all registered users.</p>
+                </div>
+                <div class="text-right">
+                    <p id="current-user-name" class="text-sm font-bold">Loading...</p>
+                    <p id="current-user-role" class="text-xs text-primary font-semibold">Admin</p>
+                
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+            </header>
+
+            <section class="flex-1 p-4 md:p-8">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 h-full">
+                    <aside class="xl:col-span-4 bg-white dark:bg-[#1a2131] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col">
+                        <h2 class="font-bold text-sm uppercase tracking-wide text-slate-500 mb-3">Contacts</h2>
+                        <p id="contacts-empty" class="hidden text-sm text-slate-500 mb-2"></p>
+                        <div id="contact-list" class="space-y-2 overflow-y-auto min-h-[180px]"></div>
+                    </aside>
+
+                    <div class="xl:col-span-8 bg-white dark:bg-[#1a2131] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 md:p-6 flex flex-col">
+                        <div class="pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <p id="conversation-title" class="font-semibold text-lg">Select a contact</p>
+                            <p id="conversation-meta" class="text-xs text-slate-500">Policy-controlled direct messages.</p>
+                        </div>
+                        <div id="message-stream" class="flex-1 overflow-y-auto py-4 space-y-4 min-h-[320px]"></div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                            <p id="chat-status" class="text-[11px] text-slate-500 mb-2">Syncing...</p>
+                            <form id="message-form" class="flex items-center gap-2">
+                                <input id="message-input" type="text" maxlength="2000" placeholder="Type your message..."
+                                    class="flex-1 rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm px-4 py-3 focus:ring-primary focus:border-primary" />
+                                <button id="send-btn" type="submit"
+                                    class="px-4 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-blue-700">
+                                    Send
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        window.MESSAGE_PAGE_CONFIG = {
+            allowedRoles: ["Admin"],
+            loginRedirect: "/index.html",
+            forbiddenRedirect: "/admin/cityoverview.html",
+            emptyContactsText: "No contact is available right now.",
+            pageTitle: "Admin Messages"
+        };
+    </script>
+    <script src="../js/messages.js"></script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>

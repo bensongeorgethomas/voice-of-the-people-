@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Assign Complaint - CityVoice Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "slate-sidebar": "#0f172a"
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-block;
+            white-space: nowrap;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-900 font-display h-screen overflow-hidden">
+    <div class="flex h-full w-full">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 bg-slate-sidebar text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300 z-20">
+            <div class="p-6 flex items-center gap-3 border-b border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">account_balance</span>
+                </div>
+                <h2 class="font-bold text-lg tracking-tight">CityVoice</h2>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                <a href="cityoverview.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">dashboard</span>
+                    <span class="font-medium truncate">City Overview</span>
+                </a>
+                <a href="complaints.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 rounded-xl transition-all shadow-inner shadow-blue-500/5 group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">report_problem</span>
+                    <span class="font-medium truncate">Complaints</span>
+                </a>
+                <a href="livemap.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">map</span>
+                    <span class="font-medium truncate">Live Map</span>
+                </a>
+                <a href="analytics.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">analytics</span>
+                    <span class="font-medium truncate">Analytics</span>
+                </a>
+                <a href="attendance.html" data-page="attendance"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">account_balance_wallet</span>
+                    <span class="font-medium truncate">Attendance & Salary</span>
+                </a>
+                <a href="fieldworker.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">engineering</span>
+                    <span class="font-medium truncate">Workforce</span>
+                </a>
+                <a href="fleet_map.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">local_shipping</span>
+                    <span class="font-medium truncate">Fleet Map</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">chat</span>
+                    <span class="font-medium truncate">Messages</span>
+                </a>
+                <a href="useradminandsystem.html"
+                    class="sidebar-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 hover:text-white rounded-xl transition-all group overflow-hidden">
+                    <span class="material-symbols-outlined flex-shrink-0">admin_panel_settings</span>
+                    <span class="font-medium truncate">Admin &amp; System</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-white/10">
+                <button type="button" onclick="logout()"
+                    class="flex items-center gap-3 w-full px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-medium">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+                <div class="flex items-center gap-4">
+                    <button onclick="window.history.back()"
+                        class="text-slate-500 hover:text-slate-700 transition-colors flex items-center">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <h1 class="text-xl font-bold text-slate-800">Assign Complaint</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm font-medium text-slate-600" id="admin-name"></span>
+                    <div
+                        class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white text-sm">person</span>
+                    </div>
+                
+                        <button onclick="logout()" title="Logout" class="ml-2 text-slate-500 hover:text-red-500 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+</div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div id="loading" class="text-center py-12 text-slate-500">
+                    <span class="material-symbols-outlined animate-spin text-4xl mb-2">progress_activity</span>
+                    <p>Loading details...</p>
+                </div>
+
+                <div id="error" class="hidden text-center py-12 text-red-500">
+                    <span class="material-symbols-outlined text-4xl mb-2">error</span>
+                    <p id="error-message">Details not found.</p>
+                </div>
+
+                <div id="content" class="hidden max-w-5xl mx-auto space-y-6">
+                    <!-- Top section: Details -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Complaint Details -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 overflow-hidden flex flex-col h-full">
+                            <div class="flex justify-between items-start border-b border-slate-100 pb-4 mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800">Complaint #<span
+                                            id="detail-id">-</span></h3>
+                                    <p class="text-xs text-slate-500 mt-1" id="detail-date">-</p>
+                                </div>
+                                <div id="detail-status-badge"></div>
+                            </div>
+
+                            <div class="space-y-4 flex-1">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Category</p>
+                                    <p class="text-base font-bold text-slate-900" id="detail-category">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Description
+                                    </p>
+                                    <p class="text-sm text-slate-700 whitespace-pre-wrap bg-slate-50 p-3 rounded-lg border border-slate-100 mt-1"
+                                        id="detail-desc">-</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Severity
+                                            Match</p>
+                                        <div class="mt-1" id="detail-severity"></div>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                            Currently Assigned</p>
+                                        <p class="text-sm font-semibold text-slate-700 mt-1" id="detail-worker">-</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Image
+                                    </p>
+                                    <div class="relative group">
+                                        <img id="detail-image" src="" alt="Issue image"
+                                            class="w-full h-48 object-cover rounded-xl bg-slate-100 border border-slate-200" />
+                                        <div id="ai-image-badge"
+                                            class="hidden absolute top-3 right-3 bg-violet-600/95 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg shadow-violet-600/20 flex items-center gap-1.5 border border-violet-500/50">
+                                            <span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                                            AI / Tampered Image
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="vision-details" class="hidden mt-4 pt-4 border-t border-slate-100">
+                                    <h4
+                                        class="text-xs font-bold text-slate-800 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary text-[16px]">visibility</span>
+                                        Vision AI Insights
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <div id="vision-labels-container" class="hidden">
+                                            <p
+                                                class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5">
+                                                Detected Labels</p>
+                                            <div id="vision-labels" class="flex flex-wrap gap-1.5"></div>
+                                        </div>
+                                        <div id="vision-scene-container" class="hidden">
+                                            <p
+                                                class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1">
+                                                Scene Analysis</p>
+                                            <p id="vision-scene"
+                                                class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- User Details -->
+                            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                                <h3
+                                    class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 border-b border-slate-100 pb-2">
+                                    Reporter Information</h3>
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xl font-bold"
+                                        id="user-initial">-</div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-lg font-bold text-slate-900 truncate" id="user-name">Loading...
+                                        </p>
+                                        <p class="text-sm text-slate-500 truncate" id="user-email">-</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Role</p>
+                                        <p class="text-sm font-medium text-slate-800" id="user-role">Citizen</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Phone
+                                        </p>
+                                        <p class="text-sm font-medium text-slate-800" id="user-phone">Not Provided</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Assignment Area -->
+                            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                                <h3
+                                    class="text-sm font-bold text-slate-800 uppercase tracking-widest mb-4 border-b border-slate-100 pb-2 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[18px] text-primary">engineering</span>
+                                    Assign Worker
+                                </h3>
+
+                                <div id="assignment-section">
+                                    <p class="text-xs font-semibold text-slate-500 mb-2">Available Field Workers</p>
+                                    <div id="worker-list"
+                                        class="space-y-2 max-h-48 overflow-y-auto pr-1 mb-4 rounded-lg bg-slate-50 border border-slate-100 p-2">
+                                        <p class="text-xs text-slate-500 italic p-2 text-center">Loading workers...</p>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button id="assign-btn"
+                                            class="bg-primary hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-xl shadow-sm shadow-blue-600/20 transition-all flex items-center gap-2">
+                                            <span class="material-symbols-outlined">assignment_ind</span>
+                                            Confirm Assignment
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin_guard.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8003";
+        let targetComplaintId = null;
+        let complaintData = null;
+        let userData = null;
+
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function toAssetUrl(path) {
+            if (!path) return "";
+            if (/^https?:\/\//i.test(path)) return path;
+            return `${API_BASE}/${String(path).replace(/^\/+/, "")}`;
+        }
+
+        function statusBadgeClass(status) {
+            if (status === "Resolved") return "bg-emerald-100 text-emerald-700";
+            if (status === "Pending") return "bg-amber-100 text-amber-700";
+            if (status === "Verification Pending") return "bg-violet-100 text-violet-700";
+            return "bg-blue-100 text-blue-700";
+        }
+
+        function getSeverityBadge(severity, aiPriority) {
+            const level = Number(severity || 0);
+            const isHigh = aiPriority === "High" || level >= 8;
+            if (isHigh) {
+                return `<span class="px-2 py-1 text-xs font-bold rounded-lg bg-rose-100 text-rose-700">Critical (${level || "-"}/10)</span>`;
+            }
+            if (level >= 5) {
+                return `<span class="px-2 py-1 text-xs font-bold rounded-lg bg-orange-100 text-orange-700">Medium (${level}/10)</span>`;
+            }
+            return `<span class="px-2 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">Low (${level || "-"}/10)</span>`;
+        }
+
+        function showError(msg) {
+            document.getElementById("loading").classList.add("hidden");
+            document.getElementById("error").classList.remove("hidden");
+            document.getElementById("error-message").textContent = msg;
+        }
+
+        async function init() {
+            document.getElementById("admin-name").textContent = localStorage.getItem("name") || "Admin";
+
+            const idParam = getQueryParam("id");
+            if (!idParam) {
+                showError("No complaint ID provided in URL.");
+                return;
+            }
+            targetComplaintId = parseInt(idParam, 10);
+
+            try {
+                // Fetch complaint
+                const reports = await fetchAllReports();
+                complaintData = (reports || []).find(r => r.id === targetComplaintId);
+
+                if (!complaintData) {
+                    showError("Complaint not found.");
+                    return;
+                }
+
+                // Fetch reporter details
+                const users = await fetchUsers();
+                if (complaintData.user_email) {
+                    userData = users.find(u => u.email === complaintData.user_email);
+                }
+
+                renderDetails();
+                await renderWorkers();
+
+                document.getElementById("loading").classList.add("hidden");
+                document.getElementById("content").classList.remove("hidden");
+
+            } catch (err) {
+                console.error(err);
+                showError("Error loading details from server.");
+            }
+        }
+
+        function renderDetails() {
+            // Complaint Details
+            document.getElementById("detail-id").textContent = complaintData.id;
+            document.getElementById("detail-date").textContent = new Date(complaintData.created_at).toLocaleString();
+            document.getElementById("detail-category").textContent = complaintData.category || "General";
+            document.getElementById("detail-desc").textContent = complaintData.description || "No description provided.";
+            document.getElementById("detail-severity").innerHTML = getSeverityBadge(complaintData.severity, complaintData.ai_priority);
+            document.getElementById("detail-worker").textContent = complaintData.assigned_worker || "Unassigned";
+
+            const statusBadge = document.createElement("span");
+            statusBadge.className = `px-3 py-1 font-bold rounded-full text-xs uppercase ${statusBadgeClass(complaintData.status)}`;
+            statusBadge.textContent = complaintData.status || "Pending";
+            document.getElementById("detail-status-badge").appendChild(statusBadge);
+
+            const imgEl = document.getElementById("detail-image");
+            imgEl.src = toAssetUrl(complaintData.image_url) || "https://placehold.co/900x500?text=No+Available+Image";
+
+            // Process AI Vision Details
+            let aiData = null;
+            if (complaintData.ai_analysis) {
+                try {
+                    aiData = typeof complaintData.ai_analysis === 'string' ? JSON.parse(complaintData.ai_analysis) : complaintData.ai_analysis;
+                } catch (e) { console.error("Could not parse ai_analysis", e); }
+            }
+
+            // Fallback to checking is_ai_image mapping if it existed from earlier prompts, otherwise check safe_search Spoof
+            let isAiOrSpoofed = complaintData.is_ai_image || false;
+
+            if (aiData) {
+                document.getElementById("vision-details").classList.remove("hidden");
+
+                // SafeSearch Spoof Check
+                if (aiData.safe_search && (aiData.safe_search.Spoof === 'LIKELY' || aiData.safe_search.Spoof === 'VERY_LIKELY')) {
+                    isAiOrSpoofed = true;
+                }
+
+                // Render Labels
+                if (aiData.labels && aiData.labels.length > 0) {
+                    const labelsContainer = document.getElementById("vision-labels");
+                    labelsContainer.innerHTML = '';
+                    document.getElementById("vision-labels-container").classList.remove("hidden");
+
+                    if (aiData.top_label) {
+                        labelsContainer.innerHTML += `<span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded">${aiData.top_label}</span>`;
+                    }
+
+                    aiData.labels.slice(0, 8).forEach(lbl => {
+                        if (lbl !== aiData.top_label) {
+                            labelsContainer.innerHTML += `<span class="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-medium rounded">${lbl}</span>`;
+                        }
+                    });
+                }
+
+                // Render Scene Description
+                if (aiData.civic_analysis && aiData.civic_analysis.scene_description) {
+                    document.getElementById("vision-scene-container").classList.remove("hidden");
+                    document.getElementById("vision-scene").textContent = aiData.civic_analysis.scene_description;
+                }
+            }
+
+            if (isAiOrSpoofed) {
+                document.getElementById("ai-image-badge").classList.remove("hidden");
+            } else {
+                document.getElementById("ai-image-badge").classList.add("hidden");
+            }
+
+            // User Details
+            const userName = userData ? userData.name : "Anonymous Reporter";
+            document.getElementById("user-initial").textContent = userName.charAt(0).toUpperCase();
+            document.getElementById("user-name").textContent = userName;
+            document.getElementById("user-email").textContent = complaintData.user_email || "Not Provided";
+
+            if (userData) {
+                document.getElementById("user-role").textContent = userData.role || "Citizen";
+                document.getElementById("user-phone").textContent = userData.phone || "Not Provided";
+            }
+
+            if (complaintData.status === "Resolved") {
+                document.getElementById("assignment-section").innerHTML = `<p class="text-sm font-medium text-emerald-600 bg-emerald-50 border border-emerald-100 rounded-lg p-3">This complaint has already been resolved.</p>`;
+            }
+        }
+
+        async function renderWorkers() {
+            if (complaintData && complaintData.status === "Resolved") return;
+
+            const listEl = document.getElementById("worker-list");
+            const workers = await fetchWorkers();
+
+            if (!workers || workers.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 italic p-2 text-center">No field workers available.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = workers.map(w => `
+                <label class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-primary cursor-pointer transition-colors shadow-sm">
+                    <input type="radio" name="worker_id" value="${w.id}" class="w-4 h-4 text-primary border-slate-300 focus:ring-primary" />
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-slate-800 truncate">${w.name}</p>
+                        <p class="text-xs text-slate-500 truncate">${w.email}</p>
+                    </div>
+                </label>
+            `).join("");
+
+            document.getElementById("assign-btn").addEventListener("click", handleAssign);
+        }
+
+        async function handleAssign() {
+            const selected = document.querySelector('input[name="worker_id"]:checked');
+            if (!selected) {
+                alert("Please select a worker first.");
+                return;
+            }
+
+            const workerId = Number(selected.value);
+            const btn = document.getElementById("assign-btn");
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">refresh</span> Assigning...`;
+
+            try {
+                await assignTask(targetComplaintId, workerId);
+                alert("Task assigned successfully!");
+                window.location.href = "complaints.html";
+            } catch (e) {
+                console.error(e);
+                alert("Failed to assign: " + e.message);
+                btn.disabled = false;
+                btn.innerHTML = `<span class="material-symbols-outlined">assignment_ind</span> Confirm Assignment`;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", init);
+    </script>
+    <script src="../js/civic_chatbot.js"></script>
+</body>
+
+</html>
